@@ -1,4 +1,4 @@
-   Documenting the datasets and packages is part of the project’s activities. The table below provides details on the datasets mentioned during user engagement interviews. 
+This page systematically presents the climate datasets used in this study, covering their key characteristics, accessibility procedures, and their specific value for advancing agroecological research.
 
 # 1. Climate Hazards Group InfraRed Precipitation with Station data (CHIRPS)
 

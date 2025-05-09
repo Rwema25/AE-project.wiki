@@ -2,7 +2,7 @@ This page systematically presents the climate datasets used in this study, cover
 
 # 1. Climate Hazards Group InfraRed Precipitation with Station data (CHIRPS)
 
-The **CHIRPS** data is a quasi-global (50°S – 50°N) high-resolution (0.05° x 0.05° latitude/longitude) rainfall dataset that incorporates satellite imagery and in-situ station data to create gridded rainfall time series for trend analysis and seasonal drought monitoring.  
+**CHIRPS** is a high-resolution (0.05° x 0.05° latitude/longitude) quasi-global (50°S–50°N) rainfall dataset blending satellite imagery and station data, designed for applications like trend analysis and seasonal drought monitoring. 
 
 ## Overview
 
@@ -59,6 +59,8 @@ The **CHIRPS** data is a quasi-global (50°S – 50°N) high-resolution (0.05° 
 | **Community/Support** | No dedicated CHIRPS forum is likely. General remote sensing or climate data forums might have discussions. Contact the Climate Hazards Center directly for specific support inquiries via their website.       |
 
 # 2. ERA5: ECMWF Reanalysis v5
+
+**ERA5** is a high-resolution (0.25° x 0.25° for atmospheric parameters, 0.25° x 0.25° for land surface, 0.5° x 0.5° for ocean waves) global reanalysis dataset from ECMWF, providing hourly estimates for a vast array of atmospheric, land, and oceanic variables since 1950.
 
 ## Overview
 
@@ -118,6 +120,8 @@ The **CHIRPS** data is a quasi-global (50°S – 50°N) high-resolution (0.05° 
 
 # 3. AgERA5: Hourly Reanalysis Data for Agriculture
 
+**AgERA5** is a tailored version of the ECMWF ERA5 reanalysis dataset, specifically adapted for agricultural applications by providing enhanced near-surface parameters relevant to agriculture at an hourly resolution and the same spatial resolution as ERA5.
+
 ## Overview
 
 | Attribute                  | Description                                                |
@@ -173,6 +177,8 @@ The **CHIRPS** data is a quasi-global (50°S – 50°N) high-resolution (0.05° 
 | **Community/Support** | The Copernicus Discourse forum ([https://community.copernicus.eu/](https://community.copernicus.eu/)) is the recommended platform for questions and discussions related to Copernicus datasets, including AgERA5. ECMWF support channels might also be relevant.    |
 
 # 4. CMIP6: Coupled Model Intercomparison Project Phase 6
+
+**CMIP6** (Coupled Model Intercomparison Project Phase 6) is a major international climate modeling initiative that coordinates climate model experiments from numerous research groups worldwide, providing a comprehensive ensemble of global climate projections for understanding past, present, and future climate change.
 
 ## Overview
 
@@ -234,6 +240,8 @@ The **CHIRPS** data is a quasi-global (50°S – 50°N) high-resolution (0.05° 
 
 # 5. TAMSAT: Tropical Applications of Meteorology using SATellite data and ground-based observations
 
+**TAMSAT** is a long-term (1983 to present) quasi-global (African continent) high-resolution (~4km) rainfall dataset derived from Meteosat thermal infrared (TIR) satellite imagery, calibrated using rain gauge measurements for operational rainfall monitoring and climate risk assessment in Africa.
+
 ## Overview
 
 | Attribute                  | Description                                    |
@@ -289,6 +297,8 @@ The **CHIRPS** data is a quasi-global (50°S – 50°N) high-resolution (0.05° 
 | **Community/Support** | The TAMSAT website might provide contact information for inquiries or support. You could also look for relevant discussions in online forums or communities focused on African climate data or remote sensing in agriculture.    |
 
 # 6. NASA POWER: Prediction Of Worldwide Energy Resources
+
+**NASA POWER** (Prediction Of Worldwide Energy Resources) provides satellite-derived global meteorological and solar energy data tailored for renewable energy, sustainable buildings, and agroclimatology applications, offering hourly, daily, monthly, and climatological time series of essential variables like temperature, precipitation, and solar radiation.
 
 ## Overview
 
@@ -350,6 +360,8 @@ The **CHIRPS** data is a quasi-global (50°S – 50°N) high-resolution (0.05° 
 
 # 7. Integrated Multi-satellitE Retrievals for GPM (IMERG)
 
+**IMERG** is a NASA/JAXA product providing quasi-global (90°S-90°N), high-resolution (0.1° x 0.1°) estimates of surface precipitation by merging data from the GPM satellite constellation and incorporating microwave, infrared, and gauge information.
+
 ## Overview
 
 | Attribute           | Description                                                                               |
@@ -406,6 +418,8 @@ The **CHIRPS** data is a quasi-global (50°S – 50°N) high-resolution (0.05° 
 | Community/Support       | NASA GES DISC provides user support. Contact information can usually be found on their website. Online forums related to remote sensing, climate data, or specific software (e.g., Earth Engine Developer Forum) might also have discussions and solutions related to IMERG data.   |
 
 # 8. NASA Earth Exchange Global Daily Downscaled Projections (NEX-GDDP)
+
+**NEX-GDDP** is a NASA dataset providing downscaled daily climate projections for the globe, derived from the Coupled Model Intercomparison Project Phase 5 (CMIP5) climate model runs using the Bias-Corrected Spatial Disaggregation (BCSD) method.
 
 ## Overview
 
@@ -467,7 +481,7 @@ The **CHIRPS** data is a quasi-global (50°S – 50°N) high-resolution (0.05° 
 
 # 9. TerraClimate
 
-*TerraClimate is a foundational resource for agroecological, ecological, and hydrological research, offering consistent, high-resolution climate and water balance data for global terrestrial surfaces.*
+**TerraClimate** is a dataset of high-resolution (1/24° (~4 km)) monthly climate and water balance variables for global land surfaces from 1958 to near-present, created by combining climate model output with observational data to provide a spatially and temporally consistent record of variables like temperature, precipitation, soil water balance, and evapotranspiration.
 
 ## Overview
 

@@ -1,5 +1,10 @@
 ## 1. Climate Data Tool (CDT)
 
+Climate Data Tools (CDT) is a set of utility functions
+    for meteorological data quality control, homogenization
+    and merging station data with satellite and others proxies
+    such as reanalysis, all functions are available in the GUI mode.
+
 | Feature                     | Description     | Link                               |
 |----------------------------:|-----------------|------------------------------------|
 | **Name**                    | Climate Data Tool (CDT)              | [IRI Climate Data Tool Website](http://iridl.ldeo.columbia.edu/maproom/CDT/) |

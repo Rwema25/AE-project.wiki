@@ -2,6 +2,8 @@
 
 # 1. Climate Hazards Group InfraRed Precipitation with Station data (CHIRPS)
 
+The **CHIRPS** data is a quasi-global (50°S – 50°N) high-resolution (0.05° x 0.05° latitude/longitude) rainfall dataset that incorporates satellite imagery and in-situ station data to create gridded rainfall time series for trend analysis and seasonal drought monitoring.  
+
 ## Overview
 
 | Attribute                  | Description            |

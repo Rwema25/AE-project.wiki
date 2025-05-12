@@ -251,7 +251,7 @@ This page systematically presents the climate datasets used in this study, cover
 | **Homepage/Link** | [https://www.tamsat.org.uk/](https://www.tamsat.org.uk/)   |
 | **License and Terms of Use** | The TAMSAT dataset is generally made available for non-commercial research, educational, and applications use. Specific terms of use, including citation requirements, are usually outlined on the TAMSAT website. It's important to consult the "Data Access" or "Terms of Use" section on their site.  |
 | **Spatial Coverage** | Africa (continental).  |
-| **Temporal Coverage** | Typically spans from 1981 to near-present, with updates occurring regularly. The exact start and end dates should be verified on the TAMSAT website.     |
+| **Temporal Coverage** | Typically spans from 1981 to near-present, with updates occurring regularly.      |
 | **Spatial Resolution** | 0.0375° x 0.0375° latitude/longitude (approximately 4 km x 4 km at the equator). This is a relatively high spatial resolution.  |
 | **Temporal Resolution** | Daily, dekadal (10-day), and monthly rainfall estimates are commonly available. Other aggregations might also be provided.    |
 | **Key Variables** | Rainfall/Precipitation. Units are typically millimeters (mm).   |

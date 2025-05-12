@@ -254,7 +254,7 @@ This page systematically presents the climate datasets used in this study, cover
 | **Temporal Coverage** | Typically spans from 1983 to near-present, with updates occurring regularly.      |
 | **Spatial Resolution** | 0.0375° x 0.0375° latitude/longitude (approximately 4 km x 4 km at the equator). This is a relatively high spatial resolution.  |
 | **Temporal Resolution** | Daily, dekadal (10-day), and monthly rainfall estimates are commonly available. Other aggregations might also be provided.    |
-| **Key Variables** | Rainfall/Precipitation. Units are typically millimeters (mm).   |
+| **Key Variables** | Rainfall/Precipitation(Units are typically millimeters (mm)) and soil moisture estimates  |
 
 ## Data Access and Format
 

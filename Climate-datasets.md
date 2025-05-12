@@ -58,67 +58,7 @@ This page systematically presents the climate datasets used in this study, cover
 | **User Guides/Documentation** | Primary source is the CHC website: [https://www.chc.ucsb.edu/data/chirps](https://www.chc.ucsb.edu/data/chirps). Look for sections like "Documentation" or "About CHIRPS."     |
 | **Community/Support** | No dedicated CHIRPS forum is likely. General remote sensing or climate data forums might have discussions. Contact the Climate Hazards Center directly for specific support inquiries via their website.       |
 
-# 2. ERA5: ECMWF Reanalysis v5
-
-**ERA5** is a high-resolution (0.25° x 0.25° for atmospheric parameters, 0.25° x 0.25° for land surface, 0.5° x 0.5° for ocean waves) global reanalysis dataset from ECMWF, providing hourly estimates for a vast array of atmospheric, land, and oceanic variables since 1950.
-
-## Overview
-
-| Attribute                  | Description                             |
-| :------------------------- | :-------------------------------------- |
-| **Short Description** | ERA5 is the fifth generation ECMWF atmospheric reanalysis of the global climate, providing hourly estimates for a large number of atmospheric, land, and ocean climate variables.   |
-| **Provider/Source** | European Centre for Medium-Range Weather Forecasts (ECMWF) |
-| **Homepage/Link** | [https://www.ecmwf.int/en/forecasts/datasets/reanalysis-datasets/era5](https://www.ecmwf.int/en/forecasts/datasets/reanalysis-datasets/era5) |
-| **License/Terms of Use** | Copernicus license. Registration with the Copernicus Data Space Ecosystem (CDSE) is required. See: [https://cds.climate.copernicus.eu/terms-and-conditions](https://cds.climate.copernicus.eu/terms-and-conditions).  |
-| **Spatial Coverage** | Global         |
-| **Temporal Coverage** | 1950 to near-present (updated daily)      |
-| **Spatial Resolution** | 0.25° x 0.25° latitude/longitude (approximately 31 km x 31 km at the equator) for atmospheric variables. Other variables may have different resolutions.    |
-| **Temporal Resolution** | Hourly. Monthly means are also available.  |
-| **Key Variables** | Air temperature (various levels), precipitation (total, convective, large-scale), surface radiation (solar, thermal), wind speed and direction (various levels), soil moisture, evaporation, sea surface temperature, sea ice, and many more.   |
-
-## Data Access and Format
-
-| Attribute                      | Description                                           |
-| :----------------------------- | :---------------------------------------------------- |
-| **Access Methods** | Copernicus Data Space Ecosystem (CDSE) via Web Interface and CDS API (Python), ECMWF Data Catalogue (MARS), Cloud Platforms (AWS, GCP, Azure). CDSE is the recommended primary access point.   |
-| **Data Formats** | Primarily GRIB (GRIdded Binary). Can be converted to other formats like NetCDF.   |
-| **Data Organization** | By variable, by time (hourly/monthly), often separated by year. GRIB files contain gridded data with metadata. |
-| **Potential Challenges** | Registration required, large dataset volume, GRIB format (requires specific libraries), vast number of variables (careful selection needed), potentially high computational demands for analysis. |
-
-## Technical Details 
-
-| Attribute                       | Description                                      |
-| :------------------------------ | :----------------------------------------------- |
-| **File Naming Conventions** | GRIB file names vary depending on the download method from CDSE. Typically include variable name, date, time, and other metadata. Refer to file metadata.       |
-| **Variable Names & Units** | Variable names in GRIB are often abbreviated (ECMWF conventions). Units are in the metadata. Consult ECMWF/CDSE documentation.  |
-| **Coordinate Systems** | Typically regular latitude-longitude grid. Projection and datum info in GRIB metadata.  |
-| **Data Processing** | Use libraries like `cfgrib` or `eccodes` (Python) for GRIB. Explore CDS API for efficient download. Consider conversion to NetCDF. Implement spatial and temporal subsetting. Be mindful of unit conversions.   |
-
-## API Information for Climate Datasets
-
-| API Availability | Link to API Information    | How to Utilize         |
-| :--------------- | :------------------------- | :--------------------- |
-| Yes (CDSE API)   | [CDSE API Documentation](https://www.google.com/search?q=https://cds.climate.copernicus.eu/cdsapp%23\!/documentation/api-how-to)                             | Register on CDSE, install `cdsapi` Python library, follow documentation for making requests.  |
-|                  | [CDSE Platform](https://cds.climate.copernicus.eu/)          |            |
-
-
-## Relevance for Agroecological Research
-
-| Application/Strength/Limitation | Description                                     |
-| :------------------------------ | :---------------------------------------------- |
-| **Potential Applications** | Temperature analysis (growing degree days, frost risk, heat stress), precipitation analysis (drought monitoring, variability), evapotranspiration estimation, solar radiation assessment, wind patterns, soil moisture monitoring, extreme weather event analysis, climate change impact studies. |
-| **Strengths for AE Research** | Comprehensive variable set, long temporal coverage (since 1950), global coverage, hourly resolution allows for detailed analysis, continuously updated.|
-| **Limitations for AE Research** | Coarser spatial resolution than CHIRPS (may miss localized variations), reanalysis data (model-based with inherent uncertainties), complexity of access and format, potentially high computational demands.   |
-
-## Further Resources
-
-| Resource Type             | Description/Link                                     |
-| :------------------------ | :--------------------------------------------------- |
-| **Publications** | Search Google Scholar and the ECMWF website for ERA5 related publications.      |
-| **User Guides/Documentation** | ECMWF website: [https://www.ecmwf.int/en/forecasts/datasets/reanalysis-datasets/era5](https://www.ecmwf.int/en/forecasts/datasets/reanalysis-datasets/era5). Copernicus Data Space Ecosystem documentation: [https://cds.climate.copernicus.eu/cdsapp#!/documentation](https://cds.climate.copernicus.eu/cdsapp#!/documentation).    |
-| **Community/Support** | Copernicus Discourse forum: [https://community.copernicus.eu/](https://community.copernicus.eu/). ECMWF also provides support via their website. |
-
-# 3. AgERA5: Hourly Reanalysis Data for Agriculture
+# 2. AgERA5: Hourly Reanalysis Data for Agriculture
 
 **AgERA5** is a tailored version of the ECMWF ERA5 reanalysis dataset, specifically adapted for agricultural applications by providing enhanced near-surface parameters relevant to agriculture at an hourly resolution and the same spatial resolution as ERA5.
 
@@ -176,7 +116,7 @@ This page systematically presents the climate datasets used in this study, cover
 | **User Guides/Documentation** | The main ECMWF AgERA5 page: [https://www.ecmwf.int/en/forecasts/datasets/reanalysis-datasets/agera5](https://www.ecmwf.int/en/forecasts/datasets/reanalysis-datasets/agera5). The Copernicus Data Space Ecosystem documentation ([https://cds.climate.copernicus.eu/cdsapp#!/documentation](https://cds.climate.copernicus.eu/cdsapp#!/documentation)) will also be crucial for access and understanding the data. Look for sections specifically mentioning AgERA5.   |
 | **Community/Support** | The Copernicus Discourse forum ([https://community.copernicus.eu/](https://community.copernicus.eu/)) is the recommended platform for questions and discussions related to Copernicus datasets, including AgERA5. ECMWF support channels might also be relevant.    |
 
-# 4. CMIP6: Coupled Model Intercomparison Project Phase 6
+# 3. CMIP6: Coupled Model Intercomparison Project Phase 6
 
 **CMIP6** (Coupled Model Intercomparison Project Phase 6) is a major international climate modeling initiative that coordinates climate model experiments from numerous research groups worldwide, providing a comprehensive ensemble of global climate projections for understanding past, present, and future climate change.
 
@@ -238,63 +178,128 @@ This page systematically presents the climate datasets used in this study, cover
 | **User Guides/Documentation** | The official CMIP6 website ([https://wcrp-cmip.org/cmip-phases/cmip6/](https://wcrp-cmip.org/cmip-phases/cmip6/)) provides extensive information. The PCMDI (Program for Climate Model Diagnosis and Intercomparison) at LLNL also hosts valuable resources ([https://pcmdi.llnl.gov/CMIP6/](https://pcmdi.llnl.gov/CMIP6/)). The ESGF website ([https://esgf.llnl.gov/](https://esgf.llnl.gov/)) has user guides and documentation for data access. The CMIP6 Data Request documentation provides details on variables and experiments.  |
 | **Community/Support** | The ESGF user support forums and mailing lists are good resources for technical questions related to data access. The CMIP community is large and active; relevant scientific conferences and workshops can also provide opportunities for interaction.  |
 
-# 5. TAMSAT: Tropical Applications of Meteorology using SATellite data and ground-based observations
+# 4. NASA Earth Exchange Global Daily Downscaled Projections (NEX-GDDP)
 
-**TAMSAT** is a long-term (1983 to present) quasi-global (African continent) high-resolution (~4km) rainfall dataset derived from Meteosat thermal infrared (TIR) satellite imagery, calibrated using rain gauge measurements for operational rainfall monitoring and climate risk assessment in Africa.
+**NEX-GDDP** is a NASA dataset providing downscaled daily climate projections for the globe, derived from the Coupled Model Intercomparison Project Phase 5 (CMIP5) climate model runs using the Bias-Corrected Spatial Disaggregation (BCSD) method.
 
 ## Overview
 
-| Attribute                  | Description                                    |
-| :------------------------- | :--------------------------------------------- |
-| **Short Description** | TAMSAT is a long-term, high-resolution rainfall dataset for Africa, developed by the University of Reading. It blends infrared satellite imagery with ground-based rain gauge observations to provide reliable rainfall estimates, particularly valuable in regions with sparse gauge networks. |
-| **Provider/Source** | Department of Meteorology, University of Reading.     |
-| **Homepage/Link** | [https://www.tamsat.org.uk/](https://www.tamsat.org.uk/)   |
-| **License and Terms of Use** | The TAMSAT dataset is generally made available for non-commercial research, educational, and applications use. Specific terms of use, including citation requirements, are usually outlined on the TAMSAT website. It's important to consult the "Data Access" or "Terms of Use" section on their site.  |
-| **Spatial Coverage** | Africa (continental).  |
-| **Temporal Coverage** | Typically spans from 1983 to near-present, with updates occurring regularly.      |
-| **Spatial Resolution** | 0.0375° x 0.0375° latitude/longitude (approximately 4 km x 4 km at the equator). This is a relatively high spatial resolution.  |
-| **Temporal Resolution** | Daily, dekadal (10-day), and monthly rainfall estimates are commonly available. Other aggregations might also be provided.    |
-| **Key Variables** | Rainfall/Precipitation(Units are typically millimeters (mm)) and soil moisture estimates  |
+| Attribute           | Description                                                                                          |
+|---------------------|------------------------------------------------------------------------------------------------------|
+| **Short Description**   | NEX-GDDP provides global, high-resolution (0.25°) daily climate projections downscaled from CMIP5 and CMIP6 GCMs, including key variables for climate impact studies. |
+| **Provider/Source**     | NASA Earth Exchange (NEX)                                                                            |
+| **Homepage/Link**       | [NEX-GDDP CMIP5](https://www.nccs.nasa.gov/services/data-collections/land-based-products/nex-gddp), [NEX-GDDP-CMIP6](https://www.nccs.nasa.gov/services/data-collections/land-based-products/nex-gddp-cmip6) |
+| **License/Terms of Use**| Open for scientific research; not recommended for commercial/engineering use without expert consultation. |
+| **Spatial Coverage**    | Global (CMIP5: 50°S–50°N; CMIP6: 60°S–90°N).                                                  |
+| **Temporal Coverage**   | 1950–2100 (CMIP5: 1950–2099; CMIP6: 1950–2100).                                             |
+| **Spatial Resolution**  | 0.25° x 0.25° (~25 km).                                                                     |
+| **Temporal Resolution** | Daily                                                                                                |
+| **Key Variables**       | tasmin (daily min temperature, K), tasmax (daily max temperature, K), precipitation (kg m⁻² s⁻¹). |
 
 ## Data Access and Format
 
-| Attribute                      | Description                                          |
-| :----------------------------- | :--------------------------------------------------- |
-| **Access Methods** | Data can usually be accessed through the TAMSAT website, often via a dedicated "Data Access" or "Download" section. This might involve direct download via FTP or HTTP. They may also have a data portal or require registration for access. Inquire about any potential API access from their website or contact them directly.  |
-| **Data Formats** | Data is often provided in NetCDF (.nc) format, as well as potentially other formats like GeoTIFF (.tif) for easier integration with GIS software. The format can vary depending on the specific product and how it's accessed. |
-| **Data Organization** | Files are typically organized by temporal resolution (daily, dekadal, monthly) and then by year. Filenames often include the date or date range and the product version. NetCDF files will contain multi-dimensional arrays (time, latitude, longitude, rainfall).  |
-| **Potential Challenges** | Access methods might vary over time, so always refer to the TAMSAT website for the latest instructions. Large file sizes can be a consideration, especially for long time series at high spatial resolution. NetCDF files require specific software libraries for processing. Ensure you understand any specific data flags or quality control information provided with the dataset.  |
+| Attribute         | Description                                                                                                               |
+|-------------------|---------------------------------------------------------------------------------------------------------------------------|
+| **Access Methods**    | Download via NASA NCCS THREDDS, AWS S3, Google Earth Engine.                                                  |
+| **Data Formats**      | netCDF4 (classic and enhanced).                                                                                     |
+| **Data Organization** | Organized by scenario (RCP/SSP), model, variable, and year. Files are typically per variable per year per model.     |
+| **Potential Challenges** | Large dataset size (up to 38 TB for CMIP6), requires netCDF-compatible tools (e.g., xarray, netCDF4, CDO).        |
 
-## Technical Details 
+## Technical Details
 
-| Attribute                       | Description                                    |
-| :------------------------------ | :--------------------------------------------- |
-| **File Naming Conventions** | Typically include the product name (`TAMSAT`), temporal resolution (e.g., `daily`, `dekadal`, `monthly`), year, and potentially the day or month. Refer to the TAMSAT website and the filenames of downloaded data for the exact conventions.  |
-| **Variable Names & Units** | The primary rainfall variable is usually named something like `rainfall` or `precip`. Units are typically millimeters (`mm`). Check the metadata within the NetCDF files for confirmation of variable names and units.   |
-| **Coordinate Systems** | Uses latitude and longitude coordinates. The specific datum is usually WGS 84 but should be verified in the NetCDF metadata. |
-| **Data Processing** | Utilize standard geospatial and NetCDF processing libraries in your chosen programming language (e.g., `xarray`, `rioxarray`, `netCDF4` in Python; `raster` in R). Be prepared to handle spatial subsets for specific agricultural regions within Africa. Consider implementing functions for temporal aggregation or disaggregation if needed. Pay attention to any missing data flags or quality control layers that might be provided. |
+| Attribute             | Description                                                                                 |
+|-----------------------|---------------------------------------------------------------------------------------------|
+| **File Naming Conventions** | Typically includes model, scenario, variable, and year (e.g., pr_day_ACCESS-CM2_historical_2014.nc). |
+| **Variable Names & Units** | tasmin (K), tasmax (K), pr (kg m⁻² s⁻¹).                                         |
+| **Coordinate Systems**     | Latitude/longitude, WGS84 datum.                                                        |
+| **Data Processing**        | Downscaling via Bias-Correction Spatial Disaggregation (BCSD); time in days since model-dependent reference. |
+| **Handling Missing Data**  | Standard netCDF conventions; check metadata for fill values.                               |
 
-## API Information for Climate Datasets
+## API Information
 
-| Available API                     | Link to API Information                                    | How to Utilize         |
-|-----------------------------------|------------------------------------------------------------|------------------------|
-| No formal, public REST API      | [TAMSAT Website (for data access information)](https://www.tamsat.org.uk/) | Programmatic access likely involves downloading files from the website or provided links and then using libraries like `xarray` (Python) or `raster` (R) to process the data. Check the TAMSAT website for any potential future API updates. |
+| API Availability | Description                                                                                      |
+|------------------|--------------------------------------------------------------------------------------------------|
+| **Direct API**       | No dedicated REST API.                                                                           |
+| **Google Earth Engine** | Datasets available for analysis via GEE Python/JavaScript APIs.                         |
+| **Programmatic Access** | Download and subsetting via THREDDS (NetCDFSubset), AWS S3, wget/cURL scripting.        |
 
 ## Relevance for Agroecological Research
 
-| Application/Strength/Limitation | Description                              |
-| :------------------------------ | :--------------------------------------- |
-| **Potential Applications** | Rainfall pattern analysis across Africa, drought monitoring and early warning systems, agricultural planning and decision-making, crop yield modeling (especially in rainfed agriculture), assessment of water availability for irrigation, climate risk assessment in agricultural regions, validation of other rainfall datasets or climate models over Africa, studies on the impact of rainfall variability on vegetation and agricultural productivity.   |
-| **Strengths for AE Research** | **High spatial resolution** is particularly valuable for capturing localized rainfall patterns relevant to agricultural fields. **Long temporal coverage** allows for historical analysis of rainfall trends and variability. **Focus on Africa** makes it a directly relevant dataset for agroecological research on the continent, especially in areas with limited ground station data. Blending of satellite and gauge data aims to provide more accurate estimates than satellite-only products.  |
-| **Limitations for AE Research** | Primarily a rainfall dataset; does not include other essential agroclimatic variables like temperature, solar radiation, or evapotranspiration. Accuracy can still be limited in very remote regions with minimal gauge input. While high for regional data, the 4 km resolution might still be too coarse for very micro-scale agricultural studies. Understanding the specific algorithms and potential biases in the TAMSAT product is important for interpretation. |
+| Application/Strength/Limitation | Description                            |
+|---------------------------------|----------------------------------------|
+| Potential Applications| Climate risk assessment, crop yield modeling, drought and heat stress analysis, water resource planning, agroclimatic zoning, validation of local climate data. |
+| Strengths | High spatial and temporal resolution for local/regional studies, global coverage, daily data for temperature and precipitation, bias-corrected projections from multiple GCMs and scenarios.|
+| Limitations | Does not include other agroclimatic variables (e.g., solar radiation, humidity), file sizes can be challenging, requires technical expertise for data handling, and projections are subject to GCM and downscaling uncertainties. |
 
 ## Further Resources
 
-| Resource Type             | Description/Link                                                |
-| :-------------------------- | :------------------------------------------------------------ |
-| **Publications** | The TAMSAT website ([https://www.tamsat.org.uk/](https://www.tamsat.org.uk/)) often lists key publications describing the dataset methodology and validation. Search for "TAMSAT rainfall" in scientific databases like Google Scholar.  |
-| **User Guides/Documentation** | The TAMSAT website is the primary source for user guides, data documentation, and any FAQs. Look for sections like "Data," "Documentation," or "About TAMSAT." They might provide specific guidelines for data access and usage.   |
-| **Community/Support** | The TAMSAT website might provide contact information for inquiries or support. You could also look for relevant discussions in online forums or communities focused on African climate data or remote sensing in agriculture.    |
+| Resource Type     | Description/Link                                                                                  |
+|-------------------|--------------------------------------------------------------------------------------------------|
+| **User Guides**       | [NEX-GDDP Technical Note (CMIP5)](https://esgf.nccs.nasa.gov/esgdoc/NEX-GDDP_Tech_Note_v0.pdf) |
+|                   | [NEX-GDDP-CMIP6 Technical Note](https://www.nccs.nasa.gov/sites/default/files/NEX-GDDP-CMIP6-Tech_Note_4.pdf) |
+| **Community/Support** | Contact NASA NEX team or NCCS Support for technical questions.                              |
+| **Documentation**     | Dataset homepages (see above), Google Earth Engine dataset pages.                           |
+
+
+# 5. ERA5: ECMWF Reanalysis v5
+
+**ERA5** is a high-resolution (0.25° x 0.25° for atmospheric parameters, 0.25° x 0.25° for land surface, 0.5° x 0.5° for ocean waves) global reanalysis dataset from ECMWF, providing hourly estimates for a vast array of atmospheric, land, and oceanic variables since 1950.
+
+## Overview
+
+| Attribute                  | Description                             |
+| :------------------------- | :-------------------------------------- |
+| **Short Description** | ERA5 is the fifth generation ECMWF atmospheric reanalysis of the global climate, providing hourly estimates for a large number of atmospheric, land, and ocean climate variables.   |
+| **Provider/Source** | European Centre for Medium-Range Weather Forecasts (ECMWF) |
+| **Homepage/Link** | [https://www.ecmwf.int/en/forecasts/datasets/reanalysis-datasets/era5](https://www.ecmwf.int/en/forecasts/datasets/reanalysis-datasets/era5) |
+| **License/Terms of Use** | Copernicus license. Registration with the Copernicus Data Space Ecosystem (CDSE) is required. See: [https://cds.climate.copernicus.eu/terms-and-conditions](https://cds.climate.copernicus.eu/terms-and-conditions).  |
+| **Spatial Coverage** | Global         |
+| **Temporal Coverage** | 1950 to near-present (updated daily)      |
+| **Spatial Resolution** | 0.25° x 0.25° latitude/longitude (approximately 31 km x 31 km at the equator) for atmospheric variables. Other variables may have different resolutions.    |
+| **Temporal Resolution** | Hourly. Monthly means are also available.  |
+| **Key Variables** | Air temperature (various levels), precipitation (total, convective, large-scale), surface radiation (solar, thermal), wind speed and direction (various levels), soil moisture, evaporation, sea surface temperature, sea ice, and many more.   |
+
+## Data Access and Format
+
+| Attribute                      | Description                                           |
+| :----------------------------- | :---------------------------------------------------- |
+| **Access Methods** | Copernicus Data Space Ecosystem (CDSE) via Web Interface and CDS API (Python), ECMWF Data Catalogue (MARS), Cloud Platforms (AWS, GCP, Azure). CDSE is the recommended primary access point.   |
+| **Data Formats** | Primarily GRIB (GRIdded Binary). Can be converted to other formats like NetCDF.   |
+| **Data Organization** | By variable, by time (hourly/monthly), often separated by year. GRIB files contain gridded data with metadata. |
+| **Potential Challenges** | Registration required, large dataset volume, GRIB format (requires specific libraries), vast number of variables (careful selection needed), potentially high computational demands for analysis. |
+
+## Technical Details 
+
+| Attribute                       | Description                                      |
+| :------------------------------ | :----------------------------------------------- |
+| **File Naming Conventions** | GRIB file names vary depending on the download method from CDSE. Typically include variable name, date, time, and other metadata. Refer to file metadata.       |
+| **Variable Names & Units** | Variable names in GRIB are often abbreviated (ECMWF conventions). Units are in the metadata. Consult ECMWF/CDSE documentation.  |
+| **Coordinate Systems** | Typically regular latitude-longitude grid. Projection and datum info in GRIB metadata.  |
+| **Data Processing** | Use libraries like `cfgrib` or `eccodes` (Python) for GRIB. Explore CDS API for efficient download. Consider conversion to NetCDF. Implement spatial and temporal subsetting. Be mindful of unit conversions.   |
+
+## API Information for Climate Datasets
+
+| API Availability | Link to API Information    | How to Utilize         |
+| :--------------- | :------------------------- | :--------------------- |
+| Yes (CDSE API)   | [CDSE API Documentation](https://www.google.com/search?q=https://cds.climate.copernicus.eu/cdsapp%23\!/documentation/api-how-to)                             | Register on CDSE, install `cdsapi` Python library, follow documentation for making requests.  |
+|                  | [CDSE Platform](https://cds.climate.copernicus.eu/)          |            |
+
+
+## Relevance for Agroecological Research
+
+| Application/Strength/Limitation | Description                                     |
+| :------------------------------ | :---------------------------------------------- |
+| **Potential Applications** | Temperature analysis (growing degree days, frost risk, heat stress), precipitation analysis (drought monitoring, variability), evapotranspiration estimation, solar radiation assessment, wind patterns, soil moisture monitoring, extreme weather event analysis, climate change impact studies. |
+| **Strengths for AE Research** | Comprehensive variable set, long temporal coverage (since 1950), global coverage, hourly resolution allows for detailed analysis, continuously updated.|
+| **Limitations for AE Research** | Coarser spatial resolution than CHIRPS (may miss localized variations), reanalysis data (model-based with inherent uncertainties), complexity of access and format, potentially high computational demands.   |
+
+## Further Resources
+
+| Resource Type             | Description/Link                                     |
+| :------------------------ | :--------------------------------------------------- |
+| **Publications** | Search Google Scholar and the ECMWF website for ERA5 related publications.      |
+| **User Guides/Documentation** | ECMWF website: [https://www.ecmwf.int/en/forecasts/datasets/reanalysis-datasets/era5](https://www.ecmwf.int/en/forecasts/datasets/reanalysis-datasets/era5). Copernicus Data Space Ecosystem documentation: [https://cds.climate.copernicus.eu/cdsapp#!/documentation](https://cds.climate.copernicus.eu/cdsapp#!/documentation).    |
+| **Community/Support** | Copernicus Discourse forum: [https://community.copernicus.eu/](https://community.copernicus.eu/). ECMWF also provides support via their website. |
 
 # 6. NASA POWER: Prediction Of Worldwide Energy Resources
 
@@ -358,128 +363,7 @@ This page systematically presents the climate datasets used in this study, cover
 | **User Guides/Documentation** | The "Documentation" or "About" sections on the NASA POWER website are comprehensive resources, providing details on the available datasets, parameters, temporal coverage, spatial resolution, data access methods (web interface and API), and data formats. The API documentation is particularly important for developers.     |
 | **Community/Support** | The NASA POWER website may provide contact information for questions or support. You might also find discussions or examples of using POWER data in online forums related to remote sensing, renewable energy, or agricultural modeling.   |
 
-# 7. Integrated Multi-satellitE Retrievals for GPM (IMERG)
-
-**IMERG** is a NASA/JAXA product providing quasi-global (90°S-90°N), high-resolution (0.1° x 0.1°) estimates of surface precipitation by merging data from the GPM satellite constellation and incorporating microwave, infrared, and gauge information.
-
-## Overview
-
-| Attribute           | Description                                                                               |
-|---------------------|-------------------------------------------------------------------------------------------|
-| Short Description   | IMERG is a NASA product estimating global surface precipitation rates by combining data from the GPM satellite constellation, including microwave, infrared, and gauge data.     |
-| Provider/Source     | NASA (National Aeronautics and Space Administration) / JAXA (Japan Aerospace Exploration Agency) as part of the Global Precipitation Measurement (GPM) mission.       |
-| Homepage/Link       | [GPM Website](https://gpm.nasa.gov/) and [GES DISC IMERG Page](https://disc.gsfc.nasa.gov/datasets?keywords=IMERG)        |
-| License/Terms of Use | Generally open for research and non-commercial use. Users should acknowledge NASA/JAXA/GPM in publications. See specific data access portals for detailed terms.      |
-| Spatial Coverage    | Quasi-global, 90°S to 90°N latitude, 180°W to 180°E longitude.     |
-| Temporal Coverage   | June 2000 to near-present (updated with a latency depending on the product: Early, Late, and Final Runs).    |
-| Spatial Resolution  | 0.1° x 0.1° latitude/longitude (approximately 10 km x 10 km at the equator).         |
-| Temporal Resolution | Half-hourly (30-minute), daily, and monthly aggregations available depending on the product (Early, Late, Final).   |
-| Key Variables       | Precipitation rate (mm/hr), accumulated precipitation (mm), and associated error estimates. Different runs (Early, Late, Final) offer varying latency and accuracy.   |
-
-## Data Access and Format
-
-| Attribute            | Description                                        |
-|----------------------|----------------------------------------------------|
-| Access Methods       | Download via NASA GES DISC (HTTP/FTP), potential access through облачные платформы like Google Earth Engine (GEE), and possibly through intermediary APIs or ERDDAP servers.    |
-| Data Formats         | Primarily NetCDF (.nc), sometimes available in GeoTIFF (.tif) for certain products or through specific portals. |
-| Data Organization    | By temporal resolution (half-hourly, daily, monthly), then by year and sometimes month. NetCDF files contain multi-dimensional arrays (time, latitude, longitude, variable). Different "Runs" (Early, Late, Final) are often organized as separate datasets. |
-| Potential Challenges | Large file sizes, especially for high temporal resolution data. Requires specific software libraries (e.g., `netCDF4`, `xarray`, `rioxarray` in Python) for handling. Be aware of the latency and accuracy differences between the Early, Late, and Final Runs. Potential missing data (handle fill values). |
-
-## Technical Details
-
-| Attribute                 | Description                                       |
-|---------------------------|---------------------------------------------------|
-| File Naming Conventions | Typically includes product name (e.g., 3B-HHR, 3B-DAY), version number (e.g., V06, V07), date (YYYYMMDD), start and end times for half-hourly data (HHMMSS), and sometimes a time-of-day indicator (in minutes). For example: `3B-HHR.MS.MRG.3IMERG.20241201-S233000-E235959.1410.V07B.nc4`.  |
-| Variable Names & Units    | Primary variable is usually `precipitationCal` or similar, representing the merged satellite-gauge precipitation estimate, often with units of millimeters per hour (mm/hr) or millimeters per day (mm/day) for daily products. Verify metadata within the NetCDF files for precise variable names and units. Other variables include error estimates (`err`), and counts of contributing satellite retrievals (`nobs`, `HQprecipitation`).  |
-| Coordinate Systems        | Latitude and longitude based on the World Geodetic System 1984 (WGS 84) datum. Coordinate variables are typically named `lat` and `lon`. The time coordinate is usually in UTC (Coordinated Universal Time) as seconds or days since a reference epoch.   |
-| Data Processing           | Use libraries like `xarray`, `rioxarray`, `netCDF4` (Python) or `raster` (R) for NetCDF file handling. Pay close attention to latitude and longitude coordinates and the time dimension. Handle missing data flags appropriately. Consider the need for temporal aggregation (e.g., daily or monthly totals) or spatial averaging Runs) and their implications for data quality and latency.     |
-
-## API Information for Climate Datasets
-
-| API Availability          | Link to API Information                   | How to Utilize                   |
-|---------------------------|-------------------------------------------|----------------------------------|
-| No Direct API             | [Google Earth Engine API Docs](https://developers.google.com/earth-engine/datasets/catalog/NASA_GPM_L3_IMERG_V07) (if using GEE) | Access via Google Earth Engine API if the IMERG dataset is available in the GEE catalog. Use GEE's Python or JavaScript API to filter by time and spatial extent, and to download or process the data.  |
-| ERDDAP Servers (Potential) | Search for ERDDAP servers hosting IMERG data (e.g., NOAA ERDDAP).  | ERDDAP provides a web interface and APIs (e.g., OPeNDAP, griddap) to access and download subsets of the data in various formats (NetCDF, CSV, etc.).  |
-| Python Libraries          | Libraries like `requests` or `urllib` can be used to directly download files from the GES DISC FTP/HTTP servers if you know the file URLs. | Construct the appropriate URLs based on the GES DISC file structure and use Python to download the files. Then, use `netCDF4` or `xarray` to read and process the downloaded NetCDF files.  |
-
-## Relevance for Agroecological Research
-
-| Application/Strength/Limitation | Description                            |
-|---------------------------------|----------------------------------------|
-| Potential Applications        | Rainfall pattern analysis, drought monitoring, extreme precipitation event analysis relevant to agricultural impacts (floods, dry spells), crop yield modeling (as precipitation is a key input), water resource management for irrigation, agroclimatic zoning based on rainfall regimes, validation of local rainfall data or downscaled climate model outputs. The half-hourly and daily resolutions can capture sub-daily and daily rainfall variability important for hydrological processes affecting agriculture. |
-| Strengths for AE Research       | High spatial resolution allows for localized analysis relevant to farm-level studies. Long temporal coverage (since 2000) enables trend analysis and understanding of historical precipitation variability. Quasi-global coverage allows for studies across different agroecological zones. Integration of multiple satellite sensors and ground gauge data generally leads to higher accuracy compared to satellite-only products, especially in the Final Run.  |
-| Limitations for AE Research     | Indirect satellite measurements can still have biases, especially in regions with complex terrain, coastlines, or during frozen precipitation. Does not include other crucial agroecological variables like temperature, solar radiation, humidity, etc. Spatial resolution might still be too coarse for very localized microclimatic studies within farms. Different IMERG runs have varying latency and accuracy; the near real-time products (Early, Late) might be less accurate than the research-oriented Final Run.   |
-
-## Further Resources
-
-| Resource Type           | Description/Link                                                 |
-|-------------------------|------------------------------------------------------------------|
-| User Guides/Documentation | Primary source is the NASA GES DISC website: [GES DISC IMERG Documentation](https://www.google.com/search?q=https://disc.gsfc.nasa.gov/information/documents%3Fkeywords%3DIMERG). Look for documents related to the algorithm, data quality, and user guides. The GPM mission website ([https://gpm.nasa.gov/](https://gpm.nasa.gov/)) also has relevant information. |
-| Community/Support       | NASA GES DISC provides user support. Contact information can usually be found on their website. Online forums related to remote sensing, climate data, or specific software (e.g., Earth Engine Developer Forum) might also have discussions and solutions related to IMERG data.   |
-
-# 8. NASA Earth Exchange Global Daily Downscaled Projections (NEX-GDDP)
-
-**NEX-GDDP** is a NASA dataset providing downscaled daily climate projections for the globe, derived from the Coupled Model Intercomparison Project Phase 5 (CMIP5) climate model runs using the Bias-Corrected Spatial Disaggregation (BCSD) method.
-
-## Overview
-
-| Attribute           | Description                                                                                          |
-|---------------------|------------------------------------------------------------------------------------------------------|
-| **Short Description**   | NEX-GDDP provides global, high-resolution (0.25°) daily climate projections downscaled from CMIP5 and CMIP6 GCMs, including key variables for climate impact studies. |
-| **Provider/Source**     | NASA Earth Exchange (NEX)                                                                            |
-| **Homepage/Link**       | [NEX-GDDP CMIP5](https://www.nccs.nasa.gov/services/data-collections/land-based-products/nex-gddp), [NEX-GDDP-CMIP6](https://www.nccs.nasa.gov/services/data-collections/land-based-products/nex-gddp-cmip6) |
-| **License/Terms of Use**| Open for scientific research; not recommended for commercial/engineering use without expert consultation. |
-| **Spatial Coverage**    | Global (CMIP5: 50°S–50°N; CMIP6: 60°S–90°N).                                                  |
-| **Temporal Coverage**   | 1950–2100 (CMIP5: 1950–2099; CMIP6: 1950–2100).                                             |
-| **Spatial Resolution**  | 0.25° x 0.25° (~25 km).                                                                     |
-| **Temporal Resolution** | Daily                                                                                                |
-| **Key Variables**       | tasmin (daily min temperature, K), tasmax (daily max temperature, K), precipitation (kg m⁻² s⁻¹). |
-
-## Data Access and Format
-
-| Attribute         | Description                                                                                                               |
-|-------------------|---------------------------------------------------------------------------------------------------------------------------|
-| **Access Methods**    | Download via NASA NCCS THREDDS, AWS S3, Google Earth Engine.                                                  |
-| **Data Formats**      | netCDF4 (classic and enhanced).                                                                                     |
-| **Data Organization** | Organized by scenario (RCP/SSP), model, variable, and year. Files are typically per variable per year per model.     |
-| **Potential Challenges** | Large dataset size (up to 38 TB for CMIP6), requires netCDF-compatible tools (e.g., xarray, netCDF4, CDO).        |
-
-## Technical Details
-
-| Attribute             | Description                                                                                 |
-|-----------------------|---------------------------------------------------------------------------------------------|
-| **File Naming Conventions** | Typically includes model, scenario, variable, and year (e.g., pr_day_ACCESS-CM2_historical_2014.nc). |
-| **Variable Names & Units** | tasmin (K), tasmax (K), pr (kg m⁻² s⁻¹).                                         |
-| **Coordinate Systems**     | Latitude/longitude, WGS84 datum.                                                        |
-| **Data Processing**        | Downscaling via Bias-Correction Spatial Disaggregation (BCSD); time in days since model-dependent reference. |
-| **Handling Missing Data**  | Standard netCDF conventions; check metadata for fill values.                               |
-
-## API Information
-
-| API Availability | Description                                                                                      |
-|------------------|--------------------------------------------------------------------------------------------------|
-| **Direct API**       | No dedicated REST API.                                                                           |
-| **Google Earth Engine** | Datasets available for analysis via GEE Python/JavaScript APIs.                         |
-| **Programmatic Access** | Download and subsetting via THREDDS (NetCDFSubset), AWS S3, wget/cURL scripting.        |
-
-## Relevance for Agroecological Research
-
-| Application/Strength/Limitation | Description                            |
-|---------------------------------|----------------------------------------|
-| Potential Applications| Climate risk assessment, crop yield modeling, drought and heat stress analysis, water resource planning, agroclimatic zoning, validation of local climate data. |
-| Strengths | High spatial and temporal resolution for local/regional studies, global coverage, daily data for temperature and precipitation, bias-corrected projections from multiple GCMs and scenarios.|
-| Limitations | Does not include other agroclimatic variables (e.g., solar radiation, humidity), file sizes can be challenging, requires technical expertise for data handling, and projections are subject to GCM and downscaling uncertainties. |
-
-## Further Resources
-
-| Resource Type     | Description/Link                                                                                  |
-|-------------------|--------------------------------------------------------------------------------------------------|
-| **User Guides**       | [NEX-GDDP Technical Note (CMIP5)](https://esgf.nccs.nasa.gov/esgdoc/NEX-GDDP_Tech_Note_v0.pdf) |
-|                   | [NEX-GDDP-CMIP6 Technical Note](https://www.nccs.nasa.gov/sites/default/files/NEX-GDDP-CMIP6-Tech_Note_4.pdf) |
-| **Community/Support** | Contact NASA NEX team or NCCS Support for technical questions.                              |
-| **Documentation**     | Dataset homepages (see above), Google Earth Engine dataset pages.                           |
-
-# 9. TerraClimate
+# 7. TerraClimate
 
 **TerraClimate** is a dataset of high-resolution (1/24° (~4 km)) monthly climate and water balance variables for global land surfaces from 1958 to near-present, created by combining climate model output with observational data to provide a spatially and temporally consistent record of variables like temperature, precipitation, soil water balance, and evapotranspiration.
 
@@ -538,3 +422,124 @@ This page systematically presents the climate datasets used in this study, cover
 | **User Guides/Documentation** | [Climatology Lab TerraClimate](https://www.climatologylab.org/terraclimate.html), [Scientific Data article](https://www.nature.com/articles/sdata2017191) |
 | **Community/Support** | No dedicated forum; general support via Climatology Lab or climate data user communities. |
 | **R Package** | [datazoom.amazonia vignette for TerraClimate](https://cran.r-project.org/web/packages/datazoom.amazonia/vignettes/TERRACLIMATE.html) |
+
+
+
+# 8. Integrated Multi-satellitE Retrievals for GPM (IMERG)
+
+**IMERG** is a NASA/JAXA product providing quasi-global (90°S-90°N), high-resolution (0.1° x 0.1°) estimates of surface precipitation by merging data from the GPM satellite constellation and incorporating microwave, infrared, and gauge information.
+
+## Overview
+
+| Attribute           | Description                                                                               |
+|---------------------|-------------------------------------------------------------------------------------------|
+| Short Description   | IMERG is a NASA product estimating global surface precipitation rates by combining data from the GPM satellite constellation, including microwave, infrared, and gauge data.     |
+| Provider/Source     | NASA (National Aeronautics and Space Administration) / JAXA (Japan Aerospace Exploration Agency) as part of the Global Precipitation Measurement (GPM) mission.       |
+| Homepage/Link       | [GPM Website](https://gpm.nasa.gov/) and [GES DISC IMERG Page](https://disc.gsfc.nasa.gov/datasets?keywords=IMERG)        |
+| License/Terms of Use | Generally open for research and non-commercial use. Users should acknowledge NASA/JAXA/GPM in publications. See specific data access portals for detailed terms.      |
+| Spatial Coverage    | Quasi-global, 90°S to 90°N latitude, 180°W to 180°E longitude.     |
+| Temporal Coverage   | June 2000 to near-present (updated with a latency depending on the product: Early, Late, and Final Runs).    |
+| Spatial Resolution  | 0.1° x 0.1° latitude/longitude (approximately 10 km x 10 km at the equator).         |
+| Temporal Resolution | Half-hourly (30-minute), daily, and monthly aggregations available depending on the product (Early, Late, Final).   |
+| Key Variables       | Precipitation rate (mm/hr), accumulated precipitation (mm), and associated error estimates. Different runs (Early, Late, Final) offer varying latency and accuracy.   |
+
+## Data Access and Format
+
+| Attribute            | Description                                        |
+|----------------------|----------------------------------------------------|
+| Access Methods       | Download via NASA GES DISC (HTTP/FTP), potential access through облачные платформы like Google Earth Engine (GEE), and possibly through intermediary APIs or ERDDAP servers.    |
+| Data Formats         | Primarily NetCDF (.nc), sometimes available in GeoTIFF (.tif) for certain products or through specific portals. |
+| Data Organization    | By temporal resolution (half-hourly, daily, monthly), then by year and sometimes month. NetCDF files contain multi-dimensional arrays (time, latitude, longitude, variable). Different "Runs" (Early, Late, Final) are often organized as separate datasets. |
+| Potential Challenges | Large file sizes, especially for high temporal resolution data. Requires specific software libraries (e.g., `netCDF4`, `xarray`, `rioxarray` in Python) for handling. Be aware of the latency and accuracy differences between the Early, Late, and Final Runs. Potential missing data (handle fill values). |
+
+## Technical Details
+
+| Attribute                 | Description                                       |
+|---------------------------|---------------------------------------------------|
+| File Naming Conventions | Typically includes product name (e.g., 3B-HHR, 3B-DAY), version number (e.g., V06, V07), date (YYYYMMDD), start and end times for half-hourly data (HHMMSS), and sometimes a time-of-day indicator (in minutes). For example: `3B-HHR.MS.MRG.3IMERG.20241201-S233000-E235959.1410.V07B.nc4`.  |
+| Variable Names & Units    | Primary variable is usually `precipitationCal` or similar, representing the merged satellite-gauge precipitation estimate, often with units of millimeters per hour (mm/hr) or millimeters per day (mm/day) for daily products. Verify metadata within the NetCDF files for precise variable names and units. Other variables include error estimates (`err`), and counts of contributing satellite retrievals (`nobs`, `HQprecipitation`).  |
+| Coordinate Systems        | Latitude and longitude based on the World Geodetic System 1984 (WGS 84) datum. Coordinate variables are typically named `lat` and `lon`. The time coordinate is usually in UTC (Coordinated Universal Time) as seconds or days since a reference epoch.   |
+| Data Processing           | Use libraries like `xarray`, `rioxarray`, `netCDF4` (Python) or `raster` (R) for NetCDF file handling. Pay close attention to latitude and longitude coordinates and the time dimension. Handle missing data flags appropriately. Consider the need for temporal aggregation (e.g., daily or monthly totals) or spatial averaging Runs) and their implications for data quality and latency.     |
+
+## API Information for Climate Datasets
+
+| API Availability          | Link to API Information                   | How to Utilize                   |
+|---------------------------|-------------------------------------------|----------------------------------|
+| No Direct API             | [Google Earth Engine API Docs](https://developers.google.com/earth-engine/datasets/catalog/NASA_GPM_L3_IMERG_V07) (if using GEE) | Access via Google Earth Engine API if the IMERG dataset is available in the GEE catalog. Use GEE's Python or JavaScript API to filter by time and spatial extent, and to download or process the data.  |
+| ERDDAP Servers (Potential) | Search for ERDDAP servers hosting IMERG data (e.g., NOAA ERDDAP).  | ERDDAP provides a web interface and APIs (e.g., OPeNDAP, griddap) to access and download subsets of the data in various formats (NetCDF, CSV, etc.).  |
+| Python Libraries          | Libraries like `requests` or `urllib` can be used to directly download files from the GES DISC FTP/HTTP servers if you know the file URLs. | Construct the appropriate URLs based on the GES DISC file structure and use Python to download the files. Then, use `netCDF4` or `xarray` to read and process the downloaded NetCDF files.  |
+
+## Relevance for Agroecological Research
+
+| Application/Strength/Limitation | Description                            |
+|---------------------------------|----------------------------------------|
+| Potential Applications        | Rainfall pattern analysis, drought monitoring, extreme precipitation event analysis relevant to agricultural impacts (floods, dry spells), crop yield modeling (as precipitation is a key input), water resource management for irrigation, agroclimatic zoning based on rainfall regimes, validation of local rainfall data or downscaled climate model outputs. The half-hourly and daily resolutions can capture sub-daily and daily rainfall variability important for hydrological processes affecting agriculture. |
+| Strengths for AE Research       | High spatial resolution allows for localized analysis relevant to farm-level studies. Long temporal coverage (since 2000) enables trend analysis and understanding of historical precipitation variability. Quasi-global coverage allows for studies across different agroecological zones. Integration of multiple satellite sensors and ground gauge data generally leads to higher accuracy compared to satellite-only products, especially in the Final Run.  |
+| Limitations for AE Research     | Indirect satellite measurements can still have biases, especially in regions with complex terrain, coastlines, or during frozen precipitation. Does not include other crucial agroecological variables like temperature, solar radiation, humidity, etc. Spatial resolution might still be too coarse for very localized microclimatic studies within farms. Different IMERG runs have varying latency and accuracy; the near real-time products (Early, Late) might be less accurate than the research-oriented Final Run.   |
+
+## Further Resources
+
+| Resource Type           | Description/Link                                                 |
+|-------------------------|------------------------------------------------------------------|
+| User Guides/Documentation | Primary source is the NASA GES DISC website: [GES DISC IMERG Documentation](https://www.google.com/search?q=https://disc.gsfc.nasa.gov/information/documents%3Fkeywords%3DIMERG). Look for documents related to the algorithm, data quality, and user guides. The GPM mission website ([https://gpm.nasa.gov/](https://gpm.nasa.gov/)) also has relevant information. |
+| Community/Support       | NASA GES DISC provides user support. Contact information can usually be found on their website. Online forums related to remote sensing, climate data, or specific software (e.g., Earth Engine Developer Forum) might also have discussions and solutions related to IMERG data.   |
+
+# 9. TAMSAT: Tropical Applications of Meteorology using SATellite data and ground-based observations
+
+**TAMSAT** is a long-term (1983 to present) quasi-global (African continent) high-resolution (~4km) rainfall dataset derived from Meteosat thermal infrared (TIR) satellite imagery, calibrated using rain gauge measurements for operational rainfall monitoring and climate risk assessment in Africa.
+
+## Overview
+
+| Attribute                  | Description                                    |
+| :------------------------- | :--------------------------------------------- |
+| **Short Description** | TAMSAT is a long-term, high-resolution rainfall dataset for Africa, developed by the University of Reading. It blends infrared satellite imagery with ground-based rain gauge observations to provide reliable rainfall estimates, particularly valuable in regions with sparse gauge networks. |
+| **Provider/Source** | Department of Meteorology, University of Reading.     |
+| **Homepage/Link** | [https://www.tamsat.org.uk/](https://www.tamsat.org.uk/)   |
+| **License and Terms of Use** | The TAMSAT dataset is generally made available for non-commercial research, educational, and applications use. Specific terms of use, including citation requirements, are usually outlined on the TAMSAT website. It's important to consult the "Data Access" or "Terms of Use" section on their site.  |
+| **Spatial Coverage** | Africa (continental).  |
+| **Temporal Coverage** | Typically spans from 1983 to near-present, with updates occurring regularly.      |
+| **Spatial Resolution** | 0.0375° x 0.0375° latitude/longitude (approximately 4 km x 4 km at the equator). This is a relatively high spatial resolution.  |
+| **Temporal Resolution** | Daily, dekadal (10-day), and monthly rainfall estimates are commonly available. Other aggregations might also be provided.    |
+| **Key Variables** | Rainfall/Precipitation(Units are typically millimeters (mm)) and soil moisture estimates  |
+
+## Data Access and Format
+
+| Attribute                      | Description                                          |
+| :----------------------------- | :--------------------------------------------------- |
+| **Access Methods** | Data can usually be accessed through the TAMSAT website, often via a dedicated "Data Access" or "Download" section. This might involve direct download via FTP or HTTP. They may also have a data portal or require registration for access. Inquire about any potential API access from their website or contact them directly.  |
+| **Data Formats** | Data is often provided in NetCDF (.nc) format, as well as potentially other formats like GeoTIFF (.tif) for easier integration with GIS software. The format can vary depending on the specific product and how it's accessed. |
+| **Data Organization** | Files are typically organized by temporal resolution (daily, dekadal, monthly) and then by year. Filenames often include the date or date range and the product version. NetCDF files will contain multi-dimensional arrays (time, latitude, longitude, rainfall).  |
+| **Potential Challenges** | Access methods might vary over time, so always refer to the TAMSAT website for the latest instructions. Large file sizes can be a consideration, especially for long time series at high spatial resolution. NetCDF files require specific software libraries for processing. Ensure you understand any specific data flags or quality control information provided with the dataset.  |
+
+## Technical Details 
+
+| Attribute                       | Description                                    |
+| :------------------------------ | :--------------------------------------------- |
+| **File Naming Conventions** | Typically include the product name (`TAMSAT`), temporal resolution (e.g., `daily`, `dekadal`, `monthly`), year, and potentially the day or month. Refer to the TAMSAT website and the filenames of downloaded data for the exact conventions.  |
+| **Variable Names & Units** | The primary rainfall variable is usually named something like `rainfall` or `precip`. Units are typically millimeters (`mm`). Check the metadata within the NetCDF files for confirmation of variable names and units.   |
+| **Coordinate Systems** | Uses latitude and longitude coordinates. The specific datum is usually WGS 84 but should be verified in the NetCDF metadata. |
+| **Data Processing** | Utilize standard geospatial and NetCDF processing libraries in your chosen programming language (e.g., `xarray`, `rioxarray`, `netCDF4` in Python; `raster` in R). Be prepared to handle spatial subsets for specific agricultural regions within Africa. Consider implementing functions for temporal aggregation or disaggregation if needed. Pay attention to any missing data flags or quality control layers that might be provided. |
+
+## API Information for Climate Datasets
+
+| Available API                     | Link to API Information                                    | How to Utilize         |
+|-----------------------------------|------------------------------------------------------------|------------------------|
+| No formal, public REST API      | [TAMSAT Website (for data access information)](https://www.tamsat.org.uk/) | Programmatic access likely involves downloading files from the website or provided links and then using libraries like `xarray` (Python) or `raster` (R) to process the data. Check the TAMSAT website for any potential future API updates. |
+
+## Relevance for Agroecological Research
+
+| Application/Strength/Limitation | Description                              |
+| :------------------------------ | :--------------------------------------- |
+| **Potential Applications** | Rainfall pattern analysis across Africa, drought monitoring and early warning systems, agricultural planning and decision-making, crop yield modeling (especially in rainfed agriculture), assessment of water availability for irrigation, climate risk assessment in agricultural regions, validation of other rainfall datasets or climate models over Africa, studies on the impact of rainfall variability on vegetation and agricultural productivity.   |
+| **Strengths for AE Research** | **High spatial resolution** is particularly valuable for capturing localized rainfall patterns relevant to agricultural fields. **Long temporal coverage** allows for historical analysis of rainfall trends and variability. **Focus on Africa** makes it a directly relevant dataset for agroecological research on the continent, especially in areas with limited ground station data. Blending of satellite and gauge data aims to provide more accurate estimates than satellite-only products.  |
+| **Limitations for AE Research** | Primarily a rainfall dataset; does not include other essential agroclimatic variables like temperature, solar radiation, or evapotranspiration. Accuracy can still be limited in very remote regions with minimal gauge input. While high for regional data, the 4 km resolution might still be too coarse for very micro-scale agricultural studies. Understanding the specific algorithms and potential biases in the TAMSAT product is important for interpretation. |
+
+## Further Resources
+
+| Resource Type             | Description/Link                                                |
+| :-------------------------- | :------------------------------------------------------------ |
+| **Publications** | The TAMSAT website ([https://www.tamsat.org.uk/](https://www.tamsat.org.uk/)) often lists key publications describing the dataset methodology and validation. Search for "TAMSAT rainfall" in scientific databases like Google Scholar.  |
+| **User Guides/Documentation** | The TAMSAT website is the primary source for user guides, data documentation, and any FAQs. Look for sections like "Data," "Documentation," or "About TAMSAT." They might provide specific guidelines for data access and usage.   |
+| **Community/Support** | The TAMSAT website might provide contact information for inquiries or support. You could also look for relevant discussions in online forums or communities focused on African climate data or remote sensing in agriculture.    |
+
+

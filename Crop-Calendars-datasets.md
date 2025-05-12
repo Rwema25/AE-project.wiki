@@ -58,65 +58,67 @@
 | **Additional Studies** | Minoli et al. (2022), "Global crop yields can be lifted by timely adaptation of growing periods to climate change," Nature Communications, [DOI](https://doi.org/10.1038/s41467-022-34411-5). |
 | **Community/Support** | Contact dataset authors via Zenodo or institutional affiliations listed in the dataset record. |
 
-# 2. WorldCereal Project Crop Calendars
+# 2. Jägermeyr Crop Calendar
 
-*WorldCereal crop calendars are a foundational input for global crop mapping and monitoring, enabling harmonized and reproducible assessments of crop seasonality and supporting operational agricultural monitoring at scale.*
+*This crop calendar dataset provides globally gridded, multi-crop planting and maturity dates, serving as a key input for harmonized global crop modeling and climate impact assessments.*
 
 ## Overview
 
-| Attribute            | Description |
-|----------------------|-------------|
-| **Short Description** | The WorldCereal Project Crop Calendars provide global, season-specific maps of the start (SOS) and end (EOS) of the growing seasons for key temporary crops, initially focusing on maize and wheat. These calendars are essential for global crop mapping and monitoring, supporting the generation of high-resolution, seasonally updated crop type and irrigation maps. |
-| **Provider/Source**  | WorldCereal Consortium (funded by the European Space Agency, ESA) |
-| **Homepage/Link**    | [WorldCereal Project](https://esa-worldcereal.org/en) <br> [Global crop calendars of maize and wheat (figshare)](https://tandf.figshare.com/articles/dataset/Global_crop_calendars_of_maize_and_wheat_in_the_framework_of_the_WorldCereal_project/20005293) |
-| **License/Terms of Use** | Open and free for research and operational use under Creative Commons Attribution 4.0 License. |
-| **Spatial Coverage** | Global, with stratification into agro-ecological zones (AEZs). |
-| **Temporal Coverage** | Currently available for 2021 (Phase I); designed for seasonal and annual updates. |
-| **Spatial Resolution** | 0.5° x 0.5° latitude/longitude grid (approx. 50 km at equator); crop type maps at 10 m resolution. |
-| **Temporal Resolution** | Seasonally updated; provides start and end dates for each major growing season per crop. |
-| **Key Variables** | Start of Season (SOS), End of Season (EOS) for maize and wheat (winter and spring cereals); future versions will include additional crops (sunflower, rapeseed, millet, sorghum, barley, rye, soybean). |
+| Attribute             | Description |
+|-----------------------|-------------|
+| **Short Description** | The Jägermeyr Crop Calendar is a global dataset offering multi-year average planting (sowing) and maturity (harvest) dates for 18 major crops, distinguishing rainfed and irrigated systems at 0.5° spatial resolution. It is a composite product merging multiple observational sources, with gap-filling and spatial extrapolation to cover cultivated and uncultivated areas. Designed primarily for global gridded crop model intercomparison and climate impact studies. |
+| **Provider/Source**   | Developed by Jonas Jägermeyr and collaborators, hosted by AgMIP-GGCMI (Agricultural Model Intercomparison and Improvement Project - Global Gridded Crop Model Intercomparison) with contributions from institutions including the Potsdam Institute for Climate Impact Research and NASA GISS. |
+| **Homepage/Link**     | [Zenodo Dataset](https://doi.org/10.5281/zenodo.5062513) |
+| **License/Terms of Use** | Open for research and non-commercial use; users should cite original publications appropriately. |
+| **Spatial Coverage**  | Global land areas at 0.5° x 0.5° grid cells. |
+| **Temporal Coverage** | Multi-year average (static growing periods; no interannual variability). |
+| **Spatial Resolution**| 0.5° latitude/longitude grid cells. |
+| **Temporal Resolution**| One growing season per crop per grid cell, except for wheat (winter and spring) and rice (two main seasons). |
+| **Key Variables**     | Planting day of year (DOY), maturity (harvest) day of year (DOY), separated by rainfed and irrigated management. |
+| **Crops Covered**     | 18 crops: maize, wheat (winter and spring), rice (two seasons), soybean, barley, millet, rapeseed, rye, sorghum, sugar beet, sugar cane, cotton, cassava, groundnut, field pea, sunflower, dry bean, potato. |
 
 ## Data Access and Format
 
-| Attribute            | Description |
-|----------------------|-------------|
-| **Access Methods**   | Download from [figshare dataset page](https://tandf.figshare.com/articles/dataset/Global_crop_calendars_of_maize_and_wheat_in_the_framework_of_the_WorldCereal_project/20005293) (includes gridded SOS/EOS maps and documentation); additional products and documentation available on the [WorldCereal website](https://esa-worldcereal.org/en). |
-| **Data Formats**     | NetCDF, GeoTIFF, and CSV for spatial data; PDF and web documentation. |
-| **Data Organization**| Organized by crop, season (winter cereals, main maize, secondary maize), and grid cell; maps provided globally at 0.5° resolution. |
-| **Potential Challenges** | Currently focused on maize and wheat; spatial resolution of crop calendars is coarser (0.5°) than crop type maps (10 m); future versions will expand crop and temporal coverage. |
+| Attribute             | Description |
+|-----------------------|-------------|
+| **Access Methods**    | Download via [Zenodo](https://doi.org/10.5281/zenodo.5062513); source code and modeling scripts available on [GitHub](https://github.com/AgMIP-GGCMI/cropCalendars). |
+| **Data Formats**      | NetCDF (.nc), CSV, and R data objects. |
+| **Data Organization** | Data organized by crop, grid cell, and management system (rainfed/irrigated); includes one growing season per crop per cell except for wheat and rice with multiple seasons. |
+| **Potential Challenges** | Static averages only, no representation of crop rotations or year-to-year variability; spatial extrapolation and gap-filling applied in regions lacking observations. |
 
 ## Technical Details
 
-| Attribute            | Description |
-|----------------------|-------------|
-| **File Naming Conventions** | Files typically include crop, season, and variable (e.g., `SOS_maize_main_2021.tif`). |
-| **Variable Names & Units** | SOS (start of season), EOS (end of season); units are day-of-year (1–365/366). |
-| **Coordinate Systems** | Latitude/longitude (WGS84 datum) for gridded data; crop type maps use UTM or geographic coordinates. |
-| **Data Processing** | Crop calendars are generated by merging national/subnational calendars (GEOGLAM, USDA-FAS, FAO, ASAP) and training a spatially aware Random Forest model using ERA5 climate data to estimate SOS/EOS at each grid cell. This enables stratification into zones with similar growing seasons for crop mapping. |
-| **Handling Missing Data** | In areas lacking source data, crop calendars are simulated using climate and geographic predictors; quality flags and confidence layers are provided. |
+| Attribute             | Description |
+|-----------------------|-------------|
+| **File Naming Conventions** | Filenames typically include crop name, management system, and growth phase (e.g., `maize_rainfed_phase3.nc`). |
+| **Variable Names & Units** | `Planting_day` (DOY), `Maturity_day` (DOY); units are day of year (1–365/366). |
+| **Coordinate Systems** | Latitude and longitude in WGS 84 datum, grid cell centers. |
+| **Data Processing**   | Composite product derived by merging multiple observational sources, with gap-filling and spatial extrapolation for uncultivated or data-sparse areas. |
+| **Handling Missing Data** | Missing data gap-filled using best available sources; uncultivated areas extrapolated based on neighboring data. |
 
 ## API Information
 
-| API Availability | Description |
-|------------------|-------------|
-| **Direct API**   | No dedicated API for crop calendars. |
-| **Programmatic Access** | Data downloadable via [figshare](https://tandf.figshare.com/articles/dataset/Global_crop_calendars_of_maize_and_wheat_in_the_framework_of_the_WorldCereal_project/20005293) and [WorldCereal website](https://esa-worldcereal.org/en); can be integrated into GIS and remote sensing workflows using standard geospatial libraries. |
+| API Availability      | Description |
+|-----------------------|-------------|
+| **Direct API**        | No direct API available. |
+| **Programmatic Access** | Data and scripts can be downloaded for batch processing from [Zenodo](https://doi.org/10.5281/zenodo.5062513) and [GitHub](https://github.com/AgMIP-GGCMI/cropCalendars). R scripts support simulation and adaptation of crop calendars. |
 
 ## Relevance for Agroecological Research
 
-| Application/Strength/Limitation | Description                            |
-|---------------------------------|----------------------------------------|
-| Potential Applications  | <br> - Crop-type mapping and monitoring at global and regional scales  <br> - Crop condition monitoring, yield estimation, and forecasting   <br> - Agroecological zoning and adaptation scenario development  <br> - Supporting operational crop monitoring systems and early warning  <br> - Input for crop models and remote sensing analysis |
-| Strengths  |  <br> - Combines multiple authoritative sources and machine learning for robust, spatially explicit crop calendars  <br> - Season-specific, global coverage for maize and wheat, with future expansion to more crops  <br>- Supports high-resolution (10 m) crop type and irrigation mapping |
-| Limitations |  <br> - Currently limited to maize and wheat (expansion ongoing)  <br> - Crop calendars at 0.5° resolution, which may be coarse for local studies  <br> - Simulated data in regions with sparse observational input; users should review confidence layers|
+| Application/Strength/Limitation | Description |
+|---------------------------------|-------------|
+| **Potential Applications**      | - Calibration of crop model phenology (e.g., heat unit requirements) <br> - Harmonization of growing periods for multi-model crop simulations and climate impact assessments <br> - Evaluation of climate change impacts on crop timing and yields at regional to global scales <br> - Development of adaptation scenarios via simulation of altered planting and harvest dates |
+| **Strengths**                   | - Globally consistent, crop-specific growing periods for 18 major crops <br> - Differentiates rainfed and irrigated systems <br> - Supports reproducible, harmonized global crop modeling and climate impact research |
+| **Limitations**                | - Static multi-year averages only; no interannual variability or crop rotations <br> - Spatial extrapolation in data-poor regions may reduce local accuracy; users should verify data quality for their area of interest |
 
 ## Further Resources
 
-| Resource Type       | Description/Link |
-|---------------------|------------------|
-| **User Guides/Documentation** | [WorldCereal Final Report (PDF)](https://esa-worldcereal.org/sites/worldcereal/files/VITO-WorldCereal-rapport-FINAL_0.pdf) <br> [ESSD Data Descriptor Article](https://essd.copernicus.org/articles/15/5491/2023/) |
-| **Dataset Download** | [figshare: Global crop calendars of maize and wheat](https://tandf.figshare.com/articles/dataset/Global_crop_calendars_of_maize_and_wheat_in_the_framework_of_the_WorldCereal_project/20005293) |
-| **Community/Support** | Contact via [WorldCereal website](https://esa-worldcereal.org/en) or through project partners. |
+| Resource Type            | Description/Link |
+|--------------------------|------------------|
+| **User Guides/Documentation** | [Zenodo Dataset Documentation](https://doi.org/10.5281/zenodo.5062513); [GitHub Repository for Scripts](https://github.com/AgMIP-GGCMI/cropCalendars) |
+| **Primary Publication**  | Jägermeyr et al. (2021), "Climate impacts on global agriculture emerge earlier in new generation of climate and crop," *Nature Food*, [DOI](https://www.nature.com/articles/s43016-021-00400-y) |
+| **Additional Studies**   | Minoli et al. (2022), "Global crop yields can be lifted by timely adaptation of growing periods to climate change," *Nature Communications*, [DOI](https://doi.org/10.1038/s41467-022-34411-5) |
+| **Community/Support**    | Contact dataset authors via Zenodo or institutional affiliations listed in the dataset record |
 
 # 3. MIRCA-OS (Monthly Irrigated and Rainfed Cropped Area, Open Source)
 
@@ -179,62 +181,65 @@
 | **Dataset Download** | [HydroShare MIRCA-OS Dataset](https://www.hydroshare.org/resource/60a890eb841c460192c03bb590687145/) |
 | **Community/Support** | Contact dataset authors via GitHub or corresponding publication. |
 
-# 4. TerraClimate
+# 4. WorldCereal Project Crop Calendars
 
-*TerraClimate is a foundational resource for agroecological, ecological, and hydrological research, offering consistent, high-resolution climate and water balance data for global terrestrial surfaces.*
+*WorldCereal crop calendars are a foundational input for global crop mapping and monitoring, enabling harmonized and reproducible assessments of crop seasonality and supporting operational agricultural monitoring at scale.*
 
 ## Overview
 
 | Attribute            | Description |
 |----------------------|-------------|
-| **Short Description** | TerraClimate is a global, high-resolution (~4 km, 1/24°) monthly dataset of climate and climatic water balance variables for terrestrial surfaces, spanning from 1958 to the present. It blends high-resolution climatological normals with coarser time-varying data to provide detailed, temporally consistent climate information. |
-| **Provider/Source**  | Climatology Lab, University of California Merced (UCM) |
-| **Homepage/Link**    | [Climatology Lab TerraClimate](https://www.climatologylab.org/terraclimate.html) |
-| **License/Terms of Use** | Public domain (Creative Commons CC0 license); free for research and operational use. |
-| **Spatial Coverage** | Global (all terrestrial surfaces). |
-| **Temporal Coverage** | January 1958 to present (updated annually). |
-| **Spatial Resolution** | 1/24° (~4 km) latitude/longitude grid. |
-| **Temporal Resolution** | Monthly. |
-| **Key Variables** | Precipitation, maximum temperature, minimum temperature, wind speed, vapor pressure, vapor pressure deficit, downward shortwave radiation, reference evapotranspiration, actual evapotranspiration, climatic water deficit, soil moisture, runoff, snow water equivalent, Palmer Drought Severity Index (PDSI). |
+| **Short Description** | The WorldCereal Project Crop Calendars provide global, season-specific maps of the start (SOS) and end (EOS) of the growing seasons for key temporary crops, initially focusing on maize and wheat. These calendars are essential for global crop mapping and monitoring, supporting the generation of high-resolution, seasonally updated crop type and irrigation maps. |
+| **Provider/Source**  | WorldCereal Consortium (funded by the European Space Agency, ESA) |
+| **Homepage/Link**    | [WorldCereal Project](https://esa-worldcereal.org/en) <br> [Global crop calendars of maize and wheat (figshare)](https://tandf.figshare.com/articles/dataset/Global_crop_calendars_of_maize_and_wheat_in_the_framework_of_the_WorldCereal_project/20005293) |
+| **License/Terms of Use** | Open and free for research and operational use under Creative Commons Attribution 4.0 License. |
+| **Spatial Coverage** | Global, with stratification into agro-ecological zones (AEZs). |
+| **Temporal Coverage** | Currently available for 2021 (Phase I); designed for seasonal and annual updates. |
+| **Spatial Resolution** | 0.5° x 0.5° latitude/longitude grid (approx. 50 km at equator); crop type maps at 10 m resolution. |
+| **Temporal Resolution** | Seasonally updated; provides start and end dates for each major growing season per crop. |
+| **Key Variables** | Start of Season (SOS), End of Season (EOS) for maize and wheat (winter and spring cereals); future versions will include additional crops (sunflower, rapeseed, millet, sorghum, barley, rye, soybean). |
 
 ## Data Access and Format
 
 | Attribute            | Description |
 |----------------------|-------------|
-| **Access Methods**   | Download via [Climatology Lab website](https://www.climatologylab.org/terraclimate.html), [Microsoft Planetary Computer](https://planetarycomputer.microsoft.com/dataset/terraclimate), [Google Earth Engine](https://developers.google.com/earth-engine/datasets/catalog/IDAHO_EPSCOR_TERRACLIMATE), and THREDDS servers. |
-| **Data Formats**     | NetCDF (.nc), GeoTIFF (.tif) for some derived products. |
-| **Data Organization**| Files organized by variable and year/month; NetCDF files contain multi-dimensional arrays (time, latitude, longitude, variable). |
-| **Potential Challenges** | Large file sizes; requires software (e.g., netCDF4, xarray, raster, R) for handling; be aware of missing data flags and annual updates. |
+| **Access Methods**   | Download from [figshare dataset page](https://tandf.figshare.com/articles/dataset/Global_crop_calendars_of_maize_and_wheat_in_the_framework_of_the_WorldCereal_project/20005293) (includes gridded SOS/EOS maps and documentation); additional products and documentation available on the [WorldCereal website](https://esa-worldcereal.org/en). |
+| **Data Formats**     | NetCDF, GeoTIFF, and CSV for spatial data; PDF and web documentation. |
+| **Data Organization**| Organized by crop, season (winter cereals, main maize, secondary maize), and grid cell; maps provided globally at 0.5° resolution. |
+| **Potential Challenges** | Currently focused on maize and wheat; spatial resolution of crop calendars is coarser (0.5°) than crop type maps (10 m); future versions will expand crop and temporal coverage. |
 
 ## Technical Details
 
 | Attribute            | Description |
 |----------------------|-------------|
-| **File Naming Conventions** | Typically includes variable name, year, and month (e.g., `TerraClimate_ppt_1981.nc`). |
-| **Variable Names & Units** | See documentation; e.g., `ppt` (precipitation, mm), `tmax`/`tmin` (max/min temperature, °C), `ws` (wind speed, m/s), `srad` (solar radiation, W/m²), `aet` (actual evapotranspiration, mm), `pet` (reference evapotranspiration, mm), etc. |
-| **Coordinate Systems** | Latitude and longitude (WGS 84 datum), grid cell centers. |
-| **Data Processing** | Combines WorldClim v2 climatological normals with CRU Ts4.0 and JRA55 reanalysis for monthly variability, using climatically aided interpolation. Water balance variables are generated using a modified Thornthwaite-Mather model. |
-| **Handling Missing Data** | Missing values are flagged; users should check metadata and handle fill values appropriately. |
+| **File Naming Conventions** | Files typically include crop, season, and variable (e.g., `SOS_maize_main_2021.tif`). |
+| **Variable Names & Units** | SOS (start of season), EOS (end of season); units are day-of-year (1–365/366). |
+| **Coordinate Systems** | Latitude/longitude (WGS84 datum) for gridded data; crop type maps use UTM or geographic coordinates. |
+| **Data Processing** | Crop calendars are generated by merging national/subnational calendars (GEOGLAM, USDA-FAS, FAO, ASAP) and training a spatially aware Random Forest model using ERA5 climate data to estimate SOS/EOS at each grid cell. This enables stratification into zones with similar growing seasons for crop mapping. |
+| **Handling Missing Data** | In areas lacking source data, crop calendars are simulated using climate and geographic predictors; quality flags and confidence layers are provided. |
 
 ## API Information
 
 | API Availability | Description |
 |------------------|-------------|
-| **Direct API**   | No dedicated API. |
-| **Programmatic Access** | Accessible via [Google Earth Engine](https://developers.google.com/earth-engine/datasets/catalog/IDAHO_EPSCOR_TERRACLIMATE), [Microsoft Planetary Computer](https://planetarycomputer.microsoft.com/dataset/terraclimate), and THREDDS servers; can be scripted in Python, R, or other languages using standard geospatial libraries. |
+| **Direct API**   | No dedicated API for crop calendars. |
+| **Programmatic Access** | Data downloadable via [figshare](https://tandf.figshare.com/articles/dataset/Global_crop_calendars_of_maize_and_wheat_in_the_framework_of_the_WorldCereal_project/20005293) and [WorldCereal website](https://esa-worldcereal.org/en); can be integrated into GIS and remote sensing workflows using standard geospatial libraries. |
 
 ## Relevance for Agroecological Research
 
 | Application/Strength/Limitation | Description                            |
 |---------------------------------|----------------------------------------|
-| Potential Applications |  <br> - Climate trend and variability analysis at local to global scales  <br> - Drought monitoring, water balance studies, and agricultural risk assessment  <br> - Crop yield modeling, agroclimatic zoning, and ecological/hydrological modeling  <br> - Validation and downscaling of coarser climate datasets |
-|Strengths | <br> - High spatial resolution (~4 km) and long temporal coverage (1958–present) <br> - Comprehensive set of climate and water balance variables  <br> - Freely available and widely validated against station and streamflow data|
-|Limitations|  <br> - Monthly temporal resolution may not capture short-term extremes <br> - Large data volumes require robust data handling tools <br> - Some variables are model-derived and may have uncertainties in data-sparse regions |
+| Potential Applications  | <br> - Crop-type mapping and monitoring at global and regional scales  <br> - Crop condition monitoring, yield estimation, and forecasting   <br> - Agroecological zoning and adaptation scenario development  <br> - Supporting operational crop monitoring systems and early warning  <br> - Input for crop models and remote sensing analysis |
+| Strengths  |  <br> - Combines multiple authoritative sources and machine learning for robust, spatially explicit crop calendars  <br> - Season-specific, global coverage for maize and wheat, with future expansion to more crops  <br>- Supports high-resolution (10 m) crop type and irrigation mapping |
+| Limitations |  <br> - Currently limited to maize and wheat (expansion ongoing)  <br> - Crop calendars at 0.5° resolution, which may be coarse for local studies  <br> - Simulated data in regions with sparse observational input; users should review confidence layers|
 
 ## Further Resources
 
 | Resource Type       | Description/Link |
 |---------------------|------------------|
-| **User Guides/Documentation** | [Climatology Lab TerraClimate](https://www.climatologylab.org/terraclimate.html), [Scientific Data article](https://www.nature.com/articles/sdata2017191) |
-| **Community/Support** | No dedicated forum; general support via Climatology Lab or climate data user communities. |
-| **R Package** | [datazoom.amazonia vignette for TerraClimate](https://cran.r-project.org/web/packages/datazoom.amazonia/vignettes/TERRACLIMATE.html) |
+| **User Guides/Documentation** | [WorldCereal Final Report (PDF)](https://esa-worldcereal.org/sites/worldcereal/files/VITO-WorldCereal-rapport-FINAL_0.pdf) <br> [ESSD Data Descriptor Article](https://essd.copernicus.org/articles/15/5491/2023/) |
+| **Dataset Download** | [figshare: Global crop calendars of maize and wheat](https://tandf.figshare.com/articles/dataset/Global_crop_calendars_of_maize_and_wheat_in_the_framework_of_the_WorldCereal_project/20005293) |
+| **Community/Support** | Contact via [WorldCereal website](https://esa-worldcereal.org/en) or through project partners. |
+
+
+

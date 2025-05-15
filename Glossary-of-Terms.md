@@ -17,14 +17,10 @@ This page serves as the central repository for key terms, definitions, and formu
 
 The AE project assesses several key climate hazards, each defined by specific indicators and categorized by severity. This structured approach supports robust climate risk assessment and informs adaptation planning across sectors. This section is designed to help users understand how different hazards are identified, measured, and categorized.
 
-**Hazards Covered**
-
-**Heat Stress**
-
+<br> **Hazards Covered**
+<br>**Heat Stress**
 <br> -For humans
 <br> -For livestock
 <br> -For crops
-
-**Drought Stress**
-
-**Waterlogging/Flooding Stress**
+<br>**Drought Stress**
+<br>**Waterlogging/Flooding Stress**

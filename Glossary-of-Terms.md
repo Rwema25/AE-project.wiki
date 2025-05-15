@@ -26,10 +26,11 @@ The AE project assesses several key climate hazards, each defined by specific in
 <br>**Waterlogging/Flooding Stress**
 
 ## GitHub links
-<br> **For downloading the datasets**
+<br> **For downloading the datasets:**
 On this [GitHub](https://github.com/AdaptationAtlas/hazards/blob/main/R/01_download_data/download_rawCMIP6.R), you find a script / function that helps download the dataset based on specified dates and/or spatial domain. The five datasets covered are CHIRPS/CHIRTS (from the Climate Hazards Group), AgERA5 (from the EU Copernicus service), CMIP6 projections, and crop calendars.
 
-<br> **For calculating hazards**
+<br> **For calculating hazards:**
 On this [GitHub](https://github.com/AdaptationAtlas/hazards/blob/main/R/04_indices/calc_HSH.R), you find a script / function that helps calculate hazards indices from the five datasets downloaded (CHIRPS/CHIRTS (from the Climate Hazards Group), AgERA5 (from the EU Copernicus service), CMIP6 projections, and crop calendars).
 
 ## Acronyms
+ GitHub metadata to adopt: [GitHub](https://github.com/AdaptationAtlas/hazards_prototype/blob/main/metadata/haz_metadata.csv)

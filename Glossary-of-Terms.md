@@ -3,5 +3,5 @@ This page serves as the central repository for key terms, definitions, and formu
 ## Terms relating to climate change and climate action
 
 | Terms | Definitions |
-|-------|-------------|
+|-------|:-------------|
 |indicator |An indicator is a quantitative, qualitative, or binary variable that can be measured, calculated, or described, representing the status of operations, management, conditions, or impacts|

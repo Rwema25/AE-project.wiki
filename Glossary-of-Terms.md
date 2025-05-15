@@ -15,7 +15,7 @@ This page serves as the central repository for key terms, definitions, and formu
 
 ## Hazards definitions
 
-The AE project assesses several key climate hazards, each defined by specific indicators and categorized by severity. This structured approach supports robust climate risk assessment and informs adaptation planning across sectors. This section is designed to help users understand how different hazards are identified, measured, and categorized.
+The AE project assesses several key climate hazards, each defined by specific indicators and categorized by severity. This structured approach supports robust climate risk assessment and informs adaptation planning across sectors. This section is designed to help users understand how different hazards are identified, measured, and categorized. Further details on the hazards are available on [GitHub](https://github.com/AdaptationAtlas/hazards/wiki/Hazards-definitions)
 
 <br> **Hazards Covered**
 <br>**Heat Stress**

@@ -14,3 +14,5 @@ This page serves as the central repository for key terms, definitions, and formu
 | Site | Location with geographical boundaries, and on which activities under the control of an organization can be carried out |
 
 ## Hazards definitions
+
+The AE project assesses several key climate hazards, each defined by specific indicators and categorized by severity. This structured approach supports robust climate risk assessment and informs adaptation planning across sectors. This section is designed to help users understand how different hazards are identified, measured, and categorized.

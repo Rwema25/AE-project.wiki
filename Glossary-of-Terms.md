@@ -6,3 +6,4 @@ This page serves as the central repository for key terms, definitions, and formu
 |-------|:-------------|
 |Indicator |An indicator is a quantitative, qualitative, or binary variable that can be measured, calculated, or described, representing the status of operations, management, conditions, or impacts|
 | Hazard | potential source of injury or damage to the health of people, or damage to property or the environment |
+| Site | location with geographical boundaries, and on which activities under the control of an organization can be carried out |

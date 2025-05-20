@@ -1,6 +1,6 @@
 This page systematically presents the climate datasets used in this study, covering their key characteristics, accessibility procedures, and their specific value for advancing agroecological research.
 
-## Summary
+# Summary
 | Dataset Name | Short Description | Provider/Source | Spatial Coverage | Temporal Coverage | Spatial Resolution | Temporal Resolution | Key Variables | Access Methods | License/Terms of Use | Potential Applications (Agroecological) |
 |---|---|---|---|---|---|---|---|---|---|---|
 | CHIRPS | High-resolution, quasi-global rainfall dataset blending satellite imagery and station data | [Climate Hazards Center (CHC), UCSB](https://www.chc.ucsb.edu/data/chirps) | Quasi-global, 50°S to 50°N | January 1, 1981, to near-present | 0.05° x 0.05° | Daily, pentadal, dekadal, monthly | Precipitation (mm) | FTP/HTTP, FEWS NET, GEE, R Package | Generally open for research and non-commercial use | Rainfall pattern analysis, drought monitoring, crop yield modeling |

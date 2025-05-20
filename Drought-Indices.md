@@ -1,5 +1,14 @@
 # Drought Indicators and Indices
 
+# Summary
+| Drought Type         | Definition & Focus                                                                 | Key Indices                                      | Primary Indicators                                    | Typical Applications                               |
+|----------------------|-----------------------------------------------------------------------------------|--------------------------------------------------|------------------------------------------------------|----------------------------------------------------|
+| **Meteorological**   | Precipitation deficit relative to regional norms over specific periods             | - Standardized Precipitation Index (SPI) <br> - Percentage of Normal Precipitation | - Precipitation data <br> - Climate norms            | Early drought detection, regional dry spell analysis|
+| **Agricultural**     | Soil moisture deficits impacting crops/livestock                                   | - Palmer Drought Severity Index (PDSI) <br> - Vegetation Condition Index (VCI) <br> - Soil Moisture Index | - Soil moisture <br> - NDVI <br> - Evapotranspiration data | Crop stress monitoring, irrigation planning         |
+| **Hydrological**     | Surface/subsurface water shortages (rivers, lakes, groundwater)                    | - Surface Water Supply Index (SWSI) <br> - Streamflow Index <br> - Reservoir Levels | - River discharge <br> - Snowpack <br> - Groundwater levels | Water supply management, drought impact assessment  |
+| **Socioeconomic**    | Water scarcity affecting human activities & economic systems                       | - No single index <br> - Economic impact assessments | - Water prices <br> - Crop yield data <br> - Employment stats | Resource allocation, policy development             |
+
+
 ## 1. Introduction 
 
 ### 1.1. Definition of Drought 

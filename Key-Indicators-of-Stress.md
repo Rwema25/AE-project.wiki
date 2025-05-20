@@ -12,6 +12,21 @@ These are measurements of the climatic factors themselves and their deviations f
 |Hot Night	|A night when the daily minimum temperature exceeds a specific threshold (e.g., 20°C, 25°C, or a percentile of historical data).|
 |Frost Day |	A day when the daily minimum temperature falls below 0°C.|
 
+# Hazards
+| Hazard Category            | Index/Indicator | Full Name / Description                                                                 | Example / Application                                                                                   |
+|----------------------------|-----------------|-----------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------|
+| **Drought Stress**         | NDD             | Number of Dry Days: Counts days with little or no rainfall, indicating dry spells.       | 45 dry days during the growing season may lead to crop wilting and reduced yields.                      |
+|                            | NDWS            | Number of Soil Moisture Stress Days: Days when soil moisture is below a critical level.  | 20 days with soil moisture below 40% FC signals irrigation need for maize.                              |
+|                            | TAI             | Thornthwaite’s Aridity Index: Quantifies long-term dryness using precipitation and PET.  | TAI < 0.5 indicates arid conditions, guiding drought preparedness plans.                                |
+| **Heat Stress**            | NTx35           | Number of Heat Stress Days (Tmax > 35ºC): Days with max temp above 35ºC for crops.       | 12 days >35ºC during flowering can cause rice sterility and yield loss.                                 |
+|                            | NTx40           | Number of Extreme Heat Stress Days (Tmax > 40ºC): Days with max temp above 40ºC.         | 5 days >40ºC may cause maize leaf scorching and kernel abortion.                                        |
+|                            | HSM_NTx35       | Heat Stress for Maize (NTx35 during maize season): Days >35ºC during maize growth.       | 7 days >35ºC in maize growing period may reduce grain fill and final yield.                             |
+|                            | HSH             | Human Heat Stress Index: Combines temperature and humidity to assess human heat risk.    | HSH > threshold triggers public health warnings during heatwaves.                                       |
+|                            | THI             | Cattle Thermal Humidity Index: Assesses heat stress risk for livestock.                  | THI > 72 signals risk of reduced milk yield and heat stress in dairy cattle.                            |
+| **Waterlogging & Flooding**| NDWL0           | Days with Soil Waterlogging at Saturation: Days soil moisture at or above saturation.    | 10 days of saturation after heavy rain may cause root rot in soybeans.                                  |
+|                            | NDWL50          | Days with Waterlogging at 50% FC-Sat: Days soil is midway between field capacity & sat.  | 15 days in this state can delay wheat planting and reduce seedling emergence.                           |
+
+
 ## Calculation Methods and Formulas
 These indicators are typically calculated from daily temperature data (Tmax and Tmin).
 

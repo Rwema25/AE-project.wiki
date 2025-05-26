@@ -36,3 +36,20 @@ To ensure the selection of optimal climate datasets for agroecological research,
 - **Climate Adaptation Prioritization:**  
   - The methodology to prioritize climate adaptation measures in urban areas uses similar multi-criteria approaches.  
   - [*Sustainability* **12**(12), 4807 (2020).](https://www.mdpi.com/2071-1050/12/12/4807)
+
+### Prioritized Dataset List
+
+Based on the weighted scores (using the illustrative, nuanced approach):
+
+| Rank | Dataset      | Weighted Score | Notes/Strengths                                      |
+|------|-------------|----------------|------------------------------------------------------|
+| 1    | CHIRPS      | 4.8            | Essential precip, high res, strong integration       |
+| 1    | AgERA5      | 4.8            | Key ag variables, high res, tailored for agriculture |
+| 2    | TerraClimate| 4.7            | Water balance, high res, global, accessible          |
+| 2    | IMERG       | 4.7            | High-res precip, global, accessible                  |
+| 2    | TAMSAT      | 4.7            | Africa-focused, very high res, accessible            |
+| 2    | CHIRTS      | 4.7            | Essential temp, high res, strong integration         |
+| 3    | ERA5        | 4.2            | Broad variables, high res, strong integration        |
+| 4    | NEX-GDDP    | 4.1            | Future projections, downscaled, accessible           |
+| 5    | NASA POWER  | 4.0            | Solar, temp, global, but coarser res                 |
+| 6    | CMIP6       | 3.9            | Future scenarios, coarser res, less direct for ag    |

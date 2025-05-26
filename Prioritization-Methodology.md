@@ -43,21 +43,6 @@ To ensure the selection of optimal climate datasets for agroecological research,
 
 ### Prioritized Dataset List
 
-Based on the weighted scores (using the illustrative, nuanced approach):
-
-| Dataset      | Relevance | Spatial/Temp | Accessibility | Integration | Quality | Weighted Score |
-|--------------|-----------|--------------|---------------|-------------|---------|----------------|
-| CHIRPS       | 5         | 5            | 5             | 5           | 5       | 4.8            |
-| CHIRTS       | 5         | 5            | 5             | 4           | 5       | 4.7            |
-| ERA5         | 4         | 4            | 4             | 5           | 5       | 4.2            |
-| AgERA5       | 5         | 5            | 4             | 5           | 5       | 4.8            |
-| CMIP6        | 4         | 3            | 4             | 4           | 5       | 3.9            |
-| NEX-GDDP     | 4         | 4            | 4             | 4           | 5       | 4.1            |
-| NASA POWER   | 4         | 3            | 5             | 4           | 5       | 4.0            |
-| TerraClimate | 5         | 5            | 5             | 4           | 5       | 4.7            |
-| IMERG        | 5         | 5            | 5             | 4           | 5       | 4.7            |
-| TAMSAT       | 5         | 5            | 5             | 4           | 5       | 4.7            |
-
 
 | Rank | Dataset      | Weighted Score | Notes/Strengths                                      |
 |------|-------------|----------------|------------------------------------------------------|

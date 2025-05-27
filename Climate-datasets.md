@@ -534,7 +534,7 @@ This page systematically presents the climate datasets used in this study, cover
 | Attribute                       | Description                                    |
 | :------------------------------ | :--------------------------------------------- |
 | **File Naming Conventions** | Typically include the product name (`TAMSAT`), temporal resolution (e.g., `daily`, `dekadal`, `monthly`), year, and potentially the day or month. Refer to the TAMSAT website and the filenames of downloaded data for the exact conventions.  |
-| **Variable Names & Units** | The primary rainfall variable is usually named something like `rainfall` or `precip`. Units are typically millimeters (`mm`). Check the metadata within the NetCDF files for confirmation of variable names and units.   |
+| **Variable Names & Units** | The primary rainfall variable is usually named `precip`. Units are typically millimeters (`mm`). Check the metadata within the NetCDF files for more information on variables and units.   |
 | **Coordinate Systems** | Uses latitude and longitude coordinates. The specific datum is usually WGS 84 but should be verified in the NetCDF metadata. |
 | **Data Processing** | Utilize standard geospatial and NetCDF processing libraries in your chosen programming language (e.g., `xarray`, `rioxarray`, `netCDF4` in Python; `raster` in R). Be prepared to handle spatial subsets for specific agricultural regions within Africa. Consider implementing functions for temporal aggregation or disaggregation if needed. Pay attention to any missing data flags or quality control layers that might be provided. |
 
@@ -557,7 +557,7 @@ This page systematically presents the climate datasets used in this study, cover
 | Resource Type             | Description/Link                                                |
 | :-------------------------- | :------------------------------------------------------------ |
 | **Publications** | The TAMSAT website ([https://www.tamsat.org.uk/](https://www.tamsat.org.uk/)) often lists key publications describing the dataset methodology and validation. Search for "TAMSAT rainfall" in scientific databases like Google Scholar.  |
-| **User Guides/Documentation** | The TAMSAT website is the primary source for user guides, data documentation, and any FAQs. Look for sections like "Data," "Documentation," or "About TAMSAT." They might provide specific guidelines for data access and usage.   |
+| **User Guides/Documentation** | The TAMSAT website is the primary source for user guides, data documentation, and any FAQs. Look for sections like "Data," "Documentation," or "About TAMSAT." They provide specific guidelines for data access and usage.   |
 | **Community/Support** | The TAMSAT website might provide contact information for inquiries or support. You could also look for relevant discussions in online forums or communities focused on African climate data or remote sensing in agriculture.    |
 
 

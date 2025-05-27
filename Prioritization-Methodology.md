@@ -56,3 +56,34 @@ To ensure the selection of optimal climate datasets for agroecological research,
 | 4    | NEX-GDDP    | 4.1            | Future projections, downscaled, accessible           |
 | 5    | NASA POWER  | 4.0            | Solar, temp, global, but coarser res                 |
 | 6    | CMIP6       | 3.9            | Future scenarios, coarser res, less direct for ag    |
+
+
+## Indicator Prioritization Methodology
+
+Indicators were prioritized using a multi-criteria matrix, scoring each index on relevance to key hazards, scientific consensus, crop/livestock specificity, data availability, computation feasibility, and management impact. Those with the highest total scores were selected as core indicators for our climate data tool. This approach ensures that our indicator set is robust, actionable, and grounded in both science and practical application.
+
+## Indicator Prioritization Matrix
+
+We used a multi-criteria matrix to prioritize climate hazard indicators for inclusion in our climate data tool. Each indicator was scored from 1 (lowest) to 3 (highest) against the following criteria:
+
+- **Relevance to key agroecological hazards** (drought, heat, waterlogging, compound events)
+- **Scientific consensus and prevalence** in literature/operational use
+- **Crop/livestock specificity** (can thresholds be tailored?)
+- **Data availability** (open-access, spatial/temporal coverage)
+- **Computation feasibility** (existing scripts, APIs, packages)
+- **Impact on management and decision-making**
+
+| Indicator                    | Relevance | Scientific Consensus | Crop/Livestock Specificity | Data Availability | Computation Feasibility | Management Impact | Total Score | Priority |
+|------------------------------|:---------:|:-------------------:|:-------------------------:|:-----------------:|:----------------------:|:-----------------:|:-----------:|:--------:|
+| SPI (Standardized Precipitation Index) |   3   |      3            |        1                  |      3            |         3              |       2           |     15      | High     |
+| SPEI (Standardized Precipitation Evapotranspiration Index) |   3   |      3            |        1                  |      3            |         3              |       2           |     15      | High     |
+| Soil Moisture Anomaly        |   3   |      2            |        2                  |      2            |         2              |       3           |     14      | High     |
+| NTX (Number of Hot Days)     |   3   |      2            |        2                  |      3            |         2              |       3           |     15      | High     |
+| THI (Temperature Humidity Index, Livestock) |   2   |      2            |        2                  |      2            |         2              |       2           |     12      | Medium   |
+| VPD (Vapor Pressure Deficit) |   2   |      2            |        2                  |      2            |         2              |       2           |     12      | Medium   |
+| Days Soil Moisture > Field Capacity |   2   |      1            |        2                  |      2            |         2              |       2           |     11      | Medium   |
+
+*Each criterion is scored from 1 (lowest) to 3 (highest). The total score is the sum across all criteria.*
+
+
+

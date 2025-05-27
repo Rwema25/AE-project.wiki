@@ -1,4 +1,4 @@
-This page systematically presents the climate datasets used in this study, covering their key characteristics, accessibility procedures, and their specific value for advancing agroecological research. The datasets were evaluated and prioritized based on criteria critical for agricultural applications, data integration, and scientific rigor ([Prioritization method]())
+This page systematically presents the climate datasets used in this study, covering their key characteristics, accessibility procedures, and their specific value for advancing agroecological research. The datasets were evaluated and prioritized based on criteria critical for agricultural applications, data integration, and scientific rigor ([Prioritization method](https://github.com/Rwema25/AE-project/wiki/Prioritization-Methodology))
 
 # Summary
 

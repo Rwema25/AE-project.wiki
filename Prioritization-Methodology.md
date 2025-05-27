@@ -87,4 +87,5 @@ We used a multi-criteria matrix to prioritize climate hazard indicators for incl
 
 ### References
 
-The prioritization of climate hazard indicators in this toolkit follows established multi-criteria decision analysis (MCDA) practices as recommended by [WMO (2016)](https://library.wmo.int/doc_num.php?explnum_id=3314) and [FAO/CGIAR (2018)](https://cgspace.cgiar.org/bitstream/handle/10568/100289/CSA_Handbook.pdf), and as described by [Hinkel (2009)](https://doi.org/10.1016/j.ecolind.2008.01.012), ensuring transparency and scientific rigor in indicator selection.
+Hinkel, J. (2009). [The PIAM Approach: A Framework for Multi-Criteria Selection of Indicators for Integrated Assessment](https://doi.org/10.1016/j.ecolind.2008.01.012). *Ecological Indicators*, 9(1), 89–103.
+

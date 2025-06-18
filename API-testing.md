@@ -14,5 +14,171 @@
 | NASA POWER (Prediction Of Worldwide Energy Resources)                   | Yes                        | Yes (registration and API key required)    | NASA POWER API available; requires EarthData login and token for access.                             |
 | CMIP6 (Coupled Model Intercomparison Project Phase 6)                   | Yes (via some services)     | Depends on service (e.g., Open-Meteo no key, others yes) | Accessible via APIs like Open-Meteo Climate API (no key) and others that may require registration. |
 
+### Open-Meteo Climate API Testing with CMIP6 Climate Model Data
 
+In this section, we present the results of our testing of the **Open-Meteo Climate API**, which provides high-resolution climate model data from **CMIP6** simulations. The API allows querying daily climate variables such as maximum temperature and precipitation for specified locations and time periods. Our testing focused on retrieving data for Nairobi, Kenya, over the year 2024, handling API constraints, and evaluating performance and data quality.
 
+The following table summarizes the key aspects of the API testing process, including request parameters, data retrieval, error handling, and observed limitations.
+| Test Aspect         | Description / Result                                                                                              |
+|---------------------|-----------------------------------------------------------------------------------------------------------------|
+| **API Endpoint**    | - `https://climate-api.open-meteo.com/v1/climate`                                                                |
+| **Authentication**  | - No authentication or API key required for non-commercial use                                                   |
+| **Request Parameters** | - Latitude: -1.2921 (Nairobi)  <br> - Longitude: 36.8219  <br> - Date range: chunked intervals (initially 10-day limit observed, monthly chunks implemented for convenience)  <br> - Model: `MRI_AGCM3_2_S`  <br> - Variables: daily max temperature, precipitation  <br> - Units: Celsius, mm  <br> - Time format: ISO8601 |
+| **Data Retrieval**  | - Successfully retrieved daily climate model data in chunks  <br> - Combined monthly chunks to form a full year dataset |
+| **Data Format**     | - JSON response parsed into R list  <br> - Converted into clean data frame with columns: date, temperature_max_c, precipitation_mm |
+| **Response Time**   | - Average ~0.19 seconds per monthly chunk  <br> - First request slightly longer (~1 second)                       |
+| **Error Handling**  | - Used `tryCatch()` to handle request failures gracefully  <br> - Warnings printed for failed requests without stopping the loop |
+| **Data Completeness** | - Full year (2024) daily data obtained by aggregating chunked requests  <br> - Duplicate rows removed            |
+| **Data Accuracy**   | - Data matches expected climate model outputs for Nairobi region and specified variables                         |
+| **Limitations**     | - API enforces maximum date range per request of approximately **10 days** (empirically observed)  <br> - Chunking required for longer periods (months, years) |
+| **Usability**       | - Easy integration with R packages (`httr`, `jsonlite`, `dplyr`)  <br> - No API key needed  <br> - Flexible parameterization |
+| **Scalability**     | - Chunked requests enable multi-year dataset retrieval  <br> - Total time scales with number of chunks requested  |
+| **Documentation**   | - API usage and testing process documented with clear tables and explanations  <br> - Official API docs: [Open-Meteo Climate API](https://open-meteo.com/en/docs/climate-api)  <br> - Markdown format used for easy integration and version tracking |
+
+To illustrate the practical implementation of this testing approach, the following R code demonstrates how to retrieve and aggregate monthly climate data chunks from the Open-Meteo Climate API for Nairobi in 2024, including error handling and timing of requests.
+
+```r
+library(httr)
+library(jsonlite)
+library(dplyr)
+
+url <- "https://climate-api.open-meteo.com/v1/climate"
+
+# Function to get data for a given date range
+get_climate_data <- function(start_date, end_date) {
+  params <- list(
+    latitude = -1.2921,
+    longitude = 36.8219,
+    start_date = start_date,
+    end_date = end_date,
+    models = "MRI_AGCM3_2_S",
+    daily = "temperature_2m_max,precipitation_sum",
+    temperature_unit = "celsius",
+    precipitation_unit = "mm",
+    timeformat = "iso8601"
+  )
+  
+  response <- GET(url, query = params)
+  if (status_code(response) == 200) {
+    data <- content(response, as = "parsed", type = "application/json")
+    dates <- unlist(data$daily$time)
+    temp_max <- unlist(data$daily$temperature_2m_max)
+    precip <- unlist(data$daily$precipitation_sum)
+    df <- data.frame(
+      date = as.Date(dates),
+      temperature_max_c = temp_max,
+      precipitation_mm = precip
+    )
+    return(df)
+  } else {
+    warning(paste("Request failed with status:", status_code(response), "for", start_date, "to", end_date))
+    return(NULL)
+  }
+}
+
+# Create a sequence of monthly intervals for 2024
+start_dates <- seq(as.Date("2024-01-01"), as.Date("2024-12-01"), by = "month")
+end_dates <- seq(as.Date("2024-01-31"), as.Date("2024-12-31"), by = "month")
+# Make sure both vectors are the same length
+if(length(end_dates) < length(start_dates)) {
+  end_dates <- c(end_dates, as.Date("2024-12-31"))
+}
+
+# Initialize empty data frame
+full_year_data <- data.frame()
+
+# Loop over each month and append data with timing
+for (i in seq_along(start_dates)) {
+  cat("Fetching data from", as.character(start_dates[i]), "to", as.character(end_dates[i]), "\n")
+  
+  time_taken <- system.time({
+    monthly_data <- tryCatch(
+      get_climate_data(as.character(start_dates[i]), as.character(end_dates[i])),
+      error = function(e) {
+        cat("Error for", as.character(start_dates[i]), "to", as.character(end_dates[i]), "\n")
+        return(NULL)
+      }
+    )
+  })
+  
+  cat("Time taken:", time_taken["elapsed"], "seconds\n\n")
+  
+  if(!is.null(monthly_data)) {
+    full_year_data <- bind_rows(full_year_data, monthly_data)
+  }
+}
+
+# Remove duplicate rows if any
+full_year_data <- distinct(full_year_data)
+
+print(full_year_data)
+```
+Below is a sample of the output generated by the R code, showing daily maximum temperature and precipitation data retrieved from the **Open-Meteo Climate API** for Nairobi in 2024.
+```
+> print(full_year_data)
+          date temperature_max_c precipitation_mm
+1   2024-01-01              29.3             0.00
+2   2024-01-02              28.5             1.46
+3   2024-01-03              26.8             2.19
+4   2024-01-04              26.7             0.00
+5   2024-01-05              27.1             0.00
+6   2024-01-06              29.8             0.88
+7   2024-01-07              28.1             6.00
+8   2024-01-08              24.8             9.36
+9   2024-01-09              19.7             0.44
+10  2024-01-10              22.0             0.88
+11  2024-01-11              23.1             0.44
+12  2024-01-12              23.9             1.32
+13  2024-01-13              25.1             1.76
+14  2024-01-14              26.0             0.15
+15  2024-01-15              27.3             0.00
+16  2024-01-16              28.1             0.00
+17  2024-01-17              27.9             0.00
+18  2024-01-18              29.0             0.00
+19  2024-01-19              29.6             0.00
+20  2024-01-20              29.7             0.00
+21  2024-01-21              29.5             0.00
+22  2024-01-22              28.4             0.00
+23  2024-01-23              29.2             0.00
+24  2024-01-24              30.5             0.00
+25  2024-01-25              29.2             0.00
+26  2024-01-26              28.4             0.00
+27  2024-01-27              27.4             0.00
+28  2024-01-28              28.1             0.00
+29  2024-01-29              28.5             0.00
+30  2024-01-30              29.1             0.00
+31  2024-01-31              28.7             0.00
+32  2024-02-01              26.9             0.00
+33  2024-02-02              25.1             0.15
+34  2024-02-03              27.6             0.00
+35  2024-02-04              25.3             0.74
+36  2024-02-05              26.4             0.30
+37  2024-02-06              27.1             0.00
+38  2024-02-07              29.4             0.00
+39  2024-02-08              27.7             0.15
+40  2024-02-09              27.1             0.15
+41  2024-02-10              27.9             0.00
+42  2024-02-11              28.3             0.00
+43  2024-02-12              29.6             0.00
+44  2024-02-13              30.3             0.89
+45  2024-02-14              31.1             0.15
+46  2024-02-15              29.8             0.00
+47  2024-02-16              29.5             0.00
+48  2024-02-17              30.6             0.00
+49  2024-02-18              30.0             0.45
+50  2024-02-19              29.6             0.00
+51  2024-02-20              29.0             0.00
+52  2024-02-21              30.4             0.00
+53  2024-02-22              31.5             0.00
+54  2024-02-23              31.5             0.30
+55  2024-02-24              29.9            12.19
+56  2024-02-25              22.5            21.86
+57  2024-02-26              25.6            10.56
+58  2024-02-27              26.1             4.61
+59  2024-02-28              25.1             4.17
+60  2024-02-29              24.6             3.87
+61  2024-03-01              27.0             2.53
+62  2024-03-02              26.2             2.53
+63  2024-03-03              26.1             0.15
+64  2024-03-04              26.3             0.30
+```

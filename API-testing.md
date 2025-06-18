@@ -1,5 +1,4 @@
 ## Climate Datasets and API Availability
-## Climate Datasets and API Availability
 
 | Dataset                                                                 | API Available?              | API Access Registration Required?         | Notes / Source                                                                                         |
 |-------------------------------------------------------------------------|----------------------------|--------------------------------------------|------------------------------------------------------------------------------------------------------|

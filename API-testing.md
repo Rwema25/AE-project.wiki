@@ -10,7 +10,7 @@
 | IMERG (Integrated Multi-satellitE Retrievals for GPM)                   | Yes                        | Yes (registration and API key required)    | NASA provides APIs via GES DISC; EarthData login and token required.                                 |
 | TAMSAT (Tropical Applications of Meteorology using SATellite data)      | No official public API | N/A                                        | Data typically accessed via downloads; no public API documented.                                     |
 | NASA Earth Exchange Global Daily Downscaled Projections (NEX-GDDP)      | No official public API | N/A                                        | Data accessible via EarthData portal; APIs limited or indirect; registration usually required.       |
-| NASA POWER (Prediction Of Worldwide Energy Resources)                   | Yes                        | Yes (registration and API key required)    | NASA POWER API available; requires EarthData login and token for access.                             |
+| NASA POWER (Prediction Of Worldwide Energy Resources)                   | Yes                        | No API key required for basic use; optional registration for higher limits    | NASA POWER API available; no EarthData login or token needed for standard access                             |
 | CMIP6 (Coupled Model Intercomparison Project Phase 6)                   | Yes (via some services)     | Depends on service (e.g., Open-Meteo no key, others yes) | Accessible via APIs like Open-Meteo Climate API (no key) and others that may require registration. |
 
 ### Open-Meteo Climate API Testing with CMIP6 Climate Model Data

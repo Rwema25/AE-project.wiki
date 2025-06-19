@@ -242,7 +242,7 @@ The following table summarizes the key aspects and results of testing the NASA P
 
 | Test Aspect           | Description / Result                                                                                              |
 |----------------------|-----------------------------------------------------------------------------------------------------------------|
-| **API Endpoint**      | - `https://power.larc.nasa.gov/api/temporal/daily/point`                                                         |
+| **API Endpoint**      | - `https://power.larc.nasa.gov/api/temporal/daily/point?start=20150101&end=20150630&latitude=-1.2921&longitude=36.8219&community=ag&parameters=T2M&format=json&user=Michel&header=true&time-standard=lst`                                                         |
 | **Authentication**    | - No API key required; simple user identifier optional (`user=Michel`)                                            |
 | **Request Parameters**| - Latitude: -1.2921 (Nairobi)  <br> - Longitude: 36.8219  <br> - Date range: 2015-01-01 to 2015-06-30  <br> - Community: `ag` (Agroclimatology)  <br> - Parameters: `T2M` (2m air temperature)  <br> - Format: JSON  <br> - Time standard: Local Solar Time (LST)  |
 | **Data Retrieval**    | - Successful GET request with HTTP 200 status code  <br> - Data returned as nested JSON with daily temperature values keyed by date |

@@ -334,12 +334,34 @@ The following is a sample JSON response from the NASA POWER API, showing daily 2
         "20150131": 22.48,
 ```
 
-## Crop Calendar Datasets and API Availability
 
+## Crop Calendar Datasets: API Availability and Access
 
+The following table summarizes key crop calendar datasets, highlighting their API availability, registration requirements, and access methods. 
 
+| Dataset                                   | API Available?              | API Access Registration Required? | Notes / Source                                                                                         |
+|-------------------------------------------|----------------------------|----------------------------------|------------------------------------------------------------------------------------------------------|
+| AgMIP-GGCMI Crop Calendar                 | No official public API      | N/A                              | Provided as R-package and static gridded datasets; crop calendars at 0.5° resolution for 18 crops with rainfed/irrigated separation; used for crop model calibration; data downloadable from GitHub and Zenodo repositories. |
+| MIRCA-OS (Monthly Irrigated and Rainfed Cropped Area, Open Source) | No official public API      | N/A                              | Dataset provides monthly cropped area for irrigated and rainfed systems globally; data accessed via direct download (e.g., from FAO or associated portals); no REST API documented. |
+| WorldCereal Project Crop Calendars        | No official public API      | N/A                              | Crop calendar data developed for global cereal crops; typically accessed via project portals or data repositories; no dedicated API available publicly. |
 
+This table presents the testing results and key characteristics of the WorldCereal Project Crop Calendars dataset, highlighting its access method, data format, and usability in comparison to API-based climate data services.
 
+| Test Aspect           | Description / Result                                                                                              |
+|----------------------|-----------------------------------------------------------------------------------------------------------------|
+| **API Endpoint**      | - No official API endpoint available for WorldCereal Crop Calendars. <br> - Dataset downloadable as a ZIP file from: <br> `https://tandf.figshare.com/articles/dataset/Global_crop_calendars_of_maize_and_wheat_in_the_framework_of_the_WorldCereal_project/20005293` |
+| **Authentication**    | - No authentication or API key required; data accessed via direct download                                       |
+| **Request Parameters**| - Not applicable; data provided as static gridded maps and shapefiles                                            |
+| **Data Retrieval**    | - Download ZIP file containing crop calendar maps for maize and wheat <br> - Maps include Start of Season (SOS), End of Season (EOS), location info, and agro-ecological zones (AEZ) metadata |
+| **Data Format**       | - ZIP archive containing GeoTIFF maps and shapefiles <br> - Maps display SOS, EOS in day of year (DOY) format <br> - AEZ polygons with crop calendar attributes |
+| **Response Time**     | - Not applicable; download speed depends on user internet connection and file size                               |
+| **Error Handling**    | - No API errors; download failures depend on server or network issues                                            |
+| **Data Completeness** | - Covers global maize and wheat crop calendars at 0.5° resolution <br> - Includes major cereal seasons and up to two maize seasons <br> - Stratified into 106 agro-ecological zones |
+| **Data Accuracy**     | - Crop calendars derived from multiple reputable sources (GEOGLAM, USDA-FAS, FAO, JRC-ASAP) and machine learning models trained on ERA5 climate data <br> - Widely used for global crop mapping and agro-ecological stratification |
+| **Limitations**       | - Static dataset; no temporal updates via API <br> - Focused on maize and wheat only <br> - Requires GIS software or programming tools to read and process maps |
+| **Usability**         | - Suitable for GIS analysis and crop modeling <br> - Requires manual download and local processing <br> - No programmatic access for automated workflows |
+| **Scalability**       | - Scalable for global coverage but limited by manual download and local processing resources                     |
+| **Documentation**     | - Detailed documentation and methodology available in project publications and ESA WorldCereal website <br> - Dataset description: [WorldCereal Crop Calendars on Figshare](https://tandf.figshare.com/articles/dataset/Global_crop_calendars_of_maize_and_wheat_in_the_framework_of_the_WorldCereal_project/20005293) |
 
 
 

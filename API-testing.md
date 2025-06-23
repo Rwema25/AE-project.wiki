@@ -363,14 +363,102 @@ This table presents the testing results and key characteristics of the WorldCere
 | **Scalability**       | - Scalable for global coverage but limited by manual download and local processing resources                     |
 | **Documentation**     | - Detailed documentation and methodology available in project publications and ESA WorldCereal website <br> - Dataset description: [WorldCereal Crop Calendars on Figshare](https://tandf.figshare.com/articles/dataset/Global_crop_calendars_of_maize_and_wheat_in_the_framework_of_the_WorldCereal_project/20005293) |
 
+## Climate Dataset Availability and API Access via Google Earth Engine
+Google Earth Engine (GEE) is a powerful cloud-based platform that hosts a vast collection of geospatial datasets, including numerous key climate data products relevant to agroecological research. This section summarizes the availability of important climate datasets within GEE, highlighting which datasets can be accessed directly through the platform, their corresponding Earth Engine asset IDs, and the programmatic interfaces (APIs) supported for data retrieval and analysis. For datasets not currently hosted on GEE, alternative access methods and APIs are noted to guide integration into agroecological workflows.
 
+| Dataset Name                                                   | Available in GEE? | Earth Engine Dataset ID / Notes                                                                                                      | Provider / Source          | Data Type       | Access Method (API)             | Notes / Comments                                                                                   |
+|----------------------------------------------------------------|-------------------|--------------------------------------------------------------------------------------------------------------------------------------|---------------------------|-----------------|-------------------------------|--------------------------------------------------------------------------------------------------|
+| [CHIRPS Precipitation](https://www.chc.ucsb.edu/data/chirps)   | Yes               | [`UCSB-CHG/CHIRPS/DAILY`](https://developers.google.com/earth-engine/datasets/catalog/UCSB-CHG_CHIRPS_DAILY)                          | UCSB/CHG                  | ImageCollection | Python, JavaScript, R          | Daily precipitation, 1981-present, ~5.5 km resolution                                            |
+| [ERA5 Climate Reanalysis](https://www.ecmwf.int/en/era5)       | Yes               | [`ECMWF/ERA5_LAND_HOURLY`](https://developers.google.com/earth-engine/datasets/catalog/ECMWF_ERA5_LAND_HOURLY)                        | ECMWF                     | ImageCollection | Python, JavaScript, R          | Land reanalysis data with temperature, precipitation, etc.                                       |
+| [MODIS NDVI](https://modis.gsfc.nasa.gov/data/dataprod/mod13.php) | Yes             | [`MODIS/006/MOD13Q1`](https://developers.google.com/earth-engine/datasets/catalog/MODIS_006_MOD13Q1)                                   | NASA                      | ImageCollection | Python, JavaScript, R          | Vegetation index, 250m resolution                                                                |
+| [SRTM Digital Elevation](https://www2.jpl.nasa.gov/srtm/)      | Yes               | [`USGS/SRTMGL1_003`](https://developers.google.com/earth-engine/datasets/catalog/USGS_SRTMGL1_003)                                     | USGS                      | Image           | Python, JavaScript, R          | 30m resolution digital elevation model                                                           |
+| [AgERA5 Agricultural Data](https://agrdatasci.github.io/ag5Tools/) | No              | N/A                                                                                                                                  | Various                   | TBD             | External APIs ([Copernicus CDS](https://cds.climate.copernicus.eu/api-how-to)) | Accessed via Copernicus Climate Data Store API; not currently in GEE                             |
+| [CMIP6 Climate Projections](https://esgf-node.llnl.gov/projects/cmip6/) | Yes          | [`NASA/NEX-GDDP-CMIP6`](https://developers.google.com/earth-engine/datasets/catalog/NASA_NEX-GDDP-CMIP6)                              | NASA                      | ImageCollection | Python, JavaScript             | Downscaled CMIP6 climate model projections                                                       |
+| [NASA POWER](https://power.larc.nasa.gov/)                     | No                | N/A                                                                                                                                  | NASA                      | Various         | [NASA POWER API](https://power.larc.nasa.gov/docs/services/api/) (external) | Not in GEE; accessible via NASA POWER API without EarthData login                                |
+| [NASA Earth Exchange Global Daily Downscaled Projections (NEX-GDDP)](https://cds.nccs.nasa.gov/nex-gddp) | Yes | [`NASA/NEX-GDDP`](https://developers.google.com/earth-engine/datasets/catalog/NASA_NEX-GDDP)                                           | NASA                      | ImageCollection | Python, JavaScript             | Downscaled CMIP5 climate projections                                                             |
+| [TAMSAT](https://www.tamsat.org.uk/)                           | No                | N/A                                                                                                                                  | TAMSAT                    | Various         | Downloads only                 | Not available in GEE; data accessed via downloads                                                |
+| [IMERG (Integrated Multi-satellitE Retrievals for GPM)](https://gpm.nasa.gov/data/directory) | Yes | [`NASA/GPM_L3/IMERG_V06`](https://developers.google.com/earth-engine/datasets/catalog/NASA_GPM_L3IMERG_V06)                          | NASA                      | ImageCollection | Python, JavaScript             | Satellite precipitation estimates                                                                |
+| [TerraClimate](http://www.climatologylab.org/terraclimate.html) | Yes               | [`IDAHO_EPSCOR/TERRACLIMATE`](https://developers.google.com/earth-engine/datasets/catalog/IDAHO_EPSCOR_TERRACLIMATE)                   | University of Idaho       | ImageCollection | Python, JavaScript             | Monthly climate and water balance data                                                           |
+| CHIRTS (CHIRPS + Temperature)                                  | No                | N/A                                                                                                                                  | UCSB/CHG                  | TBD             | External APIs ([ClimateSERV](https://climateserv.servirglobal.net/)) or R package `chirps`     | Not available in GEE; accessed via ClimateSERV API or R package `chirps`                         |
 
+Notably, while many key datasets such as CHIRPS, ERA5, and TerraClimate are fully integrated into GEE and accessible via its Python and JavaScript APIs, some important datasets like AgERA5 and NASA POWER require external APIs or direct downloads. To demonstrate practical usage and confirm data accessibility, we conducted a test extracting daily precipitation data from the CHIRPS dataset using the Earth Engine Python API. The following code snippet illustrates this process and highlights the ease of programmatic access to high-quality climate data through GEE.
 
+```python
+!pip install earthengine-api
+import ee
+import datetime
 
+ee.Initialize()
 
+# Load CHIRPS daily dataset
+chirps = ee.ImageCollection('UCSB-CHG/CHIRPS/DAILY')
 
+# Define Nairobi point geometry (longitude, latitude)
+nairobi = ee.Geometry.Point(36.817223, -1.286389)
 
+# Define date range
+start_date = datetime.date(2020, 1, 1)
+end_date = datetime.date(2020, 1, 31)
+delta = datetime.timedelta(days=1)
 
+current_date = start_date
+
+print("Date, Precipitation (mm)")
+
+while current_date <= end_date:
+    next_date = current_date + delta
+    # Filter image for one day
+    image = chirps.filterDate(str(current_date), str(next_date)).first()
+    if image is None:
+        print(f"{current_date}, No image found")
+    else:
+        # Extract precipitation at Nairobi point
+        precip = image.reduceRegion(
+            reducer=ee.Reducer.mean(),
+            geometry=nairobi,
+            scale=5566,  # CHIRPS native resolution ~5.55 km
+            maxPixels=1e9,
+            bestEffort=True
+        ).get('precipitation').getInfo()
+        print(f"{current_date}, {precip}")
+    current_date = next_date
+```
+The above code queries the CHIRPS daily precipitation dataset for Nairobi over the month of January 2020. It filters the dataset by date and extracts the mean precipitation value at the specified geographic point for each day. This approach demonstrates how Google Earth Engine enables efficient, programmatic access to high-resolution climate data, facilitating detailed temporal analysis at specific locations relevant to agroecological studies.
+
+```
+Date, Precipitation (mm)
+2020-01-01, 0
+2020-01-02, 0
+2020-01-03, 0
+2020-01-04, 0
+2020-01-05, 0
+2020-01-06, 0
+2020-01-07, 19.17416000366211
+2020-01-08, 0
+2020-01-09, 0
+2020-01-10, 0
+2020-01-11, 0
+2020-01-12, 0
+2020-01-13, 28.82002067565918
+2020-01-14, 0
+2020-01-15, 0
+2020-01-16, 0
+2020-01-17, 0
+2020-01-18, 0
+2020-01-19, 0
+2020-01-20, 0
+2020-01-21, 0
+2020-01-22, 0
+2020-01-23, 0
+2020-01-24, 0
+2020-01-25, 34.24251937866211
+2020-01-26, 26.745319366455078
+2020-01-27, 0
+2020-01-28, 0
+2020-01-29, 0
+2020-01-30, 0
+2020-01-31, 26.745319366455078
+```
 
 
 

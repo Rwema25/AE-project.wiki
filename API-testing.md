@@ -382,7 +382,7 @@ Google Earth Engine (GEE) is a powerful cloud-based platform that hosts a vast c
 | CHIRTS (CHIRPS + Temperature)                                  | No                | N/A                                                                                                                                  | UCSB/CHG                  | TBD             | External APIs ([ClimateSERV](https://climateserv.servirglobal.net/)) or R package `chirps`     | Not available in GEE; accessed via ClimateSERV API or R package `chirps`                         |
 
 Notably, while many key datasets such as CHIRPS, ERA5, and TerraClimate are fully integrated into GEE and accessible via its Python and JavaScript APIs, some important datasets like AgERA5 and NASA POWER require external APIs or direct downloads. To demonstrate practical usage and confirm data accessibility, we conducted a test extracting daily precipitation data from the CHIRPS dataset using the Earth Engine Python API. The following code snippet illustrates this process and highlights the ease of programmatic access to high-quality climate data through GEE.
-
+## CHIRPS
 ```python
 !pip install earthengine-api
 import ee
@@ -460,9 +460,84 @@ Date, Precipitation (mm)
 2020-01-31, 26.745319366455078
 ```
 
+## ERA5
+```python
+import ee
+import datetime
 
+# Initialize the Earth Engine API
+ee.Initialize()
 
+# Load ERA5 daily dataset and select the total precipitation band
+era5 = ee.ImageCollection('ECMWF/ERA5/DAILY').select('total_precipitation')
 
+# Define Nairobi point geometry (longitude, latitude)
+nairobi = ee.Geometry.Point(36.817223, -1.286389)
+
+# Define date range
+start_date = datetime.date(2020, 1, 1)
+end_date = datetime.date(2020, 1, 31)
+delta = datetime.timedelta(days=1)
+
+current_date = start_date
+
+print("Date, Total Precipitation (mm)")
+
+while current_date <= end_date:
+    next_date = current_date + delta
+    # Filter image for one day
+    image = era5.filterDate(str(current_date), str(next_date)).first()
+    if image is None:
+        print(f"{current_date}, No image found")
+    else:
+        # Extract total precipitation at Nairobi point
+        precip_m = image.reduceRegion(
+            reducer=ee.Reducer.mean(),
+            geometry=nairobi,
+            scale=10000,  # ERA5 native resolution ~9 km; 10,000m used here
+            maxPixels=1e9,
+            bestEffort=True
+        ).get('total_precipitation').getInfo()
+        # Convert from meters to millimeters
+        precip_mm = precip_m * 1000 if precip_m is not None else None
+        print(f"{current_date}, {precip_mm}")
+    current_date = next_date
+```
+
+```
+Date, Total Precipitation (mm)
+2020-01-01, 0.000609084963798523
+2020-01-02, 0.3779754042625427
+2020-01-03, 0.6145723164081573
+2020-01-04, 0.2590324729681015
+2020-01-05, 0.30939653515815735
+2020-01-06, 3.970738500356674
+2020-01-07, 1.8196124583482742
+2020-01-08, 3.096519038081169
+2020-01-09, 1.582600176334381
+2020-01-10, 3.0573997646570206
+2020-01-11, 2.657245844602585
+2020-01-12, 6.174053996801376
+2020-01-13, 7.1694739162921906
+2020-01-14, 4.740696400403976
+2020-01-15, 0.8538719266653061
+2020-01-16, 1.3177990913391113
+2020-01-17, 7.076513022184372
+2020-01-18, 4.429824650287628
+2020-01-19, 3.7414096295833588
+2020-01-20, 0.0985506922006607
+2020-01-21, 0.4185140132904053
+2020-01-22, 1.1481251567602158
+2020-01-23, 2.039514482021332
+2020-01-24, 0.9816642850637436
+2020-01-25, 0.28690509498119354
+2020-01-26, 1.4135781675577164
+2020-01-27, 3.6820396780967712
+2020-01-28, 9.058376774191856
+2020-01-29, 8.030232042074203
+2020-01-30, 12.607492506504059
+2020-01-31, 9.994294494390488
+```
 
 
 

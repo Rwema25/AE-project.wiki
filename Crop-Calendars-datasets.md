@@ -241,5 +241,344 @@
 | **Dataset Download** | [figshare: Global crop calendars of maize and wheat](https://tandf.figshare.com/articles/dataset/Global_crop_calendars_of_maize_and_wheat_in_the_framework_of_the_WorldCereal_project/20005293) |
 | **Community/Support** | Contact via [WorldCereal website](https://esa-worldcereal.org/en) or through project partners. |
 
+# Rainfall-Based Seasonality Detection
 
+Accurately detecting the onset and duration of rainy seasons is essential for effective agricultural planning, water resource management, and assessing climate impacts. Traditional calendar-based definitions of rainy seasons often fall short because they do not account for local variability or year-to-year fluctuations in rainfall patterns. This limitation highlights the need for objective, data-driven methods that leverage rainfall time series to characterize seasonality more precisely.
 
+Key aspects to identify in rainfall time series include:
+
+- **Onset of the rainy season:** The point at which rainfall begins to increase consistently, signaling the start of the wet period.
+- **Cessation of the rainy season:** When rainfall declines or stops, marking the end of the wet season.
+- **Length and intensity of rainy periods:** The duration and magnitude of rainfall events that define the overall seasonality.
+
+## Possible Detection Approaches
+
+Several methodological approaches exist to detect the onset, duration, and cessation of rainy seasons from rainfall time series data. The main approaches include:
+
+| Approach                     | Description                                                                                   | Relevant R Packages                |
+|------------------------------|-----------------------------------------------------------------------------------------------|----------------------------------|
+| **Threshold-based methods**   | Define rainfall thresholds (e.g., cumulative rainfall over a set number of days) to identify the start and end of rainy seasons. Simple and widely used in hydrological studies. | `hydroTSM` (seasonality index), custom threshold scripts |
+| **Change point detection**    | Use statistical techniques to detect significant shifts or changes in rainfall patterns, such as abrupt increases or decreases in rainfall intensity or frequency. | `changepoint`, `bfast`            |
+| **Time series decomposition**| Separate rainfall data into trend, seasonal, and residual components using methods like STL (Seasonal-Trend decomposition using Loess), enabling clearer identification of seasonal cycles and anomalies. | `stats` (base R `stl()`), `seas`  |
+| **Machine learning or signal processing methods** | Employ advanced algorithms to recognize complex patterns in rainfall data, including clustering, classification, or neural networks, to detect seasonality and rainfall events. These methods can capture nonlinearities and interactions beyond traditional statistics. | `prophet`, `TSclust`, `caret`     |
+
+Each approach offers distinct advantages and can be selected based on data availability, complexity, and study objectives. Threshold methods provide a straightforward implementation, while change point and decomposition methods offer more nuanced detection of seasonality. Machine learning approaches are promising for large datasets and complex climatic regions but require more computational resources and expertise.
+
+### Notes on packages
+
+- **[hydroTSM](https://cran.r-project.org/web/packages/hydroTSM/index.html)** includes functions like `si()` to compute seasonality index from rainfall data.
+
+- **[changepoint](https://cran.r-project.org/web/packages/changepoint/index.html)** and **[bfast](https://cran.r-project.org/web/packages/bfast/index.html)** are popular for detecting structural changes (breakpoints) in time series.  
+  - `bfast` decomposes time series into trend, seasonal, and remainder components and detects breaks in each.  
+  - `changepoint` provides various statistical methods to identify change points in mean or variance.
+
+- Base R’s **[stl()](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/stl.html)** function (in the `stats` package) is widely used for seasonal-trend decomposition of time series.
+
+- **[seas](https://cran.r-project.org/web/packages/seas/index.html)** is specialized for seasonal analysis in hydrology and ecology.
+
+- **[prophet](https://cran.r-project.org/web/packages/prophet/index.html)** (by Facebook) is a powerful tool for time series forecasting and seasonality detection, capable of handling multiple seasonalities and trend changes.
+
+- **[TSclust](https://cran.r-project.org/web/packages/TSclust/index.html)** and **[caret](https://cran.r-project.org/web/packages/caret/index.html)** support clustering and machine learning workflows on time series data, useful for more advanced pattern recognition and classification tasks.
+
+## Threshold-Based Methods
+
+Threshold-based methods are among the simplest and most widely used approaches to detect the onset and cessation of rainy seasons. These methods define specific rainfall criteria, such as cumulative rainfall over a certain number of days or a minimum daily rainfall threshold, to objectively determine when the rainy season starts and ends.
+
+### As applied in previous literature:
+| Term           | Definition                                                                                                                  | References                                  |
+|----------------|-----------------------------------------------------------------------------------------------------------------------------|---------------------------------------------|
+| **Onset Date (OD)**    | The first period of five consecutive days accumulating at least 25 mm of rainfall, with the first day and at least two others having rainfall ≥ 1 mm, and no dry spell (rainfall < 1 mm) lasting 7 days or more in the following 30 days. | Adelekan & Adegebo (2014); Mugo et al. (2016); Camberlin et al. (2009); Haleakala et al. (2018); Recha et al. (2012) |
+| **Cessation Date (CD)**| The first day when the accumulated rainfall over ten consecutive days is less than half of the corresponding potential evapotranspiration (PET). | Kijazi & Reason (2012)                      |
+| **Season Length (SL)** | The number of days between the onset and cessation dates, calculated by subtracting OD from CD for each year.             | Gebremichael et al. (2014); Haleakala et al. (2018) |
+
+The modified Hargreaves formula for PET is given by:
+Here is a display math formula:
+
+$$
+\text{PET} = 0.00102 \times R_a \times \left(T_{\max} - T_{\min} - 0.0123 \times R\right)^{0.76} \times (T + 17)
+$$
+
+where
+- $\(R_a\)$ is extraterrestrial radiation $(MJ m^{-2} day^{-1}\)$
+- $\(T_{\max}\)$, $\(T_{\min}\)$ are maximum and minimum air temperatures (°C)
+- $\(R\)$ is rainfall (mm)
+- $\(T\)$ is mean air temperature (°C)
+
+#### Onset Detection for a Single Year (1983): Code and Results
+The following R code demonstrates how to detect the onset dates of the long and short rainy seasons for the year 1983 using our defined rainfall and dry spell criteria.
+```r
+# --- Step 1: Load necessary libraries ---
+library(readr)   # For reading CSV files
+library(dplyr)   # For data manipulation
+library(zoo)     # For rolling sums
+
+# --- Step 2: Import your dataset ---
+# Replace "climatedataset.csv" with your actual file path if needed
+rain_data <- read_csv("climatedataset.csv")
+
+# --- Step 3: Convert 'Date' column to Date class ---
+# Assuming Date is in YYYYMMDD format like 19830101
+rain_data$Date <- as.Date(as.character(rain_data$Date), format = "%Y%m%d")
+
+# --- Step 4: Check data loaded correctly ---
+head(rain_data)
+
+# --- Step 5: Filter data for the year of interest (e.g., 1983) ---
+year_of_interest <- 1983
+rain_year <- rain_data %>% filter(format(Date, "%Y") == as.character(year_of_interest))
+
+# --- Step 6: Define the precise onset detection function ---
+detect_onset_precise <- function(rainfall, 
+                                 onset_cum_threshold = 25, 
+                                 onset_window = 5, 
+                                 min_rainy_days = 3,  # including first day
+                                 min_first_day_rain = 1,
+                                 dry_threshold = 1,
+                                 max_dry_spell_length = 6,  # less than 7 days allowed
+                                 dry_spell_check_days = 30) {
+  n <- length(rainfall)
+  rolling_sum <- zoo::rollapply(rainfall, width = onset_window, FUN = sum, align = "left", fill = NA)
+  
+  for (i in 1:(n - onset_window - dry_spell_check_days + 1)) {
+    # Check cumulative rainfall in 5-day window
+    if (!is.na(rolling_sum[i]) && rolling_sum[i] >= onset_cum_threshold) {
+      window_rain <- rainfall[i:(i + onset_window - 1)]
+      
+      # Check first day rainfall >= 1 mm
+      if (window_rain[1] < min_first_day_rain) {
+        next  # skip this window
+      }
+      
+      # Check at least two other days (besides first) with rainfall >= 1 mm
+      rainy_days_other <- sum(window_rain[-1] >= min_first_day_rain)
+      if (rainy_days_other < (min_rainy_days - 1)) {
+        next  # skip this window
+      }
+      
+      # Check dry spell in the next 30 days after the 5-day window
+      dry_period <- rainfall[(i + onset_window):(i + onset_window + dry_spell_check_days - 1)]
+      
+      # Find lengths of consecutive dry days (< 1 mm)
+      rle_dry <- rle(dry_period < dry_threshold)
+      
+      # Check if any dry spell length >= 7 days
+      if (any(rle_dry$values == TRUE & rle_dry$lengths >= 7)) {
+        next  # reject this window due to long dry spell
+      }
+      
+      # If all criteria met, return index of first day of onset
+      return(i)
+    }
+  }
+  return(NA)  # no onset detected
+}
+
+# --- Step 7: Define function to detect onset within a date range ---
+detect_onset_period <- function(data, start_date, end_date) {
+  period_data <- data %>% filter(Date >= start_date & Date <= end_date)
+  onset_idx <- detect_onset_precise(period_data$Rainfall)
+  if (!is.na(onset_idx)) {
+    return(period_data$Date[onset_idx])
+  } else {
+    return(NA)
+  }
+}
+
+# --- Step 8: Define rainy season periods for bimodal climate ---
+long_rains_start <- as.Date(paste0(year_of_interest, "-03-01"))
+long_rains_end <- as.Date(paste0(year_of_interest, "-06-30"))
+
+short_rains_start <- as.Date(paste0(year_of_interest, "-09-01"))
+short_rains_end <- as.Date(paste0(year_of_interest, "-12-31"))
+
+# --- Step 9: Detect long rains onset ---
+long_rains_onset <- detect_onset_period(rain_year, long_rains_start, long_rains_end)
+
+# --- Step 10: Detect short rains onset ---
+short_rains_onset <- detect_onset_period(rain_year, short_rains_start, short_rains_end)
+
+# --- Step 11: Print results ---
+cat("Year:", year_of_interest, "\n")
+cat("Long rains onset:", ifelse(is.na(long_rains_onset), "No onset detected", as.character(long_rains_onset)), "\n")
+cat("Short rains onset:", ifelse(is.na(short_rains_onset), "No onset detected", as.character(short_rains_onset)), "\n")
+
+## Inspect rainfall data for March–June 1983
+
+library(ggplot2)
+
+ggplot(rain_year %>% filter(Date >= long_rains_start & Date <= long_rains_end), aes(x = Date, y = Rainfall)) +
+  geom_col(fill = "blue") +
+  labs(title = "Rainfall March-June 1983", y = "Daily Rainfall (mm)")
+
+#Inspect rainfall data for September-December 1983
+
+library(ggplot2)
+
+ggplot(rain_year %>% filter(Date >= short_rains_start & Date <= short_rains_end), aes(x = Date, y = Rainfall)) +
+  geom_col(fill = "blue") +
+  labs(title = "Rainfall September-December 1983", y = "Daily Rainfall (mm)")
+
+#Inspect rainfall data for the whole year 1983
+
+library(ggplot2)
+library(dplyr)
+
+# Assuming rain_year is your filtered data for the year 1983
+# If not filtered yet, filter as:
+# rain_year <- rain_data %>% filter(format(Date, "%Y") == "1983")
+
+# Plot daily rainfall for the whole year
+ggplot(rain_year, aes(x = Date, y = Rainfall)) +
+  geom_col(fill = "blue") +
+  labs(title = paste("Daily Rainfall for Year", unique(format(rain_year$Date, "%Y"))),
+       x = "Date",
+       y = "Rainfall (mm)") +
+  theme_minimal() +
+  scale_x_date(date_breaks = "1 month", date_labels = "%b") +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+```
+The output below shows the detected onset dates for the long and short rainy seasons in 1983 based on the applied criteria.
+```
+> cat("Year:", year_of_interest, "\n")
+Year: 1983 
+> cat("Long rains onset:", ifelse(is.na(long_rains_onset), "No onset detected", as.character(long_rains_onset)), "\n")
+Long rains onset: No onset detected 
+> cat("Short rains onset:", ifelse(is.na(short_rains_onset), "No onset detected", as.character(short_rains_onset)), "\n")
+Short rains onset: 1983-10-07
+``` 
+
+#### Onset Detection for the dataset (1983-2021): Code and Results
+Below is the complete R script to detect the onset dates of the long and short rainy seasons for each year from 1983 to 2021, using a precise rainfall and dry spell definition. The code processes the daily rainfall data, applies the onset detection criteria, and outputs a clean summary of onset dates for both seasons.
+
+```r
+# --- Load libraries ---
+library(readr)
+library(dplyr)
+library(zoo)
+
+# --- Import your dataset ---
+rain_data <- read_csv("climatedataset.csv")
+rain_data$Date <- as.Date(as.character(rain_data$Date), format = "%Y%m%d")
+
+# --- Define onset detection function as per your precise criteria ---
+detect_onset_precise <- function(rainfall, 
+                                 onset_cum_threshold = 25, 
+                                 onset_window = 5, 
+                                 min_rainy_days = 3,  # including first day
+                                 min_first_day_rain = 1,
+                                 dry_threshold = 1,
+                                 max_dry_spell_length = 6,  # less than 7 days allowed
+                                 dry_spell_check_days = 30) {
+  n <- length(rainfall)
+  rolling_sum <- zoo::rollapply(rainfall, width = onset_window, FUN = sum, align = "left", fill = NA)
+  
+  for (i in 1:(n - onset_window - dry_spell_check_days + 1)) {
+    if (!is.na(rolling_sum[i]) && rolling_sum[i] >= onset_cum_threshold) {
+      window_rain <- rainfall[i:(i + onset_window - 1)]
+      if (window_rain[1] < min_first_day_rain) next
+      rainy_days_other <- sum(window_rain[-1] >= min_first_day_rain)
+      if (rainy_days_other < (min_rainy_days - 1)) next
+      
+      dry_period <- rainfall[(i + onset_window):(i + onset_window + dry_spell_check_days - 1)]
+      rle_dry <- rle(dry_period < dry_threshold)
+      if (any(rle_dry$values == TRUE & rle_dry$lengths >= 7)) next
+      
+      return(i)
+    }
+  }
+  return(NA)
+}
+
+# --- Function to detect onset within a period for one year ---
+detect_onset_period <- function(data, start_date, end_date) {
+  period_data <- data %>% filter(Date >= start_date & Date <= end_date)
+  onset_idx <- detect_onset_precise(period_data$Rainfall)
+  if (!is.na(onset_idx)) {
+    return(period_data$Date[onset_idx])
+  } else {
+    return(NA)
+  }
+}
+
+# --- Years to analyze ---
+years <- 1983:2021
+
+# --- Initialize results dataframe ---
+results <- data.frame(
+  Year = integer(),
+  LongRainsOnset = as.Date(character()),
+  ShortRainsOnset = as.Date(character()),
+  stringsAsFactors = FALSE
+)
+
+# --- Loop over years ---
+for (yr in years) {
+  rain_year <- rain_data %>% filter(format(Date, "%Y") == as.character(yr))
+  
+  long_rains_start <- as.Date(paste0(yr, "-03-01"))
+  long_rains_end <- as.Date(paste0(yr, "-06-30"))
+  short_rains_start <- as.Date(paste0(yr, "-09-01"))
+  short_rains_end <- as.Date(paste0(yr, "-12-31"))
+  
+  long_onset <- detect_onset_period(rain_year, long_rains_start, long_rains_end)
+  short_onset <- detect_onset_period(rain_year, short_rains_start, short_rains_end)
+  
+  results <- rbind(results, data.frame(
+    Year = yr,
+    LongRainsOnset = long_onset,
+    ShortRainsOnset = short_onset
+  ))
+}
+
+# --- View results ---
+print(results)
+
+# Optional: save results to CSV
+# write.csv(results, "rainy_season_onsets_1983_2021.csv", row.names = FALSE)
+
+```
+The table below summarizes the detected onset dates for the long and short rainy seasons from 1983 to 2021 based on the applied rainfall and dry spell criteria.
+
+```
+print(results)
+   Year LongRainsOnset ShortRainsOnset
+1  1983           <NA>      1983-10-07
+2  1984           <NA>      1984-11-06
+3  1985     1985-03-19            <NA>
+4  1986     1986-04-10      1986-10-26
+5  1987     1987-05-02      1987-10-16
+6  1988     1988-03-15            <NA>
+7  1989           <NA>            <NA>
+8  1990     1990-03-04      1990-10-17
+9  1991           <NA>            <NA>
+10 1992           <NA>            <NA>
+11 1993     1993-04-14      1993-11-01
+12 1994           <NA>      1994-10-07
+13 1995           <NA>      1995-10-30
+14 1996     1996-03-06      1996-09-05
+15 1997     1997-03-15      1997-10-21
+16 1998     1998-03-03      1998-10-13
+17 1999     1999-03-10      1999-11-02
+18 2000           <NA>      2000-10-20
+19 2001     2001-03-15      2001-09-18
+20 2002     2002-03-03      2002-09-21
+21 2003     2003-03-18      2003-10-12
+22 2004     2004-03-05      2004-10-22
+23 2005           <NA>            <NA>
+24 2006     2006-03-07      2006-10-20
+25 2007     2007-03-14      2007-10-03
+26 2008           <NA>            <NA>
+27 2009     2009-03-01      2009-10-05
+28 2010           <NA>      2010-10-06
+29 2011     2011-04-03            <NA>
+30 2012     2012-04-19      2012-10-24
+31 2013     2013-03-18      2013-11-20
+32 2014           <NA>      2014-11-11
+33 2015           <NA>            <NA>
+34 2016           <NA>            <NA>
+35 2017           <NA>      2017-11-10
+36 2018     2018-03-01      2018-10-17
+37 2019           <NA>      2019-09-27
+38 2020     2020-03-01      2020-10-17
+39 2021     2021-03-16      2021-09-15
+```

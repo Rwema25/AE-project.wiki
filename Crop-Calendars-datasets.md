@@ -287,9 +287,9 @@ Threshold-based methods are among the simplest and most widely used approaches t
 ### As applied in previous literature:
 | Term           | Definition                                                                                                                  | References                                  |
 |----------------|-----------------------------------------------------------------------------------------------------------------------------|---------------------------------------------|
-| **Onset Date (OD)**    | The first period of five consecutive days accumulating at least 25 mm of rainfall, with the first day and at least two others having rainfall ≥ 1 mm, and no dry spell (rainfall < 1 mm) lasting 7 days or more in the following 30 days. | Adelekan & Adegebo (2014); Mugo et al. (2016); Camberlin et al. (2009); Haleakala et al. (2018); Recha et al. (2012) |
-| **Cessation Date (CD)**| The first day when the accumulated rainfall over ten consecutive days is less than half of the corresponding potential evapotranspiration (PET). | Kijazi & Reason (2012)                      |
-| **Season Length (SL)** | The number of days between the onset and cessation dates, calculated by subtracting OD from CD for each year.             | Gebremichael et al. (2014); Haleakala et al. (2018) |
+| **Onset Date (OD)**    | The first period of five consecutive days accumulating at least 25 mm of rainfall, with the first day and at least two others having rainfall ≥ 1 mm, and no dry spell (rainfall < 1 mm) lasting 7 days or more in the following 30 days. | [Adelekan & Adegebo (2014)](https://jsribadan.ng/index.php/ojs/article/view/54); [Mugo et al. (2016)](https://doi.org/10.20987/jmrs.3.05.2016); [Camberlin et al. (2009)]( https://doi.org/10.1007/s00704-002-0721-5); [Haleakala et al. (2018)](https://iopscience.iop.org/article/10.1088/1748-9326/ac5560/meta); [Recha et al. (2012)](https://doi.org/10.1007/s00704-011-0544-3); [Rwema et al. (2025)](https://doi.org/10.1007/s00704-024-05317-7) |
+| **Cessation Date (CD)**| The first day when the accumulated rainfall over ten consecutive days is less than half of the corresponding potential evapotranspiration (PET). | [Kijazi & Reason (2012)](https://doi.org/10.1002/joc.2315) ; [Sebaziga et al. (2024)](https://doi.org/10.1007/s00704-024-05086-3)                     |
+| **Season Length (SL)** | The number of days between the onset and cessation dates, calculated by subtracting OD from CD for each year.             | [Gebremichael et al. (2014)](https://core.ac.uk/reader/234654760); [Haleakala et al. (2018)](https://iopscience.iop.org/article/10.1088/1748-9326/ac5560/meta) |
 
 The modified Hargreaves formula for PET is given by:
 Here is a display math formula:
@@ -304,6 +304,7 @@ where
 - $\(R\)$ is rainfall (mm)
 - $\(T\)$ is mean air temperature (°C)
 
+**We used tabulated Ra values from [FAO56 Table 2.6](https://www.fao.org/4/x0490e/x0490e0j.htm)**
 #### Onset Detection for a Single Year (1983): Code and Results
 The following R code demonstrates how to detect the onset dates of the long and short rainy seasons for the year 1983 using our defined rainfall and dry spell criteria.
 ```r
@@ -581,4 +582,287 @@ print(results)
 37 2019           <NA>      2019-09-27
 38 2020     2020-03-01      2020-10-17
 39 2021     2021-03-16      2021-09-15
+```
+#### Cessation Detection for a Single Year (1983): Code and Results
+The following R code demonstrates how to detect the cessation dates of the long and short rainy seasons for the year 1983 using our defined criteria.
+
+```r
+# --- Load necessary libraries ---
+library(readr)
+library(dplyr)
+library(zoo)
+
+# --- Import your dataset ---
+# Replace "climatedataset.csv" with the correct path to your file
+rain_data <- read_csv("climatedataset.csv")
+
+# --- Convert 'Date' column to Date class ---
+rain_data$Date <- as.Date(as.character(rain_data$Date), format = "%Y%m%d")
+
+# --- Add Month column for Ra assignment ---
+rain_data <- rain_data %>%
+  mutate(Month = as.integer(format(Date, "%m")))
+
+# --- Create Ra lookup table for Kigali (approximate FAO56 values at 0° latitude) ---
+ra_lookup <- data.frame(
+  Month = 1:12,
+  Ra = c(36.2, 37.5, 37.9, 36.8, 34.8, 33.4, 33.9, 35.7, 37.2, 37.4, 36.3, 35.6)  # MJ m-2 day-1
+)
+
+# --- Join Ra values by Month ---
+rain_data <- rain_data %>%
+  left_join(ra_lookup, by = "Month")
+
+# --- Calculate mean temperature and PET ---
+rain_data <- rain_data %>%
+  mutate(
+    Tmean = (Tmax + Tmin) / 2,
+    temp_diff = pmax(Tmax - Tmin - 0.0123 * Rainfall, 0),
+    PET = 0.00102 * Ra * (temp_diff)^0.76 * (Tmean + 17)
+  )
+
+# --- Calculate rolling 10-day rainfall sum (including current day) ---
+rain_data <- rain_data %>%
+  arrange(Date) %>%
+  mutate(
+    Rainfall_10d = rollapply(Rainfall, width = 10, FUN = sum, align = "right", fill = NA, na.rm = TRUE)
+  )
+
+# --- Mark cessation candidate days where 10-day rainfall < 0.5 * PET ---
+rain_data <- rain_data %>%
+  mutate(
+    CessationCandidate = ifelse(Rainfall_10d < 0.5 * PET, TRUE, FALSE)
+  )
+
+# --- Define cessation detection function for a given period ---
+detect_cessation_period <- function(data, start_date, end_date) {
+  period_data <- data %>% filter(Date >= start_date & Date <= end_date)
+  cessation_days <- period_data %>% filter(CessationCandidate == TRUE)
+  
+  if (nrow(cessation_days) == 0) {
+    return(NA)  # No cessation detected in this period
+  }
+  
+  # Return earliest cessation candidate date (customize logic if needed)
+  return(min(cessation_days$Date))
+}
+
+# --- Apply cessation detection for year 1983 ---
+
+year_of_interest <- 1983
+
+# Define bimodal rainy season periods for 1983
+long_rains_start <- as.Date(paste0(year_of_interest, "-03-01"))
+long_rains_end   <- as.Date(paste0(year_of_interest, "-06-30"))
+
+short_rains_start <- as.Date(paste0(year_of_interest, "-09-01"))
+short_rains_end   <- as.Date(paste0(year_of_interest, "-12-31"))
+
+# Detect cessation dates
+cessation_long <- detect_cessation_period(rain_data, long_rains_start, long_rains_end)
+cessation_short <- detect_cessation_period(rain_data, short_rains_start, short_rains_end)
+
+# Print results
+cat("Year:", year_of_interest, "\n")
+cat("Long rains cessation:", ifelse(is.na(cessation_long), "No cessation detected", as.character(cessation_long)), "\n")
+cat("Short rains cessation:", ifelse(is.na(cessation_short), "No cessation detected", as.character(cessation_short)), "\n")
+
+##for visualisation
+
+library(ggplot2)
+
+# Filter data for long rains period in 1983
+long_rains_data <- rain_data %>%
+  filter(Date >= long_rains_start & Date <= long_rains_end)
+
+ggplot(long_rains_data, aes(x = Date)) +
+  geom_col(aes(y = Rainfall), fill = "blue", alpha = 0.6) +
+  geom_line(aes(y = PET), color = "red", size = 1) +
+  geom_vline(xintercept = as.numeric(cessation_long), linetype = "dashed", color = "darkgreen") +
+  labs(title = "Long Rains 1983: Rainfall, PET and Cessation",
+       y = "Rainfall (mm) / PET (MJ m-2 day-1)") +
+  theme_minimal()
+
+library(ggplot2)
+
+# Filter data for short rains period in 1983
+short_rains_data <- rain_data %>%
+  filter(Date >= short_rains_start & Date <= short_rains_end)
+
+ggplot(short_rains_data, aes(x = Date)) +
+  geom_col(aes(y = Rainfall), fill = "blue", alpha = 0.6) +
+  geom_line(aes(y = PET), color = "red", size = 1) +
+  geom_vline(xintercept = as.numeric(cessation_short), linetype = "dashed", color = "darkgreen") +
+  labs(title = "Short Rains 1983: Rainfall, PET and Cessation",
+       y = "Rainfall (mm) / PET (MJ m-2 day-1)",
+       x = "Date") +
+  theme_minimal()
+
+library(ggplot2)
+library(dplyr)
+
+# Filter data for the year of interest, e.g., 1983
+year_of_interest <- 1983
+rain_year <- rain_data %>% filter(format(Date, "%Y") == as.character(year_of_interest))
+
+# Plot daily Rainfall as bars and PET as a red line over the whole year
+ggplot(rain_year, aes(x = Date)) +
+  geom_col(aes(y = Rainfall), fill = "blue", alpha = 0.6) +
+  geom_line(aes(y = PET), color = "red", size = 1) +
+  labs(title = paste("Daily Rainfall and PET for Year", year_of_interest),
+       y = "Rainfall (mm) / PET (MJ m⁻² day⁻¹)",
+       x = "Date") +
+  theme_minimal() +
+  scale_x_date(date_breaks = "1 month", date_labels = "%b") +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+
+```
+The output below shows the detected cessation dates for the long and short rainy seasons in 1983 based on the applied criteria.
+
+```
+cat("Year:", year_of_interest, "\n")
+Year: 1983 
+> cat("Long rains cessation:", ifelse(is.na(cessation_long), "No cessation detected", as.character(cessation_long)), "\n")
+Long rains cessation: 1983-03-12 
+> cat("Short rains cessation:", ifelse(is.na(cessation_short), "No cessation detected", as.character(cessation_short)), "\n")
+Short rains cessation: 1983-09-01 
+```
+
+#### Cessation Detection for the dataset (1983-2021): Code and Results
+Below is the complete R script to detect the cessation dates of the long and short rainy seasons for each year from 1983 to 2021, using the provided definition. 
+
+```r
+# --- Load necessary libraries ---
+library(readr)
+library(dplyr)
+library(zoo)
+library(ggplot2)
+library(tidyr)
+
+# --- Step 1: Import your dataset ---
+rain_data <- read_csv("climatedataset.csv")
+rain_data$Date <- as.Date(as.character(rain_data$Date), format = "%Y%m%d")
+
+# --- Step 2: Prepare data ---
+rain_data <- rain_data %>%
+  mutate(
+    Year = as.integer(format(Date, "%Y")),
+    Month = as.integer(format(Date, "%m"))
+  )
+
+# --- Step 3: Assign extraterrestrial radiation (Ra) for Kigali ---
+ra_lookup <- data.frame(
+  Month = 1:12,
+  Ra = c(36.2, 37.5, 37.9, 36.8, 34.8, 33.4, 33.9, 35.7, 37.2, 37.4, 36.3, 35.6)  # MJ m-2 day-1
+)
+
+rain_data <- rain_data %>%
+  left_join(ra_lookup, by = "Month")
+
+# --- Step 4: Calculate PET ---
+rain_data <- rain_data %>%
+  mutate(
+    Tmean = (Tmax + Tmin) / 2,
+    temp_diff = pmax(Tmax - Tmin - 0.0123 * Rainfall, 0),
+    PET = 0.00102 * Ra * (temp_diff)^0.76 * (Tmean + 17)
+  )
+
+# --- Step 5: Calculate rolling 10-day rainfall sum ---
+rain_data <- rain_data %>%
+  arrange(Date) %>%
+  group_by(Year) %>%
+  mutate(
+    Rainfall_10d = rollapply(Rainfall, width = 10, FUN = sum, align = "right", fill = NA, na.rm = TRUE)
+  ) %>%
+  ungroup()
+
+# --- Step 6: Mark cessation candidate days ---
+rain_data <- rain_data %>%
+  mutate(
+    CessationCandidate = ifelse(Rainfall_10d < 0.5 * PET, TRUE, FALSE)
+  )
+
+# --- Step 7: Define cessation detection function ---
+detect_cessation_period <- function(data, start_date, end_date) {
+  period_data <- data %>% filter(Date >= start_date & Date <= end_date)
+  cessation_days <- period_data %>% filter(CessationCandidate == TRUE)
+  if (nrow(cessation_days) == 0) return(NA)
+  return(min(cessation_days$Date))
+}
+
+# --- Step 8: Loop over years to detect cessation for bimodal seasons ---
+years <- unique(rain_data$Year)
+results <- data.frame(
+  Year = integer(),
+  LongRainsCessation = as.Date(character()),
+  ShortRainsCessation = as.Date(character()),
+  stringsAsFactors = FALSE
+)
+
+for (yr in years) {
+  long_start <- as.Date(paste0(yr, "-03-01"))
+  long_end <- as.Date(paste0(yr, "-06-30"))
+  short_start <- as.Date(paste0(yr, "-09-01"))
+  short_end <- as.Date(paste0(yr, "-12-31"))
+  
+  data_year <- rain_data %>% filter(Year == yr)
+  
+  long_cessation <- detect_cessation_period(data_year, long_start, long_end)
+  short_cessation <- detect_cessation_period(data_year, short_start, short_end)
+  
+  results <- rbind(results, data.frame(
+    Year = yr,
+    LongRainsCessation = long_cessation,
+    ShortRainsCessation = short_cessation
+  ))
+}
+
+# --- Step 9: Print summary of cessation dates ---
+print(results)
+```
+
+The table below summarizes the detected cessation dates for the long and short rainy seasons from 1983 to 2021 based on the definition we defined before.
+
+```
+ print(results)
+   Year LongRainsCessation ShortRainsCessation
+1  1983         1983-03-12          1983-09-01
+2  1984         1984-03-27          1984-09-06
+3  1985         1985-03-08          1985-09-01
+4  1986         1986-03-26          1986-09-01
+5  1987         1987-03-06          1987-09-01
+6  1988         1988-05-31          1988-09-08
+7  1989         1989-03-04          1989-09-11
+8  1990         1990-05-04          1990-09-01
+9  1991         1991-03-07          1991-09-01
+10 1992         1992-03-04          1992-09-01
+11 1993         1993-05-16          1993-09-01
+12 1994         1994-04-08          1994-09-01
+13 1995         1995-05-23          1995-09-01
+14 1996         1996-05-08          1996-10-15
+15 1997         1997-05-27          1997-09-10
+16 1998         1998-05-25          1998-12-09
+17 1999         1999-05-10          1999-09-22
+18 2000         2000-05-23          2000-09-01
+19 2001         2001-05-18          2001-09-01
+20 2002         2002-05-26          2002-09-01
+21 2003         2003-03-14          2003-09-05
+22 2004         2004-05-13          2004-09-01
+23 2005         2005-04-06          2005-09-01
+24 2006         2006-05-28          2006-09-06
+25 2007         2007-03-12          2007-09-01
+26 2008         2008-05-02          2008-09-05
+27 2009         2009-03-21          2009-09-01
+28 2010         2010-03-16          2010-09-01
+29 2011         2011-03-03          2011-09-08
+30 2012         2012-03-14          2012-09-06
+31 2013         2013-05-20          2013-09-01
+32 2014         2014-03-08          2014-09-09
+33 2015         2015-03-13          2015-09-01
+34 2016         2016-03-10          2016-09-01
+35 2017         2017-04-17          2017-09-01
+36 2018         2018-06-14                <NA>
+37 2019         2019-03-26          2019-09-12
+38 2020         2020-05-26          2020-09-01
+39 2021         2021-04-01          2021-09-11
 ```

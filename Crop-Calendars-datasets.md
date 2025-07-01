@@ -937,7 +937,7 @@ In evaluating rain-based seasonal detection methods, it is essential to consider
 ## Investigation on NDVI Data Access 
 Normalized Difference Vegetation Index (NDVI) data is a valuable resource for monitoring vegetation health and phenology, widely used in agricultural and environmental applications. Accessing NDVI data for specific locations or regions can be done through several common sources and tools, including satellite products and cloud-based platforms.
 
-### Common NDVI Data Sources
+### Common NDVI Data Sources:
 
 - **MODIS Satellite Products (NASA)**  
   MODIS provides global NDVI data at moderate spatial and temporal resolutions. It is freely available and widely used for vegetation monitoring.  
@@ -953,7 +953,7 @@ Normalized Difference Vegetation Index (NDVI) data is a valuable resource for mo
   - [Google Earth Engine Tutorial: NDVI Calculation](https://developers.google.com/earth-engine/tutorials/tutorial_api_06)  
   - [Google Earth Engine API Reference](https://developers.google.com/earth-engine/api_docs)
 
-### Tools and Packages for NDVI Extraction
+### Tools and Packages for NDVI Extraction:
 
 - **MODISTools (R package)**  
   Facilitates downloading and processing MODIS NDVI data directly within R for user-defined locations.  

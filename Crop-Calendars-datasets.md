@@ -963,3 +963,32 @@ Normalized Difference Vegetation Index (NDVI) data is a valuable resource for mo
   Provides an R interface to the GEE platform, allowing users to run GEE scripts and extract NDVI data programmatically.  
   GitHub repository and documentation: [rgee](https://github.com/r-spatial/rgee)
 
+## NDVI Datasets Available in Google Earth Engine
+
+Google Earth Engine (GEE) provides access to several high-quality NDVI datasets derived from different satellite platforms, enabling global vegetation monitoring at various spatial and temporal resolutions.
+
+### Common NDVI Datasets in GEE
+
+- **MODIS Vegetation Indices (MOD13 series)**  
+  The MOD13 products provide 16-day and monthly NDVI composites at 250m to 1km resolution. These are widely used for global vegetation monitoring and are available as:  
+  - `MOD13Q1` (16-day, 250m)  
+  - `MOD13A2` (16-day, 1km)  
+  - `MOD13A3` (monthly, 1km)  
+  Documentation: [MODIS Vegetation Indices (NASA)](https://modis.gsfc.nasa.gov/data/dataprod/mod13.php)
+
+- **Landsat Series (e.g., Landsat 8 OLI)**  
+  Landsat provides higher spatial resolution (30m) multispectral imagery, from which NDVI can be calculated on demand. Suitable for detailed local and regional analyses.  
+  Example GEE collection: `LANDSAT/LC08/C02/T1_TOA`  
+  More info: [Landsat Collections in GEE](https://developers.google.com/earth-engine/datasets/catalog/landsat)
+
+- **Sentinel-2 MSI**  
+  Sentinel-2 offers 10-20m resolution multispectral data with frequent revisit times, ideal for fine-scale NDVI mapping.  
+  GEE collection: `COPERNICUS/S2`  
+  More info: [Sentinel-2 Overview (ESA)](https://sentinel.esa.int/web/sentinel/missions/sentinel-2)
+
+- **GIMMS NDVI (1982–2022)**  
+  The GIMMS dataset provides a long-term NDVI record from AVHRR and MODIS sensors at 8km resolution, useful for climate and vegetation trend studies.  
+  GEE asset: `"projects/sat-io/open-datasets/PKU-GIMMS-NDVI/AVHRR_MODIS_CONSOLIDATED"`  
+  More info: [GIMMS NDVI in GEE](https://gee-community-catalog.org/projects/gimms_ndvi/)
+
+

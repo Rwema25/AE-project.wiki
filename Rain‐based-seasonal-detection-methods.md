@@ -544,7 +544,7 @@ Last few rows of the data:
 
 The output below shows the detected onset dates for the long and short rainy seasons from 1981 to 2024 based on the applied criteria.
 # Nairobi (latitude = -1.2921; longitude = 36.8219)
-
+![](https://github.com/Rwema25/AE-project/blob/main/wiki_images/Nairobi.jpeg)
 ```
 print(results)
    Year Long_Rains_Onset Short_Rains_Onset

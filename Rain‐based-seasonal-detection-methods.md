@@ -241,20 +241,22 @@ if (!require(httr)) install.packages("httr")
 if (!require(jsonlite)) install.packages("jsonlite")
 if (!require(dplyr)) install.packages("dplyr")
 if (!require(zoo)) install.packages("zoo")
+if (!require(tibble)) install.packages("tibble")
 
 library(httr)
 library(jsonlite)
 library(dplyr)
 library(zoo)
+library(tibble)  # For better data frame handling
 
 # Function to fetch climate data from API for a given date range
 get_climate_data <- function(start_date, end_date) {
   params <- list(
-    latitude = -1.2921,     # Nairobi latitude
-    longitude = 36.8219,    # Nairobi longitude
+    latitude = -1.2921,       # Dakar latitude
+    longitude = 36.8219,     # Dakar longitude
     start_date = start_date,
     end_date = end_date,
-    models = "MRI_AGCM3_2_S",     # The model can be changed to try others
+    models = "MRI_AGCM3_2_S",     # Change model if needed
     daily = "temperature_2m_max,precipitation_sum",
     temperature_unit = "celsius",
     precipitation_unit = "mm",
@@ -278,7 +280,7 @@ get_climate_data <- function(start_date, end_date) {
   }
 }
 
-# Onset detection functions (unchanged)
+# Onset detection function (unchanged)
 detect_onset_precise <- function(rainfall, 
                                  onset_cum_threshold = 25, 
                                  onset_window = 5, 
@@ -305,10 +307,18 @@ detect_onset_precise <- function(rainfall,
 }
 
 detect_onset_period <- function(data, start_date, end_date) {
-  period_data <- data %>% filter(Date >= start_date & Date <= end_date)
+  period_data <- data %>% 
+    filter(Date >= start_date & Date <= end_date) %>% 
+    arrange(Date)
+  
+  # Ensure Date column is Date class
+  period_data$Date <- as.Date(period_data$Date)
+  
   onset_idx <- detect_onset_precise(period_data$Rainfall)
+  
   if (!is.na(onset_idx)) {
-    return(period_data$Date[onset_idx])
+    onset_date <- period_data$Date[onset_idx]
+    return(onset_date)
   } else {
     return(NA)
   }
@@ -358,19 +368,17 @@ cat("Data fetching complete.\n")
 cat("Total records fetched:", nrow(all_data), "\n")
 
 # Print the first and last few rows of the combined climate data
-
 cat("First few rows of the data:\n")
 print(head(all_data))
 
 cat("\nLast few rows of the data:\n")
 print(tail(all_data))
 
-# Now calculate onset for each year and print results
-results <- data.frame(
+# Initialize results tibble with proper Date columns
+results <- tibble(
   Year = integer(),
   Long_Rains_Onset = as.Date(character()),
-  Short_Rains_Onset = as.Date(character()),
-  stringsAsFactors = FALSE
+  Short_Rains_Onset = as.Date(character())
 )
 
 for (year in years) {
@@ -384,7 +392,7 @@ for (year in years) {
   
   if (nrow(year_data) == 0) {
     cat("No data for year", year, "\n")
-    results <- rbind(results, data.frame(Year = year, Long_Rains_Onset = NA, Short_Rains_Onset = NA))
+    results <- bind_rows(results, tibble(Year = year, Long_Rains_Onset = NA, Short_Rains_Onset = NA))
     next
   }
   
@@ -395,48 +403,17 @@ for (year in years) {
   cat("  Long rains onset:", ifelse(is.na(long_onset), "No onset detected", as.character(long_onset)), "\n")
   cat("  Short rains onset:", ifelse(is.na(short_onset), "No onset detected", as.character(short_onset)), "\n\n")
   
-  results <- rbind(results, data.frame(Year = year, Long_Rains_Onset = long_onset, Short_Rains_Onset = short_onset))
+  results <- bind_rows(results, tibble(Year = year, Long_Rains_Onset = long_onset, Short_Rains_Onset = short_onset))
 }
 
-# Optional: View or save results
+# View or save results
+options(tibble.print_max = Inf)
+
 print(results)
-# write.csv(results, "rainfall_onset_1981_2024.csv", row.names = FALSE)
 
-# For visualisation
+# write.csv(results, "rainfall_onset_1981_2024_dakar.csv", row.names = FALSE)
 
-library(ggplot2)
-
-# Example: Plot rainfall and temperature for a selected year (e.g., 2024)
-selected_year <- 2024
-plot_data <- all_data %>% filter(format(Date, "%Y") == as.character(selected_year))
-
-# Get onset dates for the selected year (reuse your detection functions)
-long_rains_start <- as.Date(paste0(selected_year, "-03-01"))
-long_rains_end <- as.Date(paste0(selected_year, "-06-30"))
-short_rains_start <- as.Date(paste0(selected_year, "-09-01"))
-short_rains_end <- as.Date(paste0(selected_year, "-12-31"))
-
-long_onset <- detect_onset_period(plot_data, long_rains_start, long_rains_end)
-short_onset <- detect_onset_period(plot_data, short_rains_start, short_rains_end)
-
-# Create the plot
-ggplot(plot_data, aes(x = Date)) +
-  geom_col(aes(y = Rainfall), fill = "skyblue", alpha = 0.6) +  # Rainfall as bars
-  geom_line(aes(y = Temperature_Max_C * 5), color = "red", size = 1) +  # Temperature scaled for visibility
-  scale_y_continuous(
-    name = "Rainfall (mm)",
-    sec.axis = sec_axis(~./5, name = "Max Temperature (°C)")
-  ) +
-  geom_vline(xintercept = as.numeric(long_onset), linetype = "dashed", color = "blue", size = 1) +
-  geom_vline(xintercept = as.numeric(short_onset), linetype = "dashed", color = "darkgreen", size = 1) +
-  annotate("text", x = long_onset, y = max(plot_data$Rainfall, na.rm = TRUE), label = "Long Rains Onset", color = "blue", angle = 90, vjust = -0.5) +
-  annotate("text", x = short_onset, y = max(plot_data$Rainfall, na.rm = TRUE), label = "Short Rains Onset", color = "darkgreen", angle = 90, vjust = -0.5) +
-  labs(
-    title = paste("Daily Rainfall and Max Temperature in", selected_year),
-    x = "Date"
-  ) +
-  theme_minimal()
-
+#############################################################
 # To get climatograph for a selected year (2024)
 
 library(lubridate)
@@ -450,21 +427,7 @@ monthly_data <- all_data %>%
   ) %>%
   ungroup()
 
-# To print climatograph for a selected year (2024)
-
-library(lubridate)
-
-monthly_data <- all_data %>%
-  mutate(Year = year(Date), Month = month(Date, label = TRUE, abbr = TRUE)) %>%
-  group_by(Year, Month) %>%
-  summarise(
-    Monthly_Rainfall = sum(Rainfall, na.rm = TRUE),
-    Avg_Temperature = mean(Temperature_Max_C, na.rm = TRUE)
-  ) %>%
-  ungroup()
-
 # Plot climatograph for a selected year
-
 selected_year <- 2024
 monthly_year <- monthly_data %>% filter(Year == selected_year)
 
@@ -479,7 +442,9 @@ ggplot(monthly_year, aes(x = Month)) +
   theme_minimal()
 
 
-## To print monthly_climatology by considering whole period 1981-2021
+
+#####################################################################
+########To print monthly climatology by considering all period 1981-2024
 
 library(ggplot2)
 library(dplyr)
@@ -507,7 +472,7 @@ monthly_climatology <- monthly_climatology %>%
 ggplot(monthly_climatology, aes(x = Month, y = Avg_Monthly_Rainfall)) +
   geom_col(fill = "skyblue", width = 0.9) +
   labs(
-    title = "Long-Term Average Monthly Rainfall (1981-2024) - Nairobi",
+    title = "Long-Term Average Monthly Rainfall (1981-2024) - Dakar",
     x = "Month",
     y = "Average Monthly Rainfall (mm)"
   ) +
@@ -542,8 +507,9 @@ Last few rows of the data:
 16071 2024-12-31              26.6     2.77
 ```
 
-The output below shows the detected onset dates for the long and short rainy seasons from 1981 to 2024 based on the applied criteria.
-# Nairobi (latitude = -1.2921; longitude = 36.8219)
+The figure below illustrates the monthly climatology of precipitation for the selected location, providing an overview of the typical rainfall distribution throughout the year. Accompanying this, the table summarizes the detected onset dates for both the long and short rainy seasons over the period from 1981 to 2024. These onset dates have been identified based on the specific criteria applied in the analysis, enabling a consistent comparison across different years and locations. 
+
+# Location: Nairobi, Kenya (latitude = -1.2921; longitude = 36.8219)
 ![](https://github.com/Rwema25/AE-project/blob/main/wiki_images/Nairobi.jpeg)
 ```
 print(results)
@@ -593,3 +559,85 @@ print(results)
 43 2023       2023-04-11        2023-11-03
 44 2024       2024-03-18        2024-11-14
 ```
+# Location: Dakar, Senegal (latitude = 14.69; longitude = -17.44)
+
+```
+print(results)
+   Year Long_Rains_Onset Short_Rains_Onset
+1  1981               NA                NA
+2  1982               NA                NA
+3  1983               NA                NA
+4  1984               NA                NA
+5  1985               NA              1985-09-01
+6  1986               NA                NA
+7  1987               NA                NA
+8  1988               NA                NA
+9  1989               NA                NA
+10 1990               NA                NA
+11 1991               NA                NA
+12 1992               NA                NA
+13 1993               NA                NA
+14 1994               NA                NA
+15 1995               NA                NA
+16 1996               NA                NA
+17 1997               NA                NA
+18 1998               NA                NA
+19 1999               NA                NA
+20 2000               NA                NA
+21 2001               NA                NA
+22 2002               NA                NA
+23 2003               NA                NA
+24 2004               NA                NA
+25 2005               NA                NA
+26 2006               NA                NA
+27 2007               NA                NA
+28 2008               NA             2008-09-03
+29 2009               NA                NA
+30 2010               NA                NA
+31 2011               NA             2011-09-08
+32 2012               NA             2012-09-12
+33 2013               NA                NA
+34 2014               NA                NA
+35 2015               NA             2015-09-01
+36 2016               NA                NA
+37 2017               NA                NA
+38 2018               NA                NA
+39 2019               NA                NA
+40 2020               NA                NA
+41 2021               NA             2021-09-02
+42 2022               NA             2022-09-16
+43 2023               NA                NA
+44 2024               NA                NA
+```
+
+# Location: Kisangani, DRC (latitude = 0.52; longitude = 25.20)
+
+# Location: Timbuktu, Mali (latitude = 16.77; longitude = -3.00)
+
+
+
+| Region Type         | Location                | Latitude   | Longitude   | Notes                                                                                   |
+|---------------------|-------------------------|------------|-------------|-----------------------------------------------------------------------------------------|
+| **Bimodal Region**   | Nairobi, Kenya          | -1.2921    | 36.8219     | Bimodal rainfall with long rains (Mar–May) and short rains (Oct–Dec) driven by ITCZ.   |
+|                     | Kisumu, Kenya           | -0.0900    | 34.7600     | Characteristic bimodal rainfall with long and short rainy seasons.                      |
+|                     | Dar es Salaam, Tanzania | -6.7900    | 39.2100     | Coastal bimodal rainfall pattern.                                                      |
+| **Unimodal Region**  | Addis Ababa, Ethiopia   | 9.0300     | 38.7400     | Exhibits a single rainy season, typically June to September.                            |
+|                     | Dakar, Senegal          | 14.6900    | -17.4400    | West African unimodal rainfall pattern.                                                |
+| **Very Wet Region**  | Libreville, Gabon       | 0.3900     | 9.4500      | One of Africa’s wettest capitals, heavy equatorial rainfall.                            |
+|                     | Kisangani, DRC          | 0.5200     | 25.2000     | Located in the Congo Basin rainforest, very high rainfall.                              |
+| **Very Dry Region**  | Timbuktu, Mali          | 16.7700    | -3.0000     | Located in the Sahara Desert region, extremely low rainfall, ideal for dry climate test. |
+|                     | Aswan, Egypt            | 24.0900    | 32.9000     | Hot desert climate with minimal precipitation.                                          |
+
+### Rationale and Context
+
+- **Bimodal Regions:** Equatorial East African locations such as Nairobi, Kisumu, and Dar es Salaam have two distinct rainy seasons due to the seasonal migration of the Inter-Tropical Convergence Zone (ITCZ).
+- **Unimodal Regions:** Areas in the Sahel and parts of East and West Africa experience a single rainy season annually.
+- **Very Wet Regions:** Equatorial rainforest zones like Gabon and Congo Basin receive heavy rainfall year-round.
+- **Very Dry Regions:** Sahara Desert and parts of northern Africa (e.g., Timbuktu, Aswan) have negligible rainfall, ideal to test dry onset criteria.
+
+
+
+
+
+
+

@@ -1,0 +1,504 @@
+# Evaluation of Top Three Rain-Based Seasonal Detection Methods  
+## Introduction
+
+In evaluating rain-based seasonal detection methods, it is essential to consider criteria that reflect both scientific rigor and practical applicability. Key factors include the types of input variables required, the generalizability of the method across diverse climatic and soil conditions, and the extent to which the method has been adopted by major institutions and operational projects globally. It is important to balance methodological sophistication with feasibility, especially in data-limited contexts, while also ensuring that the approach aligns with real-world agricultural decision-making needs. This evaluation focuses on three representative methods that span this spectrum, from simple rainfall thresholds to integrated soil moisture models and advanced satellite vegetation indices, providing a comprehensive overview of their strengths, limitations, and institutional relevance.
+
+## 1. Rainfall Threshold Method (FAO Approach)  
+- **Input Variables**: Daily rainfall only.  
+- **Generalizability**:  
+  - **Regional**: Hard-coded parameters (e.g., "25mm in first dekad, 20mm in next two") limit global applicability.  
+  - **Soil Blindness**: Ignores soil properties (e.g., drainage in sandy vs. clay soils), reducing accuracy in heterogeneous regions.  
+- **Institutional Adoption**:  
+  - **High**: FAO’s standard method for agrometeorological bulletins and seasonal maps.
+  - **Approach Type**: Heuristic, rule-based method using fixed rainfall thresholds.  
+  - **Strengths**: Low technical barriers, ideal for resource-limited regions.  
+  - **Weaknesses**: Fails in climate-variable zones; no evaporation/temperature integration.  
+- **Documentation**: [FAO Handbook (2019)](https://openknowledge.fao.org/server/api/core/bitstreams/9794a931-d49c-494e-82d5-577aec8fbab0/content).  
+
+## 2. Soil Moisture-Integrated Approach  
+- **Input Variables**: Rainfall, soil type, temperature, evapotranspiration.  
+- **Generalizability**:  
+  - **Moderate-High**: Accounts for soil water-holding capacity (e.g., sand vs. clay) and climate.  
+  - **Adaptability**: Adjustable parameters for regional calibration (e.g., using SoilGrids data).  
+- **Institutional Adoption**:  
+  - **Moderate**: World Bank projects (e.g., East Africa climate-smart agriculture); not yet FAO-adopted.
+  - **Approach Type**: Model-based, incorporating soil water balance and climate variables.  
+  - **Strengths**: Reflects actual planting conditions; superior to rainfall-only methods.  
+  - **Weaknesses**: Requires soil data and local calibration.  
+- **Documentation**:  
+  - [Soil Moisture Data Quality (Drought.gov)](https://www.drought.gov/sites/default/files/2024-12/Soil-Moisture-Data-Quality-Guidance-12-09-2024.pdf).  
+  - [FAO AquaCrop Handbook](https://openknowledge.fao.org/server/api/core/bitstreams/fe7359bf-077e-45c0-996f-19891e39b151/content).  
+
+## 3. Vegetation Index-Driven Method (NDVI/MVDI)  
+- **Input Variables**: Satellite vegetation indices (NDVI/PRI), rainfall, temperature.  
+- **Generalizability**:  
+  - **High**: Tracks actual plant "green-up" via satellite; applicable globally.  
+  - **Strength**: Less noise from dry spells; captures phenology (e.g., growing season length).  
+- **Institutional Adoption**:  
+  - **Emerging**: NASA/ESA projects (e.g., MODIS VI); limited operational use in agriculture.
+  - **Approach Type**: Model-based using remote sensing to track vegetation phenology.  
+  - **Strengths**: Direct biomass monitoring; large-scale suitability.  
+  - **Weaknesses**: Cloud cover disrupts data; technical capacity required.  
+- **Documentation**:  
+  - [NDVI/PRI Researcher’s Guide (METER Group)](https://metergroup.com/education-guides/ndvi-and-pri-the-researchers-complete-guide/).  
+  - [MODIS VI Algorithm (NASA)](https://modis.gsfc.nasa.gov/data/atbd/atbd_mod13.pdf).  
+
+## Comparative Summary  
+| Method                  | Input Variables             | Approach Type           | Generalizability                      | Institutional Adoption  | Strengths                                         | Limitations                                        |
+|-------------------------|----------------------------|------------------------|-------------------------------------|------------------------|--------------------------------------------------|---------------------------------------------------|
+| Rainfall Threshold      | Rainfall only              | Heuristic (rule-based) | Regional; parameters often hard-coded for specific climates and soils | High (FAO widely used) | Simple, low data needs, easy to implement         | Limited transferability; ignores soil and temp    |
+| Soil Moisture-Integrated| Rainfall + soil + climate  | Model-based            | Moderate-High; adaptable with soil and climate data | Moderate (World Bank projects) | More accurate; accounts for soil water retention  | Requires soil data and calibration; moderate complexity |
+| Vegetation Index (MVDI) | Satellite vegetation indices + climate | Model-based            | High; applicable globally via remote sensing | Emerging (NASA/ESA)    | Captures actual plant phenology; large-scale monitoring | Cloud cover issues; technical and data intensive  |
+
+
+## Recommendations  
+1. **Tiered Implementation**:  
+   - **Resource-Limited**: FAO rainfall threshold (simple, low-cost).  
+   - **Data-Rich Regions**: Soil moisture method (balanced accuracy/feasibility).  
+   - **Advanced Monitoring**: NDVI/MVDI for research/policy (e.g., climate adaptation).  
+
+2. **Validation Protocol**:  
+   - Ground-truth methods using farmer-reported planting dates.  
+
+## References  
+- FAO Rainfall Threshold: [FAO Handbook (2019)](https://openknowledge.fao.org/server/api/core/bitstreams/9794a931-d49c-494e-82d5-577aec8fbab0/content)  
+- Soil Moisture Guidance: [Drought.gov Soil Moisture Data Quality](https://www.drought.gov/sites/default/files/2024-12/Soil-Moisture-Data-Quality-Guidance-12-09-2024.pdf)  
+- NDVI Algorithms: [MODIS VI Algorithm (NASA)](https://modis.gsfc.nasa.gov/data/atbd/atbd_mod13.pdf)  
+- NDVI/PRI Guide: [METER Group NDVI/PRI Guide](https://metergroup.com/education-guides/ndvi-and-pri-the-researchers-complete-guide/)
+
+#### Onset Detection for a Single Year (2024): Code and Results
+The following R code demonstrates how to fetch Climate Data from the Open-Meteo API and detect the onset dates of the long and short rainy seasons for the year 2024 using our defined rainfall and dry spell criteria.
+
+```r
+
+# Load Required Libraries
+
+# Install if not already installed
+if (!require(httr)) install.packages("httr")
+if (!require(jsonlite)) install.packages("jsonlite")
+if (!require(dplyr)) install.packages("dplyr")
+if (!require(zoo)) install.packages("zoo")
+
+library(httr)
+library(jsonlite)
+library(dplyr)
+library(zoo)
+
+# Fetch Climate Data from Open-Meteo API
+
+url <- "https://climate-api.open-meteo.com/v1/climate"
+
+get_climate_data <- function(start_date, end_date) {
+  params <- list(
+    latitude = -1.2921,      # Nairobi latitude
+    longitude = 36.8219,     # Nairobi longitude
+    start_date = start_date,
+    end_date = end_date,
+    models = "MRI_AGCM3_2_S",     # This model can be changed to try others
+    daily = "temperature_2m_max,precipitation_sum",
+    temperature_unit = "celsius",
+    precipitation_unit = "mm",
+    timeformat = "iso8601"
+  )
+  response <- GET(url, query = params)
+  if (status_code(response) == 200) {
+    data <- content(response, as = "parsed", type = "application/json")
+    dates <- unlist(data$daily$time)
+    temp_max <- unlist(data$daily$temperature_2m_max)
+    precip <- unlist(data$daily$precipitation_sum)
+    df <- data.frame(
+      Date = as.Date(dates),
+      Temperature_Max_C = temp_max,
+      Rainfall = precip
+    )
+    return(df)
+  } else {
+    warning(paste("Request failed with status:", status_code(response), "for", start_date, "to", end_date))
+    return(NULL)
+  }
+}
+
+# Fetch data month by month for 2024
+start_dates <- seq(as.Date("2024-01-01"), as.Date("2024-12-01"), by = "month")
+end_dates <- seq(as.Date("2024-01-31"), as.Date("2024-12-31"), by = "month")
+if(length(end_dates) < length(start_dates)) {
+  end_dates <- c(end_dates, as.Date("2024-12-31"))
+}
+
+full_year_data <- data.frame()
+for (i in seq_along(start_dates)) {
+  cat("Fetching data from", as.character(start_dates[i]), "to", as.character(end_dates[i]), "\n")
+  time_taken <- system.time({
+    monthly_data <- tryCatch(
+      get_climate_data(as.character(start_dates[i]), as.character(end_dates[i])),
+      error = function(e) {
+        cat("Error for", as.character(start_dates[i]), "to", as.character(end_dates[i]), "\n")
+        return(NULL)
+      }
+    )
+  })
+  cat("Time taken:", time_taken["elapsed"], "seconds\n\n")
+  if(!is.null(monthly_data)) {
+    full_year_data <- bind_rows(full_year_data, monthly_data)
+  }
+}
+full_year_data <- distinct(full_year_data)
+
+# Print the first few rows of the data
+print(head(full_year_data))
+
+# Onset Detection Logic: Definition
+# --- Onset detection function ---
+detect_onset_precise <- function(rainfall, 
+                                 onset_cum_threshold = 25, 
+                                 onset_window = 5, 
+                                 min_rainy_days = 3,  # including first day
+                                 min_first_day_rain = 1,
+                                 dry_threshold = 1,
+                                 max_dry_spell_length = 6,  # less than 7 days allowed
+                                 dry_spell_check_days = 30) {
+  n <- length(rainfall)
+  rolling_sum <- zoo::rollapply(rainfall, width = onset_window, FUN = sum, align = "left", fill = NA)
+  for (i in 1:(n - onset_window - dry_spell_check_days + 1)) {
+    if (!is.na(rolling_sum[i]) && rolling_sum[i] >= onset_cum_threshold) {
+      window_rain <- rainfall[i:(i + onset_window - 1)]
+      if (window_rain[1] < min_first_day_rain) next
+      rainy_days_other <- sum(window_rain[-1] >= min_first_day_rain)
+      if (rainy_days_other < (min_rainy_days - 1)) next
+      dry_period <- rainfall[(i + onset_window):(i + onset_window + dry_spell_check_days - 1)]
+      rle_dry <- rle(dry_period < dry_threshold)
+      if (any(rle_dry$values == TRUE & rle_dry$lengths >= 7)) next
+      return(i)
+    }
+  }
+  return(NA)
+}
+
+detect_onset_period <- function(data, start_date, end_date) {
+  period_data <- data %>% filter(Date >= start_date & Date <= end_date)
+  onset_idx <- detect_onset_precise(period_data$Rainfall)
+  if (!is.na(onset_idx)) {
+    return(period_data$Date[onset_idx])
+  } else {
+    return(NA)
+  }
+}
+
+# Define Rainy Seasons and Calculate Onset
+year_of_interest <- 2024
+long_rains_start <- as.Date(paste0(year_of_interest, "-03-01"))
+long_rains_end <- as.Date(paste0(year_of_interest, "-06-30"))
+short_rains_start <- as.Date(paste0(year_of_interest, "-09-01"))
+short_rains_end <- as.Date(paste0(year_of_interest, "-12-31"))
+
+long_rains_onset <- detect_onset_period(full_year_data, long_rains_start, long_rains_end)
+short_rains_onset <- detect_onset_period(full_year_data, short_rains_start, short_rains_end)
+
+cat("Year:", year_of_interest, "\n")
+cat("Long rains onset:", ifelse(is.na(long_rains_onset), "No onset detected", as.character(long_rains_onset)), "\n")
+cat("Short rains onset:", ifelse(is.na(short_rains_onset), "No onset detected", as.character(short_rains_onset)), "\n")
+
+```
+The output below shows the first rows of the climate data printed by the scripts
+
+```
+print(head(full_year_data))
+        Date Temperature_Max_C Rainfall
+1 2024-01-01              29.3     0.00
+2 2024-01-02              28.5     1.46
+3 2024-01-03              26.8     2.19
+4 2024-01-04              26.7     0.00
+5 2024-01-05              27.1     0.00
+6 2024-01-06              29.8     0.88
+```
+The output below shows the detected onset dates for the long and short rainy seasons in 2024 based on the applied criteria.
+```
+cat("Year:", year_of_interest, "\n")
+Year: 2024 
+> cat("Long rains onset:", ifelse(is.na(long_rains_onset), "No onset detected", as.character(long_rains_onset)), "\n")
+Long rains onset: 2024-03-18 
+> cat("Short rains onset:", ifelse(is.na(short_rains_onset), "No onset detected", as.character(short_rains_onset)), "\n")
+Short rains onset: 2024-11-14 
+```
+#### Onset Detection for the dataset (1981-2024): Code and Results
+Below is the complete R script to fetch Climate Data from the Open-Meteo API and detect the onset dates of the long and short rainy seasons for each year from 1981 to 2024, using a precise rainfall and dry spell definition. The code processes the daily rainfall data, applies the onset detection criteria, and outputs a clean summary of onset dates for both seasons.
+
+```r
+# Load Required Libraries
+if (!require(httr)) install.packages("httr")
+if (!require(jsonlite)) install.packages("jsonlite")
+if (!require(dplyr)) install.packages("dplyr")
+if (!require(zoo)) install.packages("zoo")
+
+library(httr)
+library(jsonlite)
+library(dplyr)
+library(zoo)
+
+# Function to fetch climate data from API for a given date range
+get_climate_data <- function(start_date, end_date) {
+  params <- list(
+    latitude = -1.2921,     # Nairobi latitude
+    longitude = 36.8219,    # Nairobi longitude
+    start_date = start_date,
+    end_date = end_date,
+    models = "MRI_AGCM3_2_S",     # The model can be changed to try others
+    daily = "temperature_2m_max,precipitation_sum",
+    temperature_unit = "celsius",
+    precipitation_unit = "mm",
+    timeformat = "iso8601"
+  )
+  response <- GET("https://climate-api.open-meteo.com/v1/climate", query = params)
+  if (status_code(response) == 200) {
+    data <- content(response, as = "parsed", type = "application/json")
+    dates <- unlist(data$daily$time)
+    temp_max <- unlist(data$daily$temperature_2m_max)
+    precip <- unlist(data$daily$precipitation_sum)
+    df <- data.frame(
+      Date = as.Date(dates),
+      Temperature_Max_C = temp_max,
+      Rainfall = precip
+    )
+    return(df)
+  } else {
+    warning(paste("Request failed with status:", status_code(response), "for", start_date, "to", end_date))
+    return(NULL)
+  }
+}
+
+# Onset detection functions (unchanged)
+detect_onset_precise <- function(rainfall, 
+                                 onset_cum_threshold = 25, 
+                                 onset_window = 5, 
+                                 min_rainy_days = 3,  
+                                 min_first_day_rain = 1,
+                                 dry_threshold = 1,
+                                 max_dry_spell_length = 6,  
+                                 dry_spell_check_days = 30) {
+  n <- length(rainfall)
+  rolling_sum <- zoo::rollapply(rainfall, width = onset_window, FUN = sum, align = "left", fill = NA)
+  for (i in 1:(n - onset_window - dry_spell_check_days + 1)) {
+    if (!is.na(rolling_sum[i]) && rolling_sum[i] >= onset_cum_threshold) {
+      window_rain <- rainfall[i:(i + onset_window - 1)]
+      if (window_rain[1] < min_first_day_rain) next
+      rainy_days_other <- sum(window_rain[-1] >= min_first_day_rain)
+      if (rainy_days_other < (min_rainy_days - 1)) next
+      dry_period <- rainfall[(i + onset_window):(i + onset_window + dry_spell_check_days - 1)]
+      rle_dry <- rle(dry_period < dry_threshold)
+      if (any(rle_dry$values == TRUE & rle_dry$lengths >= 7)) next
+      return(i)
+    }
+  }
+  return(NA)
+}
+
+detect_onset_period <- function(data, start_date, end_date) {
+  period_data <- data %>% filter(Date >= start_date & Date <= end_date)
+  onset_idx <- detect_onset_precise(period_data$Rainfall)
+  if (!is.na(onset_idx)) {
+    return(period_data$Date[onset_idx])
+  } else {
+    return(NA)
+  }
+}
+
+# Prepare to fetch data for each year from 1981 to 2024
+years <- 1981:2024
+all_data <- data.frame()
+
+for (year in years) {
+  cat("Fetching data for year:", year, "\n")
+  
+  # Generate monthly intervals for the year
+  start_dates <- seq(as.Date(paste0(year, "-01-01")), as.Date(paste0(year, "-12-01")), by = "month")
+  end_dates <- seq(as.Date(paste0(year, "-01-31")), as.Date(paste0(year, "-12-31")), by = "month")
+  if (length(end_dates) < length(start_dates)) {
+    end_dates <- c(end_dates, as.Date(paste0(year, "-12-31")))
+  }
+  
+  yearly_data <- data.frame()
+  
+  for (i in seq_along(start_dates)) {
+    cat("  Fetching from", as.character(start_dates[i]), "to", as.character(end_dates[i]), "\n")
+    time_taken <- system.time({
+      monthly_data <- tryCatch(
+        get_climate_data(as.character(start_dates[i]), as.character(end_dates[i])),
+        error = function(e) {
+          cat("  Error fetching data for", as.character(start_dates[i]), "to", as.character(end_dates[i]), "\n")
+          return(NULL)
+        }
+      )
+    })
+    cat("  Time taken:", time_taken["elapsed"], "seconds\n")
+    
+    if (!is.null(monthly_data)) {
+      yearly_data <- bind_rows(yearly_data, monthly_data)
+    }
+  }
+  
+  yearly_data <- distinct(yearly_data)
+  all_data <- bind_rows(all_data, yearly_data)
+}
+
+all_data <- distinct(all_data)
+
+cat("Data fetching complete.\n")
+cat("Total records fetched:", nrow(all_data), "\n")
+
+# Print the first and last few rows of the combined climate data
+
+cat("First few rows of the data:\n")
+print(head(all_data))
+
+cat("\nLast few rows of the data:\n")
+print(tail(all_data))
+
+# Now calculate onset for each year and print results
+results <- data.frame(
+  Year = integer(),
+  Long_Rains_Onset = as.Date(character()),
+  Short_Rains_Onset = as.Date(character()),
+  stringsAsFactors = FALSE
+)
+
+for (year in years) {
+  long_rains_start <- as.Date(paste0(year, "-03-01"))
+  long_rains_end <- as.Date(paste0(year, "-06-30"))
+  short_rains_start <- as.Date(paste0(year, "-09-01"))
+  short_rains_end <- as.Date(paste0(year, "-12-31"))
+  
+  # Filter data for this year
+  year_data <- all_data %>% filter(format(Date, "%Y") == as.character(year))
+  
+  if (nrow(year_data) == 0) {
+    cat("No data for year", year, "\n")
+    results <- rbind(results, data.frame(Year = year, Long_Rains_Onset = NA, Short_Rains_Onset = NA))
+    next
+  }
+  
+  long_onset <- detect_onset_period(year_data, long_rains_start, long_rains_end)
+  short_onset <- detect_onset_period(year_data, short_rains_start, short_rains_end)
+  
+  cat("Year:", year, "\n")
+  cat("  Long rains onset:", ifelse(is.na(long_onset), "No onset detected", as.character(long_onset)), "\n")
+  cat("  Short rains onset:", ifelse(is.na(short_onset), "No onset detected", as.character(short_onset)), "\n\n")
+  
+  results <- rbind(results, data.frame(Year = year, Long_Rains_Onset = long_onset, Short_Rains_Onset = short_onset))
+}
+
+# Optional: View or save results
+print(results)
+# write.csv(results, "rainfall_onset_1981_2024.csv", row.names = FALSE)
+
+# For visualisation
+
+library(ggplot2)
+
+# Example: Plot rainfall and temperature for a selected year (e.g., 2024)
+selected_year <- 2024
+plot_data <- all_data %>% filter(format(Date, "%Y") == as.character(selected_year))
+
+# Get onset dates for the selected year (reuse your detection functions)
+long_rains_start <- as.Date(paste0(selected_year, "-03-01"))
+long_rains_end <- as.Date(paste0(selected_year, "-06-30"))
+short_rains_start <- as.Date(paste0(selected_year, "-09-01"))
+short_rains_end <- as.Date(paste0(selected_year, "-12-31"))
+
+long_onset <- detect_onset_period(plot_data, long_rains_start, long_rains_end)
+short_onset <- detect_onset_period(plot_data, short_rains_start, short_rains_end)
+
+# Create the plot
+ggplot(plot_data, aes(x = Date)) +
+  geom_col(aes(y = Rainfall), fill = "skyblue", alpha = 0.6) +  # Rainfall as bars
+  geom_line(aes(y = Temperature_Max_C * 5), color = "red", size = 1) +  # Temperature scaled for visibility
+  scale_y_continuous(
+    name = "Rainfall (mm)",
+    sec.axis = sec_axis(~./5, name = "Max Temperature (°C)")
+  ) +
+  geom_vline(xintercept = as.numeric(long_onset), linetype = "dashed", color = "blue", size = 1) +
+  geom_vline(xintercept = as.numeric(short_onset), linetype = "dashed", color = "darkgreen", size = 1) +
+  annotate("text", x = long_onset, y = max(plot_data$Rainfall, na.rm = TRUE), label = "Long Rains Onset", color = "blue", angle = 90, vjust = -0.5) +
+  annotate("text", x = short_onset, y = max(plot_data$Rainfall, na.rm = TRUE), label = "Short Rains Onset", color = "darkgreen", angle = 90, vjust = -0.5) +
+  labs(
+    title = paste("Daily Rainfall and Max Temperature in", selected_year),
+    x = "Date"
+  ) +
+  theme_minimal()
+```
+
+The output below shows the first and last rows of the climate data printed by the scripts
+
+```
+cat("First few rows of the data:\n")
+First few rows of the data:
+> print(head(all_data))
+        Date Temperature_Max_C Rainfall
+1 1981-01-01              25.3        0
+2 1981-01-02              25.7        0
+3 1981-01-03              26.6        0
+4 1981-01-04              26.9        0
+5 1981-01-05              26.8        0
+6 1981-01-06              27.6        0
+> cat("\nLast few rows of the data:\n")
+
+Last few rows of the data:
+> print(tail(all_data))
+            Date Temperature_Max_C Rainfall
+16066 2024-12-26              25.7     2.45
+16067 2024-12-27              24.3     1.88
+16068 2024-12-28              25.6     2.17
+16069 2024-12-29              25.8     1.16
+16070 2024-12-30              25.8     1.74
+16071 2024-12-31              26.6     2.77
+```
+
+The output below shows the detected onset dates for the long and short rainy seasons from 1981 to 2024 based on the applied criteria.
+
+```
+print(results)
+   Year Long_Rains_Onset Short_Rains_Onset
+1  1981       1981-03-30        1981-10-14
+2  1982       1982-03-30        1982-10-28
+3  1983       1983-03-28        1983-10-08
+4  1984       1984-04-09              <NA>
+5  1985       1985-04-12              <NA>
+6  1986       1986-04-25              <NA>
+7  1987       1987-03-31        1987-10-24
+8  1988       1988-03-01              <NA>
+9  1989             <NA>              <NA>
+10 1990       1990-03-06              <NA>
+11 1991             <NA>        1991-10-13
+12 1992       1992-03-28              <NA>
+13 1993       1993-03-01              <NA>
+14 1994       1994-03-20              <NA>
+15 1995       1995-04-01              <NA>
+16 1996       1996-04-01              <NA>
+17 1997       1997-04-08        1997-10-27
+18 1998       1998-03-20              <NA>
+19 1999       1999-03-18              <NA>
+20 2000             <NA>              <NA>
+21 2001       2001-03-17        2001-11-07
+22 2002       2002-05-21        2002-11-02
+23 2003       2003-04-08              <NA>
+24 2004       2004-04-23              <NA>
+25 2005       2005-03-20              <NA>
+26 2006       2006-03-02        2006-10-27
+27 2007       2007-03-16              <NA>
+28 2008       2008-03-30              <NA>
+29 2009       2009-04-16        2009-11-02
+30 2010       2010-03-20        2010-10-14
+31 2011       2011-04-17        2011-10-25
+32 2012       2012-04-01        2012-11-19
+33 2013             <NA>              <NA>
+34 2014       2014-03-27              <NA>
+35 2015             <NA>        2015-10-14
+36 2016       2016-04-05              <NA>
+37 2017             <NA>        2017-11-26
+38 2018       2018-03-15        2018-10-22
+39 2019             <NA>              <NA>
+40 2020             <NA>        2020-10-31
+41 2021       2021-04-12        2021-11-04
+42 2022             <NA>        2022-10-25
+43 2023       2023-04-11        2023-11-03
+44 2024       2024-03-18        2024-11-14
+```

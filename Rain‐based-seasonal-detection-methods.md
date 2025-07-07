@@ -66,6 +66,18 @@ In evaluating rain-based seasonal detection methods, it is essential to consider
 - NDVI Algorithms: [MODIS VI Algorithm (NASA)](https://modis.gsfc.nasa.gov/data/atbd/atbd_mod13.pdf)  
 - NDVI/PRI Guide: [METER Group NDVI/PRI Guide](https://metergroup.com/education-guides/ndvi-and-pri-the-researchers-complete-guide/)
 
+## Testing threshold-based methods over different regions
+
+Threshold-based methods are among the simplest and most widely used approaches to detect the onset and cessation of rainy seasons. These methods define specific rainfall criteria, such as cumulative rainfall over a certain number of days or a minimum daily rainfall threshold, to objectively determine when the rainy season starts and ends.
+
+### Adopted criteria as applied in previous literature:
+| Term           | Definition                                                                                                                  | References                                  |
+|----------------|-----------------------------------------------------------------------------------------------------------------------------|---------------------------------------------|
+| **Onset Date (OD)**    | The first period of five consecutive days accumulating at least 25 mm of rainfall, with the first day and at least two others having rainfall ≥ 1 mm, and no dry spell (rainfall < 1 mm) lasting 7 days or more in the following 30 days. | [Adelekan & Adegebo (2014)](https://jsribadan.ng/index.php/ojs/article/view/54); [Mugo et al. (2016)](https://doi.org/10.20987/jmrs.3.05.2016); [Camberlin et al. (2009)]( https://doi.org/10.1007/s00704-002-0721-5); [Haleakala et al. (2018)](https://iopscience.iop.org/article/10.1088/1748-9326/ac5560/meta); [Recha et al. (2012)](https://doi.org/10.1007/s00704-011-0544-3); [Rwema et al. (2025)](https://doi.org/10.1007/s00704-024-05317-7); [FAO Handbook (2019)](https://openknowledge.fao.org/server/api/core/bitstreams/9794a931-d49c-494e-82d5-577aec8fbab0/content) |
+| **Cessation Date (CD)**| The first day when the accumulated rainfall over ten consecutive days is less than half of the corresponding potential evapotranspiration (PET). | [Kijazi & Reason (2012)](https://doi.org/10.1002/joc.2315) ; [Sebaziga et al. (2024)](https://doi.org/10.1007/s00704-024-05086-3)                     |
+| **Season Length (SL)** | The number of days between the onset and cessation dates, calculated by subtracting OD from CD for each year.             | [Gebremichael et al. (2014)](https://core.ac.uk/reader/234654760); [Haleakala et al. (2018)](https://iopscience.iop.org/article/10.1088/1748-9326/ac5560/meta) |
+
+
 #### Onset Detection for a Single Year (2024): Code and Results
 The following R code demonstrates how to fetch Climate Data from the Open-Meteo API and detect the onset dates of the long and short rainy seasons for the year 2024 using our defined rainfall and dry spell criteria.
 
@@ -221,7 +233,7 @@ Long rains onset: 2024-03-18
 Short rains onset: 2024-11-14 
 ```
 #### Onset Detection for the dataset (1981-2024): Code and Results
-Below is the complete R script to fetch Climate Data from the Open-Meteo API and detect the onset dates of the long and short rainy seasons for each year from 1981 to 2024, using a precise rainfall and dry spell definition. The code processes the daily rainfall data, applies the onset detection criteria, and outputs a clean summary of onset dates for both seasons.
+Below is the complete R script to fetch Climate Data from the Open-Meteo API and detect the onset dates of the long and short rainy seasons for each year from 1981 to 2024, using a precise rainfall and dry spell definition. The code fetches climate data from the Open-Meteo API and processes the daily rainfall data, applies the onset detection criteria, and outputs a clean summary of onset dates for both seasons.
 
 ```r
 # Load Required Libraries
@@ -424,6 +436,84 @@ ggplot(plot_data, aes(x = Date)) +
     x = "Date"
   ) +
   theme_minimal()
+
+# To get climatograph for a selected year (2024)
+
+library(lubridate)
+
+monthly_data <- all_data %>%
+  mutate(Year = year(Date), Month = month(Date, label = TRUE, abbr = TRUE)) %>%
+  group_by(Year, Month) %>%
+  summarise(
+    Monthly_Rainfall = sum(Rainfall, na.rm = TRUE),
+    Avg_Temperature = mean(Temperature_Max_C, na.rm = TRUE)
+  ) %>%
+  ungroup()
+
+# To print climatograph for a selected year (2024)
+
+library(lubridate)
+
+monthly_data <- all_data %>%
+  mutate(Year = year(Date), Month = month(Date, label = TRUE, abbr = TRUE)) %>%
+  group_by(Year, Month) %>%
+  summarise(
+    Monthly_Rainfall = sum(Rainfall, na.rm = TRUE),
+    Avg_Temperature = mean(Temperature_Max_C, na.rm = TRUE)
+  ) %>%
+  ungroup()
+
+# Plot climatograph for a selected year
+
+selected_year <- 2024
+monthly_year <- monthly_data %>% filter(Year == selected_year)
+
+ggplot(monthly_year, aes(x = Month)) +
+  geom_col(aes(y = Monthly_Rainfall), fill = "skyblue") +
+  geom_line(aes(y = Avg_Temperature * 10, group = 1), color = "red", size = 1) +
+  scale_y_continuous(
+    name = "Monthly Rainfall (mm)",
+    sec.axis = sec_axis(~./10, name = "Avg Max Temperature (°C)")
+  ) +
+  labs(title = paste("Monthly Climatograph for", selected_year)) +
+  theme_minimal()
+
+
+## To print monthly_climatology by considering whole period 1981-2021
+
+library(ggplot2)
+library(dplyr)
+library(lubridate)
+library(tidyr)
+
+# Aggregate daily data into monthly total rainfall for 1981-2024
+monthly_rainfall <- all_data %>%
+  filter(year(Date) >= 1981 & year(Date) <= 2024) %>%
+  mutate(Year = year(Date),
+         Month = month(Date, label = TRUE, abbr = TRUE)) %>%
+  group_by(Year, Month) %>%
+  summarise(Monthly_Rainfall = sum(Rainfall, na.rm = TRUE), .groups = "drop")
+
+# Calculate long-term average monthly rainfall across all years
+monthly_climatology <- monthly_rainfall %>%
+  group_by(Month) %>%
+  summarise(Avg_Monthly_Rainfall = mean(Monthly_Rainfall, na.rm = TRUE), .groups = "drop")
+
+# Ensure all months (Jan-Dec) are present and in correct order
+monthly_climatology <- monthly_climatology %>%
+  complete(Month = factor(month.abb, levels = month.abb), fill = list(Avg_Monthly_Rainfall = 0))
+
+# Plot the climatograph for rainfall only
+ggplot(monthly_climatology, aes(x = Month, y = Avg_Monthly_Rainfall)) +
+  geom_col(fill = "skyblue", width = 0.9) +
+  labs(
+    title = "Long-Term Average Monthly Rainfall (1981-2024) - Nairobi",
+    x = "Month",
+    y = "Average Monthly Rainfall (mm)"
+  ) +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+
 ```
 
 The output below shows the first and last rows of the climate data printed by the scripts
@@ -453,6 +543,7 @@ Last few rows of the data:
 ```
 
 The output below shows the detected onset dates for the long and short rainy seasons from 1981 to 2024 based on the applied criteria.
+# Nairobi (latitude = -1.2921; longitude = 36.8219)
 
 ```
 print(results)

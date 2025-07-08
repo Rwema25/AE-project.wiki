@@ -73,438 +73,218 @@ Threshold-based methods are among the simplest and most widely used approaches t
 ### Adopted criteria as applied in previous literature:
 | Term           | Definition                                                                                                                  | References                                  |
 |----------------|-----------------------------------------------------------------------------------------------------------------------------|---------------------------------------------|
-| **Onset Date (OD)**    | The first period of five consecutive days accumulating at least 25 mm of rainfall, with the first day and at least two others having rainfall ≥ 1 mm, and no dry spell (rainfall < 1 mm) lasting 7 days or more in the following 30 days. | [Adelekan & Adegebo (2014)](https://jsribadan.ng/index.php/ojs/article/view/54); [Mugo et al. (2016)](https://doi.org/10.20987/jmrs.3.05.2016); [Camberlin et al. (2009)]( https://doi.org/10.1007/s00704-002-0721-5); [Haleakala et al. (2018)](https://iopscience.iop.org/article/10.1088/1748-9326/ac5560/meta); [Recha et al. (2012)](https://doi.org/10.1007/s00704-011-0544-3); [Rwema et al. (2025)](https://doi.org/10.1007/s00704-024-05317-7); [FAO Handbook (2019)](https://openknowledge.fao.org/server/api/core/bitstreams/9794a931-d49c-494e-82d5-577aec8fbab0/content) |
+| **Onset Date (OD)**    | The first day of a 3-day period accumulating at least 20 mm of rainfall, with no dry spell longer than 7 days in the following 30 days. | [FAO Handbook (2019)](https://openknowledge.fao.org/server/api/core/bitstreams/9794a931-d49c-494e-82d5-577aec8fbab0/content) |
 | **Cessation Date (CD)**| The first day when the accumulated rainfall over ten consecutive days is less than half of the corresponding potential evapotranspiration (PET). | [Kijazi & Reason (2012)](https://doi.org/10.1002/joc.2315) ; [Sebaziga et al. (2024)](https://doi.org/10.1007/s00704-024-05086-3)                     |
 | **Season Length (SL)** | The number of days between the onset and cessation dates, calculated by subtracting OD from CD for each year.             | [Gebremichael et al. (2014)](https://core.ac.uk/reader/234654760); [Haleakala et al. (2018)](https://iopscience.iop.org/article/10.1088/1748-9326/ac5560/meta) |
 
-
-#### Onset Detection for a Single Year (2024): Code and Results
-The following R code demonstrates how to fetch Climate Data using the Open-Meteo API from CMIP6 and detect the onset dates of the long and short rainy seasons for the year 2024 using our defined rainfall and dry spell criteria.
-
-```r
-
-# Load Required Libraries
-
-# Install if not already installed
-if (!require(httr)) install.packages("httr")
-if (!require(jsonlite)) install.packages("jsonlite")
-if (!require(dplyr)) install.packages("dplyr")
-if (!require(zoo)) install.packages("zoo")
-
-library(httr)
-library(jsonlite)
-library(dplyr)
-library(zoo)
-
-# Fetch Climate Data from Open-Meteo API
-
-url <- "https://climate-api.open-meteo.com/v1/climate"
-
-get_climate_data <- function(start_date, end_date) {
-  params <- list(
-    latitude = -1.2921,      # Nairobi latitude
-    longitude = 36.8219,     # Nairobi longitude
-    start_date = start_date,
-    end_date = end_date,
-    models = "MRI_AGCM3_2_S",     # This model can be changed to try others
-    daily = "temperature_2m_max,precipitation_sum",
-    temperature_unit = "celsius",
-    precipitation_unit = "mm",
-    timeformat = "iso8601"
-  )
-  response <- GET(url, query = params)
-  if (status_code(response) == 200) {
-    data <- content(response, as = "parsed", type = "application/json")
-    dates <- unlist(data$daily$time)
-    temp_max <- unlist(data$daily$temperature_2m_max)
-    precip <- unlist(data$daily$precipitation_sum)
-    df <- data.frame(
-      Date = as.Date(dates),
-      Temperature_Max_C = temp_max,
-      Rainfall = precip
-    )
-    return(df)
-  } else {
-    warning(paste("Request failed with status:", status_code(response), "for", start_date, "to", end_date))
-    return(NULL)
-  }
-}
-
-# Fetch data month by month for 2024
-start_dates <- seq(as.Date("2024-01-01"), as.Date("2024-12-01"), by = "month")
-end_dates <- seq(as.Date("2024-01-31"), as.Date("2024-12-31"), by = "month")
-if(length(end_dates) < length(start_dates)) {
-  end_dates <- c(end_dates, as.Date("2024-12-31"))
-}
-
-full_year_data <- data.frame()
-for (i in seq_along(start_dates)) {
-  cat("Fetching data from", as.character(start_dates[i]), "to", as.character(end_dates[i]), "\n")
-  time_taken <- system.time({
-    monthly_data <- tryCatch(
-      get_climate_data(as.character(start_dates[i]), as.character(end_dates[i])),
-      error = function(e) {
-        cat("Error for", as.character(start_dates[i]), "to", as.character(end_dates[i]), "\n")
-        return(NULL)
-      }
-    )
-  })
-  cat("Time taken:", time_taken["elapsed"], "seconds\n\n")
-  if(!is.null(monthly_data)) {
-    full_year_data <- bind_rows(full_year_data, monthly_data)
-  }
-}
-full_year_data <- distinct(full_year_data)
-
-# Print the first few rows of the data
-print(head(full_year_data))
-
-# Onset Detection Logic: Definition
-# --- Onset detection function ---
-detect_onset_precise <- function(rainfall, 
-                                 onset_cum_threshold = 25, 
-                                 onset_window = 5, 
-                                 min_rainy_days = 3,  # including first day
-                                 min_first_day_rain = 1,
-                                 dry_threshold = 1,
-                                 max_dry_spell_length = 6,  # less than 7 days allowed
-                                 dry_spell_check_days = 30) {
-  n <- length(rainfall)
-  rolling_sum <- zoo::rollapply(rainfall, width = onset_window, FUN = sum, align = "left", fill = NA)
-  for (i in 1:(n - onset_window - dry_spell_check_days + 1)) {
-    if (!is.na(rolling_sum[i]) && rolling_sum[i] >= onset_cum_threshold) {
-      window_rain <- rainfall[i:(i + onset_window - 1)]
-      if (window_rain[1] < min_first_day_rain) next
-      rainy_days_other <- sum(window_rain[-1] >= min_first_day_rain)
-      if (rainy_days_other < (min_rainy_days - 1)) next
-      dry_period <- rainfall[(i + onset_window):(i + onset_window + dry_spell_check_days - 1)]
-      rle_dry <- rle(dry_period < dry_threshold)
-      if (any(rle_dry$values == TRUE & rle_dry$lengths >= 7)) next
-      return(i)
-    }
-  }
-  return(NA)
-}
-
-detect_onset_period <- function(data, start_date, end_date) {
-  period_data <- data %>% filter(Date >= start_date & Date <= end_date)
-  onset_idx <- detect_onset_precise(period_data$Rainfall)
-  if (!is.na(onset_idx)) {
-    return(period_data$Date[onset_idx])
-  } else {
-    return(NA)
-  }
-}
-
-# Define Rainy Seasons and Calculate Onset
-year_of_interest <- 2024
-long_rains_start <- as.Date(paste0(year_of_interest, "-03-01"))
-long_rains_end <- as.Date(paste0(year_of_interest, "-06-30"))
-short_rains_start <- as.Date(paste0(year_of_interest, "-09-01"))
-short_rains_end <- as.Date(paste0(year_of_interest, "-12-31"))
-
-long_rains_onset <- detect_onset_period(full_year_data, long_rains_start, long_rains_end)
-short_rains_onset <- detect_onset_period(full_year_data, short_rains_start, short_rains_end)
-
-cat("Year:", year_of_interest, "\n")
-cat("Long rains onset:", ifelse(is.na(long_rains_onset), "No onset detected", as.character(long_rains_onset)), "\n")
-cat("Short rains onset:", ifelse(is.na(short_rains_onset), "No onset detected", as.character(short_rains_onset)), "\n")
-
-```
-The output below shows the first rows of the climate data printed by the scripts
-
-```
-print(head(full_year_data))
-        Date Temperature_Max_C Rainfall
-1 2024-01-01              29.3     0.00
-2 2024-01-02              28.5     1.46
-3 2024-01-03              26.8     2.19
-4 2024-01-04              26.7     0.00
-5 2024-01-05              27.1     0.00
-6 2024-01-06              29.8     0.88
-```
-The output below shows the detected onset dates for the long and short rainy seasons in 2024 based on the applied criteria.
-```
-cat("Year:", year_of_interest, "\n")
-Year: 2024 
-> cat("Long rains onset:", ifelse(is.na(long_rains_onset), "No onset detected", as.character(long_rains_onset)), "\n")
-Long rains onset: 2024-03-18 
-> cat("Short rains onset:", ifelse(is.na(short_rains_onset), "No onset detected", as.character(short_rains_onset)), "\n")
-Short rains onset: 2024-11-14 
-```
 #### Onset Detection for the dataset (1981-2024): Code and Results
-Below is the complete R script to fetch Climate Data using the Open-Meteo API from CMIP6 and detect the onset dates of the long and short rainy seasons for each year from 1981 to 2024, using a precise rainfall and dry spell definition. The code fetches climate data using the Open-Meteo API from CMIP6 and processes the daily rainfall data, applies the onset detection criteria, and outputs a clean summary of onset dates for both seasons.
+Below is the complete Python script to extract daily precipitation data from the CHIRPS dataset using the Earth Engine Python API and detect the onset dates of the long and short rainy seasons for each year from 1981 to 2024, using a precise rainfall and dry spell definition at a particular location. The following code snippet illustrates this process and highlights the ease of programmatic access to high-quality climate data through GEE.
 
-```r
-# Load Required Libraries
-if (!require(httr)) install.packages("httr")
-if (!require(jsonlite)) install.packages("jsonlite")
-if (!require(dplyr)) install.packages("dplyr")
-if (!require(zoo)) install.packages("zoo")
-if (!require(tibble)) install.packages("tibble")
+```python
+import ee
+import datetime
+import matplotlib.pyplot as plt
+import numpy as np
 
-library(httr)
-library(jsonlite)
-library(dplyr)
-library(zoo)
-library(tibble)  # For better data frame handling
+ee.Initialize()
 
-# Function to fetch climate data from API for a given date range
-get_climate_data <- function(start_date, end_date) {
-  params <- list(
-    latitude = -1.2921,       # Dakar latitude
-    longitude = 36.8219,     # Dakar longitude
-    start_date = start_date,
-    end_date = end_date,
-    models = "MRI_AGCM3_2_S",     # Change model if needed
-    daily = "temperature_2m_max,precipitation_sum",
-    temperature_unit = "celsius",
-    precipitation_unit = "mm",
-    timeformat = "iso8601"
-  )
-  response <- GET("https://climate-api.open-meteo.com/v1/climate", query = params)
-  if (status_code(response) == 200) {
-    data <- content(response, as = "parsed", type = "application/json")
-    dates <- unlist(data$daily$time)
-    temp_max <- unlist(data$daily$temperature_2m_max)
-    precip <- unlist(data$daily$precipitation_sum)
-    df <- data.frame(
-      Date = as.Date(dates),
-      Temperature_Max_C = temp_max,
-      Rainfall = precip
-    )
-    return(df)
-  } else {
-    warning(paste("Request failed with status:", status_code(response), "for", start_date, "to", end_date))
-    return(NULL)
-  }
-}
+chirps = ee.ImageCollection('UCSB-CHG/CHIRPS/DAILY')
+nairobi = ee.Geometry.Point(36.817223, -1.286389)
 
-# Onset detection function (unchanged)
-detect_onset_precise <- function(rainfall, 
-                                 onset_cum_threshold = 25, 
-                                 onset_window = 5, 
-                                 min_rainy_days = 3,  
-                                 min_first_day_rain = 1,
-                                 dry_threshold = 1,
-                                 max_dry_spell_length = 6,  
-                                 dry_spell_check_days = 30) {
-  n <- length(rainfall)
-  rolling_sum <- zoo::rollapply(rainfall, width = onset_window, FUN = sum, align = "left", fill = NA)
-  for (i in 1:(n - onset_window - dry_spell_check_days + 1)) {
-    if (!is.na(rolling_sum[i]) && rolling_sum[i] >= onset_cum_threshold) {
-      window_rain <- rainfall[i:(i + onset_window - 1)]
-      if (window_rain[1] < min_first_day_rain) next
-      rainy_days_other <- sum(window_rain[-1] >= min_first_day_rain)
-      if (rainy_days_other < (min_rainy_days - 1)) next
-      dry_period <- rainfall[(i + onset_window):(i + onset_window + dry_spell_check_days - 1)]
-      rle_dry <- rle(dry_period < dry_threshold)
-      if (any(rle_dry$values == TRUE & rle_dry$lengths >= 7)) next
-      return(i)
-    }
-  }
-  return(NA)
-}
+# Onset detection parameters for relaxed definition
+MIN_TOTAL = 20       # mm total in 3-day window
+WINDOW_DAYS = 3      # days in window
+DRY_SPELL_LIMIT = 7  # max allowed dry spell length in following 30 days
+CHECK_DAYS = 30      # days to check for dry spell after onset window
 
-detect_onset_period <- function(data, start_date, end_date) {
-  period_data <- data %>% 
-    filter(Date >= start_date & Date <= end_date) %>% 
-    arrange(Date)
-  
-  # Ensure Date column is Date class
-  period_data$Date <- as.Date(period_data$Date)
-  
-  onset_idx <- detect_onset_precise(period_data$Rainfall)
-  
-  if (!is.na(onset_idx)) {
-    onset_date <- period_data$Date[onset_idx]
-    return(onset_date)
-  } else {
-    return(NA)
-  }
-}
-
-# Prepare to fetch data for each year from 1981 to 2024
-years <- 1981:2024
-all_data <- data.frame()
-
-for (year in years) {
-  cat("Fetching data for year:", year, "\n")
-  
-  # Generate monthly intervals for the year
-  start_dates <- seq(as.Date(paste0(year, "-01-01")), as.Date(paste0(year, "-12-01")), by = "month")
-  end_dates <- seq(as.Date(paste0(year, "-01-31")), as.Date(paste0(year, "-12-31")), by = "month")
-  if (length(end_dates) < length(start_dates)) {
-    end_dates <- c(end_dates, as.Date(paste0(year, "-12-31")))
-  }
-  
-  yearly_data <- data.frame()
-  
-  for (i in seq_along(start_dates)) {
-    cat("  Fetching from", as.character(start_dates[i]), "to", as.character(end_dates[i]), "\n")
-    time_taken <- system.time({
-      monthly_data <- tryCatch(
-        get_climate_data(as.character(start_dates[i]), as.character(end_dates[i])),
-        error = function(e) {
-          cat("  Error fetching data for", as.character(start_dates[i]), "to", as.character(end_dates[i]), "\n")
-          return(NULL)
-        }
-      )
-    })
-    cat("  Time taken:", time_taken["elapsed"], "seconds\n")
+def get_precip_series(start_date, end_date, print_data=False):
+    delta = datetime.timedelta(days=1)
+    current_date = start_date
+    all_dates = []
+    all_precip = []
     
-    if (!is.null(monthly_data)) {
-      yearly_data <- bind_rows(yearly_data, monthly_data)
-    }
-  }
-  
-  yearly_data <- distinct(yearly_data)
-  all_data <- bind_rows(all_data, yearly_data)
-}
+    while current_date <= end_date:
+        next_date = current_date + delta
+        image = chirps.filterDate(str(current_date), str(next_date)).first()
+        if image is not None:
+            precip = image.reduceRegion(
+                reducer=ee.Reducer.mean(),
+                geometry=nairobi,
+                scale=5566,
+                maxPixels=1e9,
+                bestEffort=True
+            ).get('precipitation').getInfo()
+            precip = precip if precip is not None else 0
+        else:
+            precip = 0
+        
+        all_dates.append(current_date)
+        all_precip.append(precip)
+        current_date = next_date
+    
+    if print_data:
+        n = len(all_dates)
+        print(f"Precipitation data from {start_date} to {end_date}:")
+        print("First 5 days:")
+        for i in range(min(5, n)):
+            print(f"  {all_dates[i]}: {all_precip[i]:.2f} mm")
+        if n > 10:
+            print("  ...")
+        print("Last 5 days:")
+        for i in range(max(n-5, 0), n):
+            print(f"  {all_dates[i]}: {all_precip[i]:.2f} mm")
+        print("-" * 40)
+    
+    return all_dates, all_precip
 
-all_data <- distinct(all_data)
+def find_onset_simple(dates, precip):
+    n = len(precip)
+    for i in range(n - WINDOW_DAYS - CHECK_DAYS + 1):
+        window = precip[i:i+WINDOW_DAYS]
+        if sum(window) >= MIN_TOTAL:
+            # Check dry spell in following 30 days
+            next_30 = precip[i+WINDOW_DAYS:i+WINDOW_DAYS+CHECK_DAYS]
+            dry_streak = 0
+            max_dry = 0
+            for val in next_30:
+                if val < 1:
+                    dry_streak += 1
+                    max_dry = max(max_dry, dry_streak)
+                else:
+                    dry_streak = 0
+            if max_dry <= DRY_SPELL_LIMIT:
+                return dates[i]  # Onset found
+    return None
 
-cat("Data fetching complete.\n")
-cat("Total records fetched:", nrow(all_data), "\n")
+start_year = 1981
+end_year = 2024
 
-# Print the first and last few rows of the combined climate data
-cat("First few rows of the data:\n")
-print(head(all_data))
+long_onset_results = []
+short_onset_results = []
 
-cat("\nLast few rows of the data:\n")
-print(tail(all_data))
+# For monthly climatology calculation
+monthly_precip_totals = {m: [] for m in range(1, 13)}
 
-# Initialize results tibble with proper Date columns
-results <- tibble(
-  Year = integer(),
-  Long_Rains_Onset = as.Date(character()),
-  Short_Rains_Onset = as.Date(character())
-)
+for year in range(start_year, end_year + 1):
+    long_rains_start = datetime.date(year, 3, 1)
+    long_rains_end = datetime.date(year, 6, 30)
+    short_rains_start = datetime.date(year, 9, 1)
+    short_rains_end = datetime.date(year, 12, 31)
+    
+    # Print precipitation data only for first and last year
+    print_data_flag = (year == start_year or year == end_year)
+    
+    # Long rains
+    long_dates, long_precip = get_precip_series(long_rains_start, long_rains_end, print_data=print_data_flag)
+    long_onset = find_onset_simple(long_dates, long_precip)
+    long_onset_results.append((year, long_onset))
+    
+    # Short rains
+    short_dates, short_precip = get_precip_series(short_rains_start, short_rains_end, print_data=print_data_flag)
+    short_onset = find_onset_simple(short_dates, short_precip)
+    short_onset_results.append((year, short_onset))
+    
+    print(f"Year {year}: Long rains onset = {long_onset}, Short rains onset = {short_onset}")
+    print("=" * 60)
+    
+    # Collect data for monthly climatology (all months Jan-Dec)
+    year_start = datetime.date(year, 1, 1)
+    year_end = datetime.date(year, 12, 31)
+    year_dates, year_precip = get_precip_series(year_start, year_end, print_data=False)
+    
+    monthly_sums = {m: 0 for m in range(1, 13)}
+    monthly_counts = {m: 0 for m in range(1, 13)}
+    for d, p in zip(year_dates, year_precip):
+        monthly_sums[d.month] += p
+        monthly_counts[d.month] += 1
+    
+    for m in range(1, 13):
+        if monthly_counts[m] > 0:
+            monthly_precip_totals[m].append(monthly_sums[m])
 
-for (year in years) {
-  long_rains_start <- as.Date(paste0(year, "-03-01"))
-  long_rains_end <- as.Date(paste0(year, "-06-30"))
-  short_rains_start <- as.Date(paste0(year, "-09-01"))
-  short_rains_end <- as.Date(paste0(year, "-12-31"))
-  
-  # Filter data for this year
-  year_data <- all_data %>% filter(format(Date, "%Y") == as.character(year))
-  
-  if (nrow(year_data) == 0) {
-    cat("No data for year", year, "\n")
-    results <- bind_rows(results, tibble(Year = year, Long_Rains_Onset = NA, Short_Rains_Onset = NA))
-    next
-  }
-  
-  long_onset <- detect_onset_period(year_data, long_rains_start, long_rains_end)
-  short_onset <- detect_onset_period(year_data, short_rains_start, short_rains_end)
-  
-  cat("Year:", year, "\n")
-  cat("  Long rains onset:", ifelse(is.na(long_onset), "No onset detected", as.character(long_onset)), "\n")
-  cat("  Short rains onset:", ifelse(is.na(short_onset), "No onset detected", as.character(short_onset)), "\n\n")
-  
-  results <- bind_rows(results, tibble(Year = year, Long_Rains_Onset = long_onset, Short_Rains_Onset = short_onset))
-}
+# Calculate mean monthly climatology over all years
+mean_monthly_precip = []
+months = list(range(1, 13))
+for m in months:
+    if monthly_precip_totals[m]:
+        mean_monthly_precip.append(np.mean(monthly_precip_totals[m]))
+    else:
+        mean_monthly_precip.append(np.nan)
 
-# View or save results
-options(tibble.print_max = Inf)
-
-print(results)
-
-# write.csv(results, "rainfall_onset_1981_2024_dakar.csv", row.names = FALSE)
-
-#############################################################
-# To get climatograph for a selected year (2024)
-
-library(lubridate)
-
-monthly_data <- all_data %>%
-  mutate(Year = year(Date), Month = month(Date, label = TRUE, abbr = TRUE)) %>%
-  group_by(Year, Month) %>%
-  summarise(
-    Monthly_Rainfall = sum(Rainfall, na.rm = TRUE),
-    Avg_Temperature = mean(Temperature_Max_C, na.rm = TRUE)
-  ) %>%
-  ungroup()
-
-# Plot climatograph for a selected year
-selected_year <- 2024
-monthly_year <- monthly_data %>% filter(Year == selected_year)
-
-ggplot(monthly_year, aes(x = Month)) +
-  geom_col(aes(y = Monthly_Rainfall), fill = "skyblue") +
-  geom_line(aes(y = Avg_Temperature * 10, group = 1), color = "red", size = 1) +
-  scale_y_continuous(
-    name = "Monthly Rainfall (mm)",
-    sec.axis = sec_axis(~./10, name = "Avg Max Temperature (°C)")
-  ) +
-  labs(title = paste("Monthly Climatograph for", selected_year)) +
-  theme_minimal()
-
-
-
-#####################################################################
-########To print monthly climatology by considering all period 1981-2024
-
-library(ggplot2)
-library(dplyr)
-library(lubridate)
-library(tidyr)
-
-# Aggregate daily data into monthly total rainfall for 1981-2024
-monthly_rainfall <- all_data %>%
-  filter(year(Date) >= 1981 & year(Date) <= 2024) %>%
-  mutate(Year = year(Date),
-         Month = month(Date, label = TRUE, abbr = TRUE)) %>%
-  group_by(Year, Month) %>%
-  summarise(Monthly_Rainfall = sum(Rainfall, na.rm = TRUE), .groups = "drop")
-
-# Calculate long-term average monthly rainfall across all years
-monthly_climatology <- monthly_rainfall %>%
-  group_by(Month) %>%
-  summarise(Avg_Monthly_Rainfall = mean(Monthly_Rainfall, na.rm = TRUE), .groups = "drop")
-
-# Ensure all months (Jan-Dec) are present and in correct order
-monthly_climatology <- monthly_climatology %>%
-  complete(Month = factor(month.abb, levels = month.abb), fill = list(Avg_Monthly_Rainfall = 0))
-
-# Plot the climatograph for rainfall only
-ggplot(monthly_climatology, aes(x = Month, y = Avg_Monthly_Rainfall)) +
-  geom_col(fill = "skyblue", width = 0.9) +
-  labs(
-    title = "Long-Term Average Monthly Rainfall (1981-2024) - Dakar",
-    x = "Month",
-    y = "Average Monthly Rainfall (mm)"
-  ) +
-  theme_minimal() +
-  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+# Plot monthly climatology
+plt.figure(figsize=(10, 5))
+plt.plot(months, mean_monthly_precip, marker='o', linestyle='-', color='b')
+plt.xticks(months)
+plt.xlabel('Month')
+plt.ylabel('Mean Monthly Precipitation (mm)')
+plt.title('Monthly Climatology of Precipitation (1981-2024) - Nairobi')
+plt.grid(True)
+plt.show()
 
 ```
 
-The output below shows the first and last rows of the climate data printed by the scripts
+The output below shows the first and last rows of the climate data for each season. This is to verify the retrieved data by the scripts.
 
 ```
-cat("First few rows of the data:\n")
-First few rows of the data:
-> print(head(all_data))
-        Date Temperature_Max_C Rainfall
-1 1981-01-01              25.3        0
-2 1981-01-02              25.7        0
-3 1981-01-03              26.6        0
-4 1981-01-04              26.9        0
-5 1981-01-05              26.8        0
-6 1981-01-06              27.6        0
-> cat("\nLast few rows of the data:\n")
+Precipitation data from 1981-03-01 to 1981-06-30:
+First 5 days:
+  1981-03-01: 0.00 mm
+  1981-03-02: 0.00 mm
+  1981-03-03: 0.00 mm
+  1981-03-04: 0.00 mm
+  1981-03-05: 0.00 mm
+  ...
+Last 5 days:
+  1981-06-26: 0.00 mm
+  1981-06-27: 20.50 mm
+  1981-06-28: 0.00 mm
+  1981-06-29: 0.00 mm
+  1981-06-30: 0.00 mm
+----------------------------------------
+Precipitation data from 1981-09-01 to 1981-12-31:
+First 5 days:
+  1981-09-01: 0.00 mm
+  1981-09-02: 0.00 mm
+  1981-09-03: 0.00 mm
+  1981-09-04: 0.00 mm
+  1981-09-05: 0.00 mm
+  ...
+Last 5 days:
+  1981-12-27: 0.00 mm
+  1981-12-28: 0.00 mm
+  1981-12-29: 6.31 mm
+  1981-12-30: 3.08 mm
+  1981-12-31: 0.00 mm
+Precipitation data from 2024-03-01 to 2024-06-30:
+First 5 days:
+  2024-03-01: 0.00 mm
+  2024-03-02: 0.00 mm
+  2024-03-03: 0.00 mm
+  2024-03-04: 0.00 mm
+  2024-03-05: 0.00 mm
+  ...
+Last 5 days:
+  2024-06-26: 0.00 mm
+  2024-06-27: 0.00 mm
+  2024-06-28: 0.00 mm
+  2024-06-29: 0.00 mm
+  2024-06-30: 0.00 mm
+----------------------------------------
+Precipitation data from 2024-09-01 to 2024-12-31:
+First 5 days:
+  2024-09-01: 0.00 mm
+  2024-09-02: 0.00 mm
+  2024-09-03: 0.00 mm
+  2024-09-04: 0.00 mm
+  2024-09-05: 0.00 mm
+  ...
+Last 5 days:
+  2024-12-27: 0.00 mm
+  2024-12-28: 0.00 mm
+  2024-12-29: 0.00 mm
+  2024-12-30: 0.00 mm
+  2024-12-31: 0.00 mm
 
-Last few rows of the data:
-> print(tail(all_data))
-            Date Temperature_Max_C Rainfall
-16066 2024-12-26              25.7     2.45
-16067 2024-12-27              24.3     1.88
-16068 2024-12-28              25.6     2.17
-16069 2024-12-29              25.8     1.16
-16070 2024-12-30              25.8     1.74
-16071 2024-12-31              26.6     2.77
 ```
 
 The figure below illustrates the monthly climatology of precipitation for the selected location, providing an overview of the typical rainfall distribution throughout the year. Accompanying this, the table summarizes the detected onset dates for both the long and short rainy seasons over the period from 1981 to 2024. These onset dates have been identified based on the specific criteria applied in the analysis, enabling a consistent comparison across different years and locations. 
@@ -512,52 +292,93 @@ The figure below illustrates the monthly climatology of precipitation for the se
 # Location: Nairobi, Kenya (latitude = -1.2921; longitude = 36.8219)
 ![](https://github.com/Rwema25/AE-project/blob/main/wiki_images/Nairobi.jpeg)
 ```
-print(results)
-   Year Long_Rains_Onset Short_Rains_Onset
-1  1981       1981-03-30        1981-10-14
-2  1982       1982-03-30        1982-10-28
-3  1983       1983-03-28        1983-10-08
-4  1984       1984-04-09              <NA>
-5  1985       1985-04-12              <NA>
-6  1986       1986-04-25              <NA>
-7  1987       1987-03-31        1987-10-24
-8  1988       1988-03-01              <NA>
-9  1989             <NA>              <NA>
-10 1990       1990-03-06              <NA>
-11 1991             <NA>        1991-10-13
-12 1992       1992-03-28              <NA>
-13 1993       1993-03-01              <NA>
-14 1994       1994-03-20              <NA>
-15 1995       1995-04-01              <NA>
-16 1996       1996-04-01              <NA>
-17 1997       1997-04-08        1997-10-27
-18 1998       1998-03-20              <NA>
-19 1999       1999-03-18              <NA>
-20 2000             <NA>              <NA>
-21 2001       2001-03-17        2001-11-07
-22 2002       2002-05-21        2002-11-02
-23 2003       2003-04-08              <NA>
-24 2004       2004-04-23              <NA>
-25 2005       2005-03-20              <NA>
-26 2006       2006-03-02        2006-10-27
-27 2007       2007-03-16              <NA>
-28 2008       2008-03-30              <NA>
-29 2009       2009-04-16        2009-11-02
-30 2010       2010-03-20        2010-10-14
-31 2011       2011-04-17        2011-10-25
-32 2012       2012-04-01        2012-11-19
-33 2013             <NA>              <NA>
-34 2014       2014-03-27              <NA>
-35 2015             <NA>        2015-10-14
-36 2016       2016-04-05              <NA>
-37 2017             <NA>        2017-11-26
-38 2018       2018-03-15        2018-10-22
-39 2019             <NA>              <NA>
-40 2020             <NA>        2020-10-31
-41 2021       2021-04-12        2021-11-04
-42 2022             <NA>        2022-10-25
-43 2023       2023-04-11        2023-11-03
-44 2024       2024-03-18        2024-11-14
+Year 1981: Long rains onset = 1981-03-17, Short rains onset = None
+============================================================
+Year 1982: Long rains onset = 1982-03-29, Short rains onset = None
+============================================================
+Year 1983: Long rains onset = None, Short rains onset = None
+============================================================
+Year 1984: Long rains onset = None, Short rains onset = 1984-09-29
+============================================================
+Year 1985: Long rains onset = 1985-03-19, Short rains onset = 1985-10-27
+============================================================
+Year 1986: Long rains onset = 1986-04-05, Short rains onset = 1986-10-27
+============================================================
+Year 1987: Long rains onset = 1987-04-04, Short rains onset = None
+============================================================
+Year 1988: Long rains onset = 1988-04-04, Short rains onset = None
+============================================================
+Year 1989: Long rains onset = None, Short rains onset = None
+============================================================
+Year 1990: Long rains onset = 1990-03-01, Short rains onset = 1990-10-17
+============================================================
+Year 1991: Long rains onset = None, Short rains onset = None
+============================================================
+Year 1992: Long rains onset = None, Short rains onset = 1992-11-01
+============================================================
+Year 1993: Long rains onset = None, Short rains onset = 1993-10-30
+============================================================
+Year 1994: Long rains onset = None, Short rains onset = 1994-10-27
+============================================================
+Year 1995: Long rains onset = None, Short rains onset = None
+============================================================
+Year 1996: Long rains onset = None, Short rains onset = None
+============================================================
+Year 1997: Long rains onset = 1997-03-24, Short rains onset = None
+============================================================
+Year 1998: Long rains onset = None, Short rains onset = None
+============================================================
+Year 1999: Long rains onset = 1999-03-17, Short rains onset = 1999-10-25
+============================================================
+Year 2000: Long rains onset = None, Short rains onset = None
+============================================================
+Year 2001: Long rains onset = 2001-04-28, Short rains onset = None
+============================================================
+Year 2002: Long rains onset = None, Short rains onset = None
+============================================================
+Year 2003: Long rains onset = 2003-04-19, Short rains onset = 2003-10-28
+============================================================
+Year 2004: Long rains onset = None, Short rains onset = None
+============================================================
+Year 2005: Long rains onset = None, Short rains onset = None
+============================================================
+Year 2006: Long rains onset = None, Short rains onset = None
+============================================================
+Year 2007: Long rains onset = None, Short rains onset = 2007-11-14
+============================================================
+Year 2008: Long rains onset = None, Short rains onset = None
+============================================================
+Year 2009: Long rains onset = None, Short rains onset = None
+============================================================
+Year 2010: Long rains onset = 2010-03-19, Short rains onset = 2010-10-22
+============================================================
+Year 2011: Long rains onset = None, Short rains onset = None
+============================================================
+Year 2012: Long rains onset = 2012-04-01, Short rains onset = None
+============================================================
+Year 2013: Long rains onset = 2013-03-18, Short rains onset = None
+============================================================
+Year 2014: Long rains onset = 2014-03-11, Short rains onset = None
+============================================================
+Year 2015: Long rains onset = 2015-04-02, Short rains onset = None
+============================================================
+Year 2016: Long rains onset = None, Short rains onset = 2016-11-21
+============================================================
+Year 2017: Long rains onset = None, Short rains onset = 2017-11-09
+============================================================
+Year 2018: Long rains onset = 2018-04-03, Short rains onset = None
+============================================================
+Year 2019: Long rains onset = None, Short rains onset = None
+============================================================
+Year 2020: Long rains onset = 2020-05-19, Short rains onset = 2020-10-17
+============================================================
+Year 2021: Long rains onset = None, Short rains onset = 2021-11-26
+============================================================
+Year 2022: Long rains onset = None, Short rains onset = 2022-10-31
+============================================================
+Year 2023: Long rains onset = None, Short rains onset = None
+============================================================
+Year 2024: Long rains onset = 2024-04-02, Short rains onset = None
 ```
 # Location: Dakar, Senegal (latitude = 14.69; longitude = -17.44)
 ![](https://github.com/Rwema25/AE-project/blob/main/wiki_images/Dakar.jpeg)

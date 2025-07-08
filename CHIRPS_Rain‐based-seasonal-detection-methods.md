@@ -290,7 +290,8 @@ Last 5 days:
 The figure below illustrates the monthly climatology of precipitation for the selected location, providing an overview of the typical rainfall distribution throughout the year. Accompanying this, the table summarizes the detected onset dates for both the long and short rainy seasons over the period from 1981 to 2024. These onset dates have been identified based on the specific criteria applied in the analysis, enabling a consistent comparison across different years and locations. 
 
 # Location: Nairobi, Kenya (latitude = -1.2921; longitude = 36.8219)
-![](https://github.com/Rwema25/AE-project/blob/main/wiki_images/Nairobi.jpeg)
+![](https://github.com/Rwema25/AE-project/blob/main/wiki_images/nairobi_1981_2024.jpg)
+
 ```
 Year 1981: Long rains onset = 1981-03-17, Short rains onset = None
 ============================================================

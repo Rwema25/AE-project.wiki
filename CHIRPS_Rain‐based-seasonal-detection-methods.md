@@ -637,6 +637,23 @@ print(results)
 - **Very Wet Regions:** Equatorial rainforest zones like Gabon and Congo Basin receive heavy rainfall year-round.
 - **Very Dry Regions:** Sahara Desert and parts of northern Africa (e.g., Timbuktu, Aswan) have negligible rainfall, ideal to test dry onset criteria.
 
+# General Knowledge
+Generally, approaches used to determine the season's timing fall into two main categories:
+
+**1.Methods based on regional-scale or large scale rain system features.**
+ <br>- *Regional onset:* E.g- day when the ITCZ shift from 5N to 10N
+ <br>- *Dynamical onset:* E.g- day when the sign, of  the difference of moist-static energy between Sahel and Gulf of Guinea, change from negative to positive (increased warming and moistening of the Sahel)
+
+**2.Methods based on local-scale (i.e., at a single station or grid-point)** 
+
+- *Agro method:* date when rainfall accumulated over 3 consecutive days is at least 20 mm and when no dry spell within the next 30 days exceeds 7 days. (Sivakumar, 1988)
+
+- *Isochrone method:* “Threshold based” analysis technique 
+<br> • Check the date the for which a specific fraction of the average rainy-season total rainfall amount has fallen. (Velinga et al., 2013)
+<br> • Onset date based on the accumulation of rainfall to a predefined threshold, starting from a specific date  (Lo et al., 2007)
+
+- *“Harmonic analysis”* of daily time series using the changes occurring in the course of  the annual cycle of the precipitations. (Liebmann and Marengo, 2001; Dunning et al., 2016)
+
 # Onset of the Agricultural Season detection at ACMAD 
 
 ### Core Criteria

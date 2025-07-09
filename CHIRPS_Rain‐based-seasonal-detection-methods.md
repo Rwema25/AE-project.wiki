@@ -665,7 +665,7 @@ Year 2024: Long rains onset = None, Short rains onset = None
 | **Bimodal Region**   | Nairobi, Kenya          | -1.2921    | 36.8219     | Bimodal rainfall with long rains (Mar–May) and short rains (Oct–Dec) driven by ITCZ.   |
 |                     | Kisumu, Kenya           | -0.0900    | 34.7600     | Characteristic bimodal rainfall with long and short rainy seasons.                      |
 |                     | Dar es Salaam, Tanzania | -6.7900    | 39.2100     | Coastal bimodal rainfall pattern.                                                      |
-| **Unimodal Region**  | Addis Ababa, Ethiopia   | 9.0300     | 38.7400     | Exhibits a single rainy season, typically June to September.                            |
+| **Unimodal Region**  | Niamey, Niger   | 13.5214     | 2.1053     | Exhibits a single rainy season.                            |
 |                     | Dakar, Senegal          | 14.6900    | -17.4400    | West African unimodal rainfall pattern.                                                |
 | **Very Wet Region**  | Libreville, Gabon       | 0.3900     | 9.4500      | One of Africa’s wettest capitals, heavy equatorial rainfall.                            |
 |                     | Kisangani, DRC          | 0.5200     | 25.2000     | Located in the Congo Basin rainforest, very high rainfall.                              |
@@ -710,3 +710,7 @@ Generally, approaches used to determine the season's timing fall into two main c
 
 ### Note
 **50mm:** amount of rainfallrequired to generate new plant growth after the dry season (Cook and Heerdegen, 2001)
+
+# Onset of the Agricultural Season detection at AGRHYMET RCC-WAS 
+
+### Core Criteria

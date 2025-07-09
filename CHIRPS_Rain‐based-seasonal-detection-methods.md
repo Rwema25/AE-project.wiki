@@ -382,55 +382,96 @@ Year 2023: Long rains onset = None, Short rains onset = None
 Year 2024: Long rains onset = 2024-04-02, Short rains onset = None
 ```
 # Location: Dakar, Senegal (latitude = 14.69; longitude = -17.44)
-![](https://github.com/Rwema25/AE-project/blob/main/wiki_images/Dakar.jpeg)
+![](https://github.com/Rwema25/AE-project/blob/main/wiki_images/dakar_1981_2024.jpg)
 
 ```
-print(results)
-   Year Long_Rains_Onset Short_Rains_Onset
-1  1981               NA                NA
-2  1982               NA                NA
-3  1983               NA                NA
-4  1984               NA                NA
-5  1985               NA              1985-09-01
-6  1986               NA                NA
-7  1987               NA                NA
-8  1988               NA                NA
-9  1989               NA                NA
-10 1990               NA                NA
-11 1991               NA                NA
-12 1992               NA                NA
-13 1993               NA                NA
-14 1994               NA                NA
-15 1995               NA                NA
-16 1996               NA                NA
-17 1997               NA                NA
-18 1998               NA                NA
-19 1999               NA                NA
-20 2000               NA                NA
-21 2001               NA                NA
-22 2002               NA                NA
-23 2003               NA                NA
-24 2004               NA                NA
-25 2005               NA                NA
-26 2006               NA                NA
-27 2007               NA                NA
-28 2008               NA             2008-09-03
-29 2009               NA                NA
-30 2010               NA                NA
-31 2011               NA             2011-09-08
-32 2012               NA             2012-09-12
-33 2013               NA                NA
-34 2014               NA                NA
-35 2015               NA             2015-09-01
-36 2016               NA                NA
-37 2017               NA                NA
-38 2018               NA                NA
-39 2019               NA                NA
-40 2020               NA                NA
-41 2021               NA             2021-09-02
-42 2022               NA             2022-09-16
-43 2023               NA                NA
-44 2024               NA                NA
+Year 1981: Long rains onset = None, Short rains onset = None
+============================================================
+Year 1982: Long rains onset = None, Short rains onset = None
+============================================================
+Year 1983: Long rains onset = None, Short rains onset = None
+============================================================
+Year 1984: Long rains onset = None, Short rains onset = None
+============================================================
+Year 1985: Long rains onset = None, Short rains onset = 1985-09-04
+============================================================
+Year 1986: Long rains onset = None, Short rains onset = 1986-09-02
+============================================================
+Year 1987: Long rains onset = None, Short rains onset = 1987-09-01
+============================================================
+Year 1988: Long rains onset = None, Short rains onset = None
+============================================================
+Year 1989: Long rains onset = None, Short rains onset = None
+============================================================
+Year 1990: Long rains onset = None, Short rains onset = None
+============================================================
+Year 1991: Long rains onset = None, Short rains onset = None
+============================================================
+Year 1992: Long rains onset = None, Short rains onset = None
+============================================================
+Year 1993: Long rains onset = None, Short rains onset = None
+============================================================
+Year 1994: Long rains onset = None, Short rains onset = None
+============================================================
+Year 1995: Long rains onset = None, Short rains onset = None
+============================================================
+Year 1996: Long rains onset = None, Short rains onset = 1996-09-21
+============================================================
+Year 1997: Long rains onset = None, Short rains onset = 1997-09-03
+============================================================
+Year 1998: Long rains onset = None, Short rains onset = 1998-09-09
+============================================================
+Year 1999: Long rains onset = None, Short rains onset = None
+============================================================
+Year 2000: Long rains onset = None, Short rains onset = None
+============================================================
+Year 2001: Long rains onset = None, Short rains onset = 2001-09-04
+============================================================
+Year 2002: Long rains onset = None, Short rains onset = 2002-09-01
+============================================================
+Year 2003: Long rains onset = None, Short rains onset = None
+============================================================
+Year 2004: Long rains onset = None, Short rains onset = None
+============================================================
+Year 2005: Long rains onset = None, Short rains onset = 2005-09-13
+============================================================
+Year 2006: Long rains onset = None, Short rains onset = 2006-09-01
+============================================================
+Year 2007: Long rains onset = None, Short rains onset = None
+============================================================
+Year 2008: Long rains onset = None, Short rains onset = None
+============================================================
+Year 2009: Long rains onset = None, Short rains onset = 2009-09-04
+============================================================
+Year 2010: Long rains onset = None, Short rains onset = 2010-09-01
+============================================================
+Year 2011: Long rains onset = None, Short rains onset = 2011-09-01
+============================================================
+Year 2012: Long rains onset = None, Short rains onset = None
+============================================================
+Year 2013: Long rains onset = None, Short rains onset = 2013-09-03
+============================================================
+Year 2014: Long rains onset = None, Short rains onset = None
+============================================================
+Year 2015: Long rains onset = None, Short rains onset = 2015-09-02
+============================================================
+Year 2016: Long rains onset = None, Short rains onset = 2016-09-01
+============================================================
+Year 2017: Long rains onset = None, Short rains onset = None
+============================================================
+Year 2018: Long rains onset = None, Short rains onset = None
+============================================================
+Year 2019: Long rains onset = None, Short rains onset = 2019-09-01
+============================================================
+Year 2020: Long rains onset = None, Short rains onset = 2020-09-01
+============================================================
+Year 2021: Long rains onset = None, Short rains onset = 2021-09-01
+============================================================
+Year 2022: Long rains onset = None, Short rains onset = 2022-09-01
+============================================================
+Year 2023: Long rains onset = None, Short rains onset = 2023-09-01
+============================================================
+Year 2024: Long rains onset = None, Short rains onset = 2024-09-01
 ```
 
 # Location: Kisangani, DRC (latitude = 0.52; longitude = 25.20)

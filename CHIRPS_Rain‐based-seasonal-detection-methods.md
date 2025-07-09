@@ -596,6 +596,16 @@ print(results)
 - **Very Wet Regions:** Equatorial rainforest zones like Gabon and Congo Basin receive heavy rainfall year-round.
 - **Very Dry Regions:** Sahara Desert and parts of northern Africa (e.g., Timbuktu, Aswan) have negligible rainfall, ideal to test dry onset criteria.
 
+# Onset of the Agricultural Season detection at ACMAD 
 
+### Core Criteria
+- *Simplicity and efficiency*
+- *Applicable everywhere*
+- *Meaningful for managerial perspective*
 
+| Method         |                 | 
+|---------------------|-------------------------|
+| ➢ Onset date based on the accumulation of **50mm** rainfall to a predefined threshold, starting from **a specific date** (Lo et al., 2007). <br> **Advantage:** <br> - No need of prior knowledge of the climatological annual or wet-season mean <br> - Easily measurable and understandable <br> - Readily applicable for management related decision. | ➢ **“Harmonic analysis”** of daily time series using the changes occurring in the course of  the annual cycle of the precipitations.(Liebmann and Marengo, 2001; Dunning et al., 2016) <br> **Advantage:** <br> - Provide the information about the rainfall regime of the location: single or multiple wet season <br> - Give an idea of when to start the monitoring of the season <br> - Further help in season cessation detection.| 
 
+### Note
+**50mm:** amount of rainfallrequired to generate new plant growth after the dry season (Cook and Heerdegen, 2001)

@@ -721,3 +721,66 @@ The definitions of the agroclimatic characteristics of the season (start date, e
 |----------------|-----------------|
 | ➢ The rainy season is considered to have started (from an agronomic point of view) when, from  March 15 onwards, a cumulative rainfall of at least 20 mm is recorded in one (01) to three (03) consecutive days, without a dry spell exceeding 20 days being observed in the following 30 days. <p> <br> ➢ However, for localities north of the 400 mm isohyet, the cumulative rainfall threshold considered is 15 mm (instead of 20 mm), and the date from which the search for this rainfall threshold is carried out is May 1 (instead of March 15).</p>|<p> <br> ➢ In areas with a monomodal rainfall pattern (northern areas, Latitude above 8°N), the rainy season is considered to start on March 15, when a cumulative rainfall of at least 20 mm over 01 to 03 consecutive days is recorded, without a dry spell lasting more than 10 days being observed in the following 30 days.</p> <br> ➢ In areas with a bimodal rainfall pattern (southern parts, latitude below 8°N, where there are two rainy seasons: a long and a short one), <p> <br> - The long rainy season begins when, from February 1 onwards, there is a cumulative rainfall of at least 20 mm over 01 to 03 consecutive days, without a dry spell lasting more than 10 days in the following 30 days.</p> <p> <br> - The short rainy season starts when, from August 15 onwards, at least 10 mm are recorded in 01 to 03 consecutive days, with no dry spell lasting more than 20 days in the following 30 days.</p>
  |
+
+## Methodology: Formulation of Onset for West African monsoon (Vellinga et al., 2012)
+
+### Overview
+
+The attached paper investigates the timing of the West African monsoon (WAM) onset using several objective indicators. The methodology is designed to be applicable to both observational datasets and dynamical seasonal forecast models, accounting for the challenges of rainfall biases in climate models.
+
+### Onset Definitions
+
+The paper classifies onset definitions into two main types:
+
+- **Local Onset Indicators**: Focused on rainfall at specific locations, often for agricultural applications.
+- **Large-Scale Onset Indicators**: Based on broader meteorological or dynamical changes in the monsoon system, not limited to rainfall.
+
+To capture different aspects of the onset process, the study uses four distinct onset indicators:
+
+#### 1. Rainfall-Based Onset Indicator
+
+- **Purpose**: Identifies the timing of the northward shift in rainfall maxima from the Gulf of Guinea coast to the Sahel.
+- **Method**:  
+  - Calculate the difference between area-averaged, standardized rainfall in a southern box (0–10°N) and a northern box (10–20°N), both zonally averaged between 10°W and 10°E.
+  - Smooth the data with a ten-day running mean.
+  - The onset date is when this difference time series crosses zero (from negative to positive) and remains positive for at least 15 days, to avoid false onsets.
+  - This method is relatively insensitive to model biases in absolute rainfall amounts.
+
+#### 2. OLR-Based Onset Indicator
+
+- **Purpose**: Uses changes in convective activity to define onset, as measured by outgoing longwave radiation (OLR).
+- **Method**:  
+  - Identify grid points where OLR falls below a threshold (e.g., 180 W/m² for observations, adjusted for models).
+  - For each latitude (0–20°N), count the number of grid points with OLR below threshold, summed over 5-day periods.
+  - Onset is defined as when the latitude of maximum occurrence of low OLR shifts north of 10°N and remains there for at least 3 out of the next 4 pentads, with additional criteria to avoid spurious signals.
+
+#### 3. Dynamical Onset Indicator
+
+- **Purpose**: Based on atmospheric energy and circulation changes.
+- **Method**:  
+  - Calculate moist static energy (MSE) at 925 hPa for the Sahel (10–15°N) and the Gulf of Guinea coast (5–10°N).
+  - Onset occurs when the MSE in the Sahel exceeds that of the coast for at least 20 days (using 5-day averages).
+  - Add a circulation constraint: the West African Monsoon Indicator (WAMI), defined as the standardized 925 hPa wind minus the standardized 200 hPa wind, must exceed 0.5.
+
+#### 4. Local Onset Indicator (Isochrone Method)
+
+- **Purpose**: Provides spatially detailed onset dates, useful for applications.
+- **Method**:  
+  - For each grid point, determine the day when cumulative rainfall reaches a specified fraction (e.g., 20%) of the average seasonal total, using a defined season window (e.g., May–October).
+  - This method allows comparison between models and observations by normalizing for total rainfall, making it less sensitive to model biases.
+
+### Data and Application
+
+- The indicators are applied to both observations (e.g., GPCP, TRMM, NOAA OLR) and model outputs (e.g., GloSea4, ENSEMBLES).
+- The methodology is designed to be robust to model biases and to provide both regional and local information on monsoon onset timing.
+
+### Summary Table: Onset Indicators
+
+| Indicator Type         | Variable Used       | Main Criterion for Onset              | Notes                                      |
+|-----------------------|---------------------|---------------------------------------|--------------------------------------------|
+| Rainfall-Based        | Rainfall            | Northward shift in rainfall maxima    | Standardized, smoothed, zero-crossing      |
+| OLR-Based             | OLR (convection)    | Northward shift in minimum OLR        | Threshold-based, spatial occurrence        |
+| Dynamical             | MSE, Wind           | MSE gradient + circulation threshold  | Energy and wind-based, multi-day window    |
+| Local (Isochrone)     | Rainfall            | Fractional cumulative rainfall reached| Spatially detailed, normalized totals      |
+
+These methods provide a multi-faceted, objective approach to defining and forecasting the onset of the West African monsoon, suitable for both scientific analysis and practical applications.

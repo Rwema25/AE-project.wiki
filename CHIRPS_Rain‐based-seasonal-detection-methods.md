@@ -566,55 +566,97 @@ Year 2023: Long rains onset = 2023-03-04, Short rains onset = 2023-09-02
 Year 2024: Long rains onset = 2024-03-09, Short rains onset = 2024-09-22
 ```
 
-# Location: Timbuktu, Mali (latitude = 16.77; longitude = -3.00)
-![](https://github.com/Rwema25/AE-project/blob/main/wiki_images/Timbuktu.jpeg)
+# Location: Niamey, Niger (latitude = 13.521; longitude = 2.105)
+![](https://github.com/Rwema25/AE-project/blob/main/wiki_images/niamey_1981_2024.jpg)
+
 ```
-print(results)
-   Year Long_Rains_Onset Short_Rains_Onset
-1  1981               NA                NA
-2  1982               NA                NA
-3  1983               NA                NA
-4  1984               NA                NA
-5  1985               NA                NA
-6  1986               NA                NA
-7  1987               NA                NA
-8  1988               NA                NA
-9  1989               NA                NA
-10 1990               NA                NA
-11 1991               NA                NA
-12 1992               NA                NA
-13 1993               NA                NA
-14 1994               NA                NA
-15 1995               NA                NA
-16 1996               NA                NA
-17 1997               NA                NA
-18 1998               NA                NA
-19 1999               NA                NA
-20 2000               NA                NA
-21 2001               NA                NA
-22 2002               NA                NA
-23 2003               NA                NA
-24 2004               NA                NA
-25 2005               NA                NA
-26 2006               NA                NA
-27 2007               NA                NA
-28 2008               NA                NA
-29 2009               NA                NA
-30 2010               NA                NA
-31 2011               NA                NA
-32 2012               NA                NA
-33 2013               NA                NA
-34 2014               NA                NA
-35 2015               NA                NA
-36 2016               NA                NA
-37 2017               NA                NA
-38 2018               NA                NA
-39 2019               NA                NA
-40 2020               NA                NA
-41 2021               NA                NA
-42 2022               NA                NA
-43 2023               NA                NA
-44 2024               NA                NA           
+Year 1981: Long rains onset = None, Short rains onset = None
+============================================================
+Year 1982: Long rains onset = None, Short rains onset = None
+============================================================
+Year 1983: Long rains onset = None, Short rains onset = None
+============================================================
+Year 1984: Long rains onset = None, Short rains onset = None
+============================================================
+Year 1985: Long rains onset = None, Short rains onset = None
+============================================================
+Year 1986: Long rains onset = None, Short rains onset = None
+============================================================
+Year 1987: Long rains onset = None, Short rains onset = None
+============================================================
+Year 1988: Long rains onset = None, Short rains onset = 1988-09-02
+============================================================
+Year 1989: Long rains onset = None, Short rains onset = 1989-09-01
+============================================================
+Year 1990: Long rains onset = 1990-05-06, Short rains onset = None
+============================================================
+Year 1991: Long rains onset = 1991-05-25, Short rains onset = None
+============================================================
+Year 1992: Long rains onset = None, Short rains onset = None
+============================================================
+Year 1993: Long rains onset = None, Short rains onset = None
+============================================================
+Year 1994: Long rains onset = None, Short rains onset = None
+============================================================
+Year 1995: Long rains onset = None, Short rains onset = None
+============================================================
+Year 1996: Long rains onset = None, Short rains onset = None
+============================================================
+Year 1997: Long rains onset = None, Short rains onset = 1997-09-01
+============================================================
+Year 1998: Long rains onset = None, Short rains onset = 1998-09-03
+============================================================
+Year 1999: Long rains onset = None, Short rains onset = 1999-09-03
+============================================================
+Year 2000: Long rains onset = None, Short rains onset = None
+============================================================
+Year 2001: Long rains onset = None, Short rains onset = 2001-09-01
+============================================================
+Year 2002: Long rains onset = None, Short rains onset = None
+============================================================
+Year 2003: Long rains onset = None, Short rains onset = None
+============================================================
+Year 2004: Long rains onset = None, Short rains onset = None
+============================================================
+Year 2005: Long rains onset = None, Short rains onset = 2005-09-06
+============================================================
+Year 2006: Long rains onset = None, Short rains onset = None
+============================================================
+Year 2007: Long rains onset = None, Short rains onset = None
+============================================================
+Year 2008: Long rains onset = None, Short rains onset = None
+============================================================
+Year 2009: Long rains onset = None, Short rains onset = 2009-09-01
+============================================================
+Year 2010: Long rains onset = None, Short rains onset = 2010-09-02
+============================================================
+Year 2011: Long rains onset = None, Short rains onset = None
+============================================================
+Year 2012: Long rains onset = None, Short rains onset = 2012-09-01
+============================================================
+Year 2013: Long rains onset = None, Short rains onset = None
+============================================================
+Year 2014: Long rains onset = None, Short rains onset = None
+============================================================
+Year 2015: Long rains onset = None, Short rains onset = 2015-09-01
+============================================================
+Year 2016: Long rains onset = 2016-05-12, Short rains onset = 2016-09-01
+============================================================
+Year 2017: Long rains onset = None, Short rains onset = None
+============================================================
+Year 2018: Long rains onset = None, Short rains onset = None
+============================================================
+Year 2019: Long rains onset = None, Short rains onset = None
+============================================================
+Year 2020: Long rains onset = None, Short rains onset = 2020-09-01
+============================================================
+Year 2021: Long rains onset = None, Short rains onset = None
+============================================================
+Year 2022: Long rains onset = None, Short rains onset = None
+============================================================
+Year 2023: Long rains onset = None, Short rains onset = None
+============================================================
+Year 2024: Long rains onset = None, Short rains onset = None          
 ```
 
 
@@ -663,7 +705,8 @@ Generally, approaches used to determine the season's timing fall into two main c
 
 | Method         |                 | 
 |---------------------|-------------------------|
-| ➢ Onset date based on the accumulation of **50mm** rainfall to a predefined threshold, starting from **a specific date** (Lo et al., 2007). <br> **Advantage:** <br> - No need of prior knowledge of the climatological annual or wet-season mean <br> - Easily measurable and understandable <br> - Readily applicable for management related decision. | ➢ **“Harmonic analysis”** of daily time series using the changes occurring in the course of  the annual cycle of the precipitations.(Liebmann and Marengo, 2001; Dunning et al., 2016) <br> **Advantage:** <br> - Provide the information about the rainfall regime of the location: single or multiple wet season <br> - Give an idea of when to start the monitoring of the season <br> - Further help in season cessation detection.| 
+| ➢ Onset date based on the accumulation of **50mm** rainfall to a predefined threshold, starting from **a specific date** (Lo et al., 2007). <br> **Advantage:** <br> - No need of prior knowledge of the climatological annual or wet-season mean <br> - Easily measurable and understandable <br> - Readily applicable for management related decision. | ➢ **“Harmonic analysis”** of daily time series using the changes occurring in the course of  the annual cycle of the precipitations.(Liebmann and Marengo, 2001; Dunning et al., 2016) <br> **Advantage:** <br> - Provide the information about the rainfall regime of the location: single or multiple wet season <br> - Give an idea of when to start the monitoring of the season <br> - Further help in season cessation detection.|
+|<br> **Procedure** <br> **1. Climatological dates detection:** <br> 1. Derive the climatological daily mean rainfall time series <br> 2. Compute the climatological cumulative daily rainfall time series Q(t) <br> 3. Retrieve the 75% and 125% of climatological cumulative daily rainfall series. <br> 4. Identify the dates at which each of the above cumulative curves reach the 50 mm threshold: C for the climo, L and E for the 75% and 125% curves respectively. <br> **2. Yearly date detection** <br> 1. Compute the cumulative time of the current (or any given) <br> 2. identify the date (D) at which the 50 mm threshold is reached. <br> **3. Monitoring : onset Status** <br> - If D < E then the current year has early start. <br> - If E < D < C then the current year has normal to early start. <br> - If C < D < L then the current year has normal to late start. <br> - If  L < D then the current year has late start.|| 
 
 ### Note
 **50mm:** amount of rainfallrequired to generate new plant growth after the dry season (Cook and Heerdegen, 2001)

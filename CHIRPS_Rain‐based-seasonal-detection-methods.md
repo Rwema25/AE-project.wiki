@@ -786,8 +786,7 @@ Generally, approaches used to determine the season's timing fall into two main c
 
 - *“Harmonic analysis”* of daily time series using the changes occurring in the course of  the annual cycle of the precipitations. (Liebmann and Marengo, 2001; Dunning et al., 2016)
 
-# Onset of the Agricultural Season detection at ACMAD 
-
+# Onset of the Agricultural Season detection at ACMAD
 ### Core Criteria
 - *Simplicity and efficiency*
 - *Applicable everywhere*
@@ -799,7 +798,7 @@ Generally, approaches used to determine the season's timing fall into two main c
 |<br> **Procedure** <p> <br> **1. Climatological dates detection:** <br> 1. Derive the climatological daily mean rainfall time series <br> 2. Compute the climatological cumulative daily rainfall time series Q(t) <br> 3. Retrieve the 75% and 125% of climatological cumulative daily rainfall series.  <br> 4. Identify the dates at which each of the above cumulative curves reach the 50 mm threshold: C for the climo, L and E for the 75% and 125% curves respectively.</p> <br> **2. Yearly date detection** <br> 1. Compute the cumulative time of the current (or any given) <br> 2. identify the date (D) at which the 50 mm threshold is reached. <p> <br> **3. Monitoring : onset Status** <br> - If D < E then the current year has early start. <br> - If E < D < C then the current year has normal to early start. <br> - If C < D < L then the current year has normal to late start. <br> - If  L < D then the current year has late start.</p>|| 
 
 ### Note
-**50mm:** amount of rainfallrequired to generate new plant growth after the dry season (Cook and Heerdegen, 2001)
+**50mm:** amount of rainfall required to generate new plant growth after the dry season (Cook and Heerdegen, 2001)
 
 # Onset of the Agricultural Season detection at AGRHYMET RCC-WAS 
 
@@ -812,6 +811,49 @@ The definitions of the agroclimatic characteristics of the season (start date, e
 | ➢ The rainy season is considered to have started (from an agronomic point of view) when, from  March 15 onwards, a cumulative rainfall of at least 20 mm is recorded in one (01) to three (03) consecutive days, without a dry spell exceeding 20 days being observed in the following 30 days. <p> <br> ➢ However, for localities north of the 400 mm isohyet, the cumulative rainfall threshold considered is 15 mm (instead of 20 mm), and the date from which the search for this rainfall threshold is carried out is May 1 (instead of March 15).</p>|<p> <br> ➢ In areas with a monomodal rainfall pattern (northern areas, Latitude above 8°N), the rainy season is considered to start on March 15, when a cumulative rainfall of at least 20 mm over 01 to 03 consecutive days is recorded, without a dry spell lasting more than 10 days being observed in the following 30 days.</p> <br> ➢ In areas with a bimodal rainfall pattern (southern parts, latitude below 8°N, where there are two rainy seasons: a long and a short one), <p> <br> - The long rainy season begins when, from February 1 onwards, there is a cumulative rainfall of at least 20 mm over 01 to 03 consecutive days, without a dry spell lasting more than 10 days in the following 30 days.</p> <p> <br> - The short rainy season starts when, from August 15 onwards, at least 10 mm are recorded in 01 to 03 consecutive days, with no dry spell lasting more than 20 days in the following 30 days.</p>
  |
 
+# Onset of the Agricultural Season detection at FAO
+
+# FAO Growing Period Methodology Summary
+
+The FAO methodology for analyzing the growing period focuses on quantifying the time each year when rainfall moisture supply is climatically adequate for crop growth. The key components are:
+
+## 1. Formulation of Onset (Beginning of Growing Period - BEG)
+
+The growing period begins when moisture supply from rainfall and soil storage reaches **half of the potential evapotranspiration (0.5 ET)**. This threshold reflects the minimal moisture needed for crop germination and establishment, which is less than full evapotranspiration demand. The date when moisture supply equals or exceeds 0.5 ET is taken as the reference onset of the growing period.
+
+## 2. Humid Period (BH-EH)
+
+A "normal" growing period includes a humid period when rainfall exceeds potential evapotranspiration (P > ET), ensuring full crop water needs and replenishment of soil moisture. This period is marked by surplus moisture and is crucial for crop growth. The beginning (BH) and end (EH) of this humid period define its length.
+
+## 3. Formulation of Cessation (End of Growing Period - END)
+
+The growing period ends when moisture supply again falls below 0.5 ET in the post-humid period, indicating the end of effective rainfall. However, crops may continue to grow by utilizing stored soil moisture. The model assumes a reference soil moisture storage of **up to 100 mm** available to crops, which extends the growing period beyond the rainy season. The time taken to exhaust this stored moisture is added to the rainy season duration to define the reference end of the growing period.
+
+## 4. Seasonal Length (Length of Growing Period - LGP)
+
+The growing period length is the continuous time from BEG to END when moisture supply is at least 0.5 ET, including the time to use stored soil moisture. The LGP is classified as:  
+- **Normal (N):** Includes a humid period with surplus moisture.  
+- **Intermediate (I):** No humid period; moisture supply is always below full ET but above 0.5 ET.  
+- Other types include all-year humid or all-year dry, though these are rare.
+
+## 5. Moisture Periods within the Growing Season
+
+For a normal growing period, three moisture periods are distinguished:  
+- First intermediate period (BEG-BH): moisture supply between 0.5 ET and full ET but with deficit.  
+- Humid period (BH-EH): moisture supply exceeds ET (surplus).  
+- Second intermediate period (EH-END): moisture supply again between 0.5 ET and ET with deficit.
+
+An **inter-humid intermediate period (EH-BH)** can occur in bimodal rainfall areas, representing a dry spell between two humid periods, treated as two growing periods separated artificially.
+
+---
+
+### Summary
+
+- **Onset (BEG):** Moisture supply ≥ 0.5 ET marks start.  
+- **Cessation (END):** Moisture supply falls below 0.5 ET after humid period plus time to exhaust up to 100 mm soil moisture storage.  
+- **Seasonal length (LGP):** Duration from BEG to END, including stored moisture use, defines the growing season length.
+
+This approach uses a water balance model comparing rainfall plus soil moisture storage against potential evapotranspiration to define growing periods climatically, independent of specific crops or soils, serving as a reference for land suitability assessments.
 ## Methodology: Formulation of Onset for West African monsoon (Vellinga et al., 2012)
 
 ### Overview

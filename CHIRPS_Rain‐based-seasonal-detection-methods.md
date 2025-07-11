@@ -757,7 +757,7 @@ Year 2024: Long rains onset = 2024-04-22, Short rains onset = 2024-09-29
 |                     | Dar es Salaam, Tanzania | -6.7900    | 39.2100     | Coastal bimodal rainfall pattern.                                                      |
 | **Unimodal Region**  | Niamey, Niger   | 13.5214     | 2.1053     | Exhibits a single rainy season.                            |
 |                     | Dakar, Senegal          | 14.6900    | -17.4400    | West African unimodal rainfall pattern.                                                |
-| **Very Wet Region**  | Libreville, Gabon       | 0.3900     | 9.4500      | One of Africa’s wettest capitals, heavy equatorial rainfall.                            |
+| **Very Wet Region**  | Abidjan, Cote d' Ivoire       | 5.345     | -4.024      | One of Africa’s wettest capitals, very heavy rainfall.                            |
 |                     | Kisangani, DRC          | 0.5200     | 25.2000     | Located in the Congo Basin rainforest, very high rainfall.                              |
 | **Very Dry Region**  | Timbuktu, Mali          | 16.7700    | -3.0000     | Located in the Sahara Desert region, extremely low rainfall, ideal for dry climate test. |
 |                     | Aswan, Egypt            | 24.0900    | 32.9000     | Hot desert climate with minimal precipitation.                                          |
@@ -813,9 +813,7 @@ The definitions of the agroclimatic characteristics of the season (start date, e
 
 # Onset of the Agricultural Season detection at FAO
 
-# FAO Growing Period Methodology Summary
-
-The FAO methodology for analyzing the growing period focuses on quantifying the time each year when rainfall moisture supply is climatically adequate for crop growth. The key components are:
+The [FAO](https://www.fao.org/4/t0732e/T0732E05.htm) methodology for analyzing the growing period focuses on quantifying the time each year when rainfall moisture supply is climatically adequate for crop growth. The key components are:
 
 ## 1. Formulation of Onset (Beginning of Growing Period - BEG)
 

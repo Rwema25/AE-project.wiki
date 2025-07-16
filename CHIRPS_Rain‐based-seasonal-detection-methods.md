@@ -852,6 +852,228 @@ An **inter-humid intermediate period (EH-BH)** can occur in bimodal rainfall are
 - **Seasonal length (LGP):** Duration from BEG to END, including stored moisture use, defines the growing season length.
 
 This approach uses a water balance model comparing rainfall plus soil moisture storage against potential evapotranspiration to define growing periods climatically, independent of specific crops or soils, serving as a reference for land suitability assessments.
+
+# Implementation: Onset of the Agricultural Season detection at FAO
+
+```python
+import requests
+import pandas as pd
+import math
+from datetime import datetime, timedelta
+import matplotlib.pyplot as plt
+
+# ------------ Climate data fetching -------------------------------
+def get_climate_data(lat, lon, start_date, end_date, model="MRI_AGCM3_2_S"):
+    url = "https://climate-api.open-meteo.com/v1/climate"
+    params = {
+        "latitude": lat,
+        "longitude": lon,
+        "start_date": start_date,
+        "end_date": end_date,
+        "models": model,
+        "daily": "temperature_2m_max,temperature_2m_min,precipitation_sum",
+        "temperature_unit": "celsius",
+        "precipitation_unit": "mm",
+        "timeformat": "iso8601",
+        "timezone": "auto"
+    }
+    response = requests.get(url, params=params)
+    if response.status_code == 200:
+        data = response.json()
+        dates = data['daily']['time']
+        print(f"Received {len(dates)} days from {start_date} to {end_date}")
+        df = pd.DataFrame({
+            "date": pd.to_datetime(dates),
+            "tmax": data["daily"]["temperature_2m_max"],
+            "tmin": data["daily"]["temperature_2m_min"],
+            "precip": data["daily"]["precipitation_sum"],
+        })
+        return df
+    else:
+        raise Exception(f"API error {response.status_code}: {response.text}")
+
+# ------------ Helper functions for ET0 calculation ----------------
+def deg2rad(deg): return deg * math.pi / 180.0
+def day_of_year(date): return date.timetuple().tm_yday
+def sol_dec(J): return 0.409 * math.sin((2 * math.pi / 365) * J - 1.39)
+def inv_rel_dist_earth_sun(J): return 1 + 0.033 * math.cos((2 * math.pi / 365) * J)
+def sunset_hour_angle(lat, sol_decl):
+    val = -math.tan(lat) * math.tan(sol_decl)
+    val = max(min(val, 1), -1)
+    return math.acos(val)
+def et_rad(lat, sol_decl, sha, ird):
+    Gsc = 0.0820
+    ra = ((24 * 60) / math.pi) * Gsc * ird * (
+        sha * math.sin(lat) * math.sin(sol_decl) + 
+        math.cos(lat) * math.cos(sol_decl) * math.sin(sha)
+    )
+    return ra
+def hargreaves(tmin, tmax, Ra):
+    if tmax is None or tmin is None or tmax < tmin:
+        return None
+    Tmean = (tmax + tmin) / 2
+    return 0.0023 * math.sqrt(tmax - tmin) * (Tmean + 17.8) * Ra
+
+# ------------ Calculate ET0 for a period ---------------------------
+def calculate_et_for_period(lat, lon, start_date, end_date, model="MRI_AGCM3_2_S"):
+    df = get_climate_data(lat, lon, start_date, end_date, model)
+    lat_rad = deg2rad(lat)
+    et_values = []
+    for _, row in df.iterrows():
+        J = day_of_year(row["date"].to_pydatetime())
+        sol_decl = sol_dec(J)
+        ird = inv_rel_dist_earth_sun(J)
+        sha = sunset_hour_angle(lat_rad, sol_decl)
+        Ra = et_rad(lat_rad, sol_decl, sha, ird)
+        et0 = hargreaves(row["tmin"], row["tmax"], Ra)
+        et_values.append(et0)
+    df["ET0_mm_day"] = et_values
+    return df
+
+# ------------ Monthly chunks for year -------------------------------
+def monthly_chunks(year):
+    chunks = []
+    for m in range(1, 13):
+        start = datetime(year, m, 1)
+        if m == 12:
+            end = datetime(year, 12, 31)
+        else:
+            end = datetime(year, m + 1, 1) - timedelta(days=1)
+        chunks.append((start.strftime("%Y-%m-%d"), end.strftime("%Y-%m-%d")))
+    return chunks
+
+# ------------ Fetch and calculate ET0 for full year -----------------
+def fetch_full_year_et(lat, lon, year, model="MRI_AGCM3_2_S"):
+    all_dfs = []
+    for start, end in monthly_chunks(year):
+        print(f"Fetching data for {start} to {end} with model {model}")
+        df_month = calculate_et_for_period(lat, lon, start, end, model)
+        all_dfs.append(df_month)
+    full_df = pd.concat(all_dfs).drop_duplicates(subset="date").reset_index(drop=True)
+    return full_df.sort_values("date")
+
+# ------------ Detect onset and cessation dates ----------------------
+def detect_onset_cessation(df, gap_days=30, min_rainy_period_days=5):
+    precip = df["precip"].to_numpy()
+    et0 = df["ET0_mm_day"].to_numpy()
+    dates = df["date"].to_numpy()
+
+    threshold = 0.5 * et0
+    rainy_flags = precip >= threshold
+
+    results = []
+    i = 0
+    n = len(df)
+
+    while i < n:
+        if rainy_flags[i]:
+            onset_date = dates[i]
+            dry_counter = 0
+            j = i + 1
+            cessation_date = None
+
+            while j < n:
+                if not rainy_flags[j]:
+                    dry_counter += 1
+                    if dry_counter >= gap_days:
+                        cessation_date = dates[j - gap_days]
+                        break
+                else:
+                    dry_counter = 0
+                j += 1
+
+            if cessation_date is None:
+                cessation_date = None
+
+            end_for_duration = cessation_date if cessation_date else dates[-1]
+            rainy_duration = (pd.to_datetime(end_for_duration) - pd.to_datetime(onset_date)).days + 1
+
+            if rainy_duration >= min_rainy_period_days:
+                results.append({"onset": onset_date, "cessation": cessation_date, "length_days": rainy_duration})
+
+            if cessation_date:
+                try:
+                    idx_after_cess = next(idx for idx, v in enumerate(dates) if v == cessation_date)
+                    i = idx_after_cess + 1
+                except StopIteration:
+                    i = j
+            else:
+                break
+        else:
+            i += 1
+    return results
+
+# ------------ Main execution -----------------------------------------
+if __name__ == "__main__":
+    latitude = -1.2921    # Nairobi latitude
+    longitude = 36.8219   # Nairobi longitude
+    year = 1985            # Example year (you can change)
+    model = "MRI_AGCM3_2_S"
+
+    df_et = fetch_full_year_et(latitude, longitude, year, model)
+
+    print(df_et.head())
+    print(f"Total days retrieved: {len(df_et)}")
+
+    onset_cessation_pairs = detect_onset_cessation(df_et, gap_days=30, min_rainy_period_days=5)
+    if not onset_cessation_pairs:
+        print("No onset detected.")
+    else:
+        for idx, pair in enumerate(onset_cessation_pairs, 1):
+            onset_str = pd.to_datetime(pair["onset"]).strftime('%Y-%m-%d')
+            cessation_str = pd.to_datetime(pair["cessation"]).strftime('%Y-%m-%d') if pair["cessation"] else "No cessation detected"
+            length = pair["length_days"]
+            print(f"Rainy period {idx}: Onset = {onset_str} ; Cessation = {cessation_str} ; Growing season length = {length} days")
+            
+#------------------visualisation----------------------            
+
+plt.figure(figsize=(12,4))
+plt.plot(df_et["date"], df_et["precip"], label="Precipitation (mm)", color="blue")
+plt.plot(df_et["date"], df_et["ET0_mm_day"]*0.5, label="0.5 * ET0", color="orange")
+
+for season in onset_cessation_pairs:
+    onset = pd.to_datetime(season["onset"])
+    cess = pd.to_datetime(season["cessation"]) if season["cessation"] else df_et["date"].iloc[-1]
+    plt.axvspan(onset, cess, color="green", alpha=0.3)
+
+plt.legend()
+plt.title("Precipitation, 0.5 ET0 and Growing Seasons-Nairobi 1985")
+
+# Save the plot as a PNG file
+plt.savefig("growing_seasons_Nairobi.jpg", format='jpeg', dpi=300, bbox_inches='tight')
+
+plt.show()
+```
+# Location: Nairobi, Kenya (latitude = -1.2921; longitude = 36.8219)
+![](https://github.com/Rwema25/AE-project/blob/main/wiki_images/nairobi_1981_2024.jpg)
+
+```
+        date  tmax  tmin  precip  ET0_mm_day
+0 1985-01-01  20.5  14.5    2.48    7.214235
+1 1985-01-02  20.7  14.3    7.88    7.454834
+2 1985-01-03  24.4  13.0    0.29   10.293574
+3 1985-01-04  24.2  12.8    0.00   10.243340
+4 1985-01-05  24.5   9.7    0.00   11.228302
+Total days retrieved: 365
+Rainy period 1: Onset = 1985-02-18 ; Cessation = 1985-05-04 ; Growing season length = 76 days
+Rainy period 2: Onset = 1985-10-21 ; Cessation = No cessation detected ; Growing season length = 72 days
+```
+![](https://github.com/Rwema25/AE-project/blob/main/wiki_images/growing_seasons_Nairobi.jpg)
+
+# Location: Dakar, Senegal (latitude = 14.69; longitude = -17.44)
+![](https://github.com/Rwema25/AE-project/blob/main/wiki_images/dakar_1981_2024.jpg)
+```
+        date  tmax  tmin  precip  ET0_mm_day
+0 1985-01-01  24.2  16.1     0.0    7.143073
+1 1985-01-02  24.7  16.3     0.0    7.351377
+2 1985-01-03  25.0  17.3     0.0    7.168466
+3 1985-01-04  25.3  17.0     0.0    7.454287
+4 1985-01-05  24.2  16.7     0.0    6.970280
+Total days retrieved: 365
+Rainy period 1: Onset = 1985-07-28 ; Cessation = 1985-10-11 ; Growing season length = 76 days
+```
+![](https://github.com/Rwema25/AE-project/blob/main/wiki_images/growing_seasons_Dakar.jpg)
+
 ## Methodology: Formulation of Onset for West African monsoon (Vellinga et al., 2012)
 
 ### Overview

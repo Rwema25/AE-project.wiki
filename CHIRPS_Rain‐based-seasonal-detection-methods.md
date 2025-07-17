@@ -854,6 +854,84 @@ An **inter-humid intermediate period (EH-BH)** can occur in bimodal rainfall are
 This approach uses a water balance model comparing rainfall plus soil moisture storage against potential evapotranspiration to define growing periods climatically, independent of specific crops or soils, serving as a reference for land suitability assessments.
 
 # Implementation: Onset of the Agricultural Season detection at FAO
+## Key Equations Used in the Analysis
+
+Below are the principal equations embedded within the analysis script. These mathematical expressions underpin all major climate and agricultural metrics calculated by the program.
+
+### 1. Degree to Radian Conversion
+
+$$
+\text{radians} = \text{degrees} \times \frac{\pi}{180}
+$$
+
+### 2. Solar Declination Angle
+
+$$
+\delta = 0.409 \times \sin\left(\frac{2\pi}{365}J - 1.39\right)
+$$
+
+Where:
+- $\( J \)$ is the day of the year.
+
+### 3. Inverse Relative Distance Earth-Sun
+
+$$
+d_r = 1 + 0.033 \times \cos\left(\frac{2\pi}{365}J\right)
+$$
+
+### 4. Sunset Hour Angle
+
+$$
+\omega_s = \arccos\left(-\tan(\phi) \times \tan(\delta)\right)
+$$
+
+Where:
+- $\( \phi \)$ is the latitude in radians.
+- $\( \delta \)$ is the solar declination.
+
+### 5. Extraterrestrial Radiation $(\( R_a \))$
+
+$$
+R_a = \frac{24 \times 60}{\pi} \times G_{sc} \times d_r \times \left[
+\omega_s \times \sin(\phi) \times \sin(\delta) + \cos(\phi) \times \cos(\delta) \times \sin(\omega_s)
+\right]
+$$
+
+Where:
+- $G_{sc}$ = 0.0820 MJ $m^{-2}min^{-1}$
+- All other terms as defined above.
+
+### 6. Mean Daily Temperature
+
+$$
+T_{\text{mean}} = \frac{T_{\text{max}} + T_{\text{min}}}{2}
+$$
+
+### 7. Hargreaves Equation for Reference Evapotranspiration $\( ET_0 \)$
+
+
+$$
+ET_0 = 0.0023 \times \sqrt{T_{\text{max}} - T_{\text{min}}} \times (T_{\text{mean}} + 17.8) \times R_a
+$$
+
+Where:
+- $\( T_{\text{max}} \)$ and $\( T_{\text{min}} \)$ are the daily maximum and minimum temperatures (°C).
+- $\( R_a \)$ is extraterrestrial radiation (mm/day).
+
+### 8. Rain Threshold for Onset and Cessation Detection
+
+$$
+\text{Threshold} = 0.5 \times ET_0
+$$
+
+$$
+\text{Rainy Flag} =
+\begin{cases}
+\text{True}  & \text{if precipitation} \geq 0.5 \times ET_0 \\
+\text{False} & \text{otherwise}
+\end{cases}
+$$
+
 
 ```python
 import requests
@@ -1073,6 +1151,49 @@ Total days retrieved: 365
 Rainy period 1: Onset = 1985-07-28 ; Cessation = 1985-10-11 ; Growing season length = 76 days
 ```
 ![](https://github.com/Rwema25/AE-project/blob/main/wiki_images/growing_seasons_Dakar.jpg)
+
+# Location: Kisangani, DRC (latitude = 0.52; longitude = 25.20)
+![](https://github.com/Rwema25/AE-project/blob/main/wiki_images/kisangani_1981_2024.jpg)
+```
+        date  tmax  tmin  precip  ET0_mm_day
+0 1985-01-01  29.3  21.8    2.96    9.701248
+1 1985-01-02  30.4  22.5    0.56   10.169616
+2 1985-01-03  30.8  21.5    3.82   10.966429
+3 1985-01-04  29.7  20.9    2.93   10.468574
+4 1985-01-05  30.7  20.8    0.32   11.227816
+Total days retrieved: 365
+Rainy period 1: Onset = 1985-02-18 ; Cessation = No cessation detected ; Growing season length = 317 days
+```
+![](https://github.com/Rwema25/AE-project/blob/main/wiki_images/growing_seasons_Kisangani.jpg)
+
+# Location: Niamey, Niger (latitude = 13.521; longitude = 2.105)
+![](https://github.com/Rwema25/AE-project/blob/main/wiki_images/niamey_1981_2024.jpg)
+
+```
+        date  tmax  tmin  precip  ET0_mm_day
+0 1985-01-01  31.4  15.0     0.0   11.215947
+1 1985-01-02  31.2  13.9     0.0   11.351808
+2 1985-01-03  31.9  14.7     0.0   11.545533
+3 1985-01-04  33.0  15.7     0.0   11.892651
+4 1985-01-05  32.0  15.2     0.0   11.529304
+Total days retrieved: 365
+Rainy period 1: Onset = 1985-07-05 ; Cessation = 1985-09-15 ; Growing season length = 73 days
+```
+![](https://github.com/Rwema25/AE-project/blob/main/wiki_images/growing_seasons_Niamey.jpg)
+
+# Location: Abidjan, Cote d' Ivoire (latitude = 5.345; longitude = -4.024)
+![](https://github.com/Rwema25/AE-project/blob/main/wiki_images/abidjan_1981_2024.jpg)
+```
+        date  tmax  tmin  precip  ET0_mm_day
+0 1985-01-01  30.3  23.7    0.14    8.841683
+1 1985-01-02  31.5  22.1    0.00   10.513708
+2 1985-01-03  29.7  22.5    0.00    9.065370
+3 1985-01-04  27.4  23.7    2.53    6.423438
+4 1985-01-05  29.2  23.9    4.63    7.873294
+Total days retrieved: 365
+Rainy period 1: Onset = 1985-02-10 ; Cessation = No cessation detected ; Growing season length = 325 days
+```
+![](https://github.com/Rwema25/AE-project/blob/main/wiki_images/growing_seasons_Abidjan.jpg)
 
 ## Methodology: Formulation of Onset for West African monsoon (Vellinga et al., 2012)
 

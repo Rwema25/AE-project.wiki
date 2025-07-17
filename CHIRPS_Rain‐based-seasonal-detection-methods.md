@@ -854,7 +854,7 @@ An **inter-humid intermediate period (EH-BH)** can occur in bimodal rainfall are
 This approach uses a water balance model comparing rainfall plus soil moisture storage against potential evapotranspiration to define growing periods climatically, independent of specific crops or soils, serving as a reference for land suitability assessments.
 
 # Implementation: Onset of the Agricultural Season detection at FAO
-## Key Equations Used in the Analysis
+## Key Equations Used in the Analysis ([FAO](https://www.fao.org/4/x0490e/x0490e07.htm#chapter%203%20%20%20meteorological%20data))
 
 Below are the principal equations embedded within the analysis script. These mathematical expressions underpin all major climate and agricultural metrics calculated by the program.
 

@@ -884,7 +884,7 @@ $$
 
 Where:
 - $G_{sc}$ = 0.0820 MJ $m^{-2}min^{-1}$
-- All other terms as defined above.
+- All other terms as defined below.
 
 ### 4. Degree to Radian Conversion
 

@@ -858,38 +858,23 @@ This approach uses a water balance model comparing rainfall plus soil moisture s
 
 Below are the principal equations embedded within the analysis script. These mathematical expressions underpin all major climate and agricultural metrics calculated by the program.
 
-### 1. Degree to Radian Conversion
+### 1. Hargreaves Equation for Reference Evapotranspiration $\( ET_0 \)$
 
 $$
-\text{radians} = \text{degrees} \times \frac{\pi}{180}
-$$
-
-### 2. Solar Declination Angle
-
-$$
-\delta = 0.409 \times \sin\left(\frac{2\pi}{365}J - 1.39\right)
+ET_0 = 0.0023 \times \sqrt{T_{\text{max}} - T_{\text{min}}} \times (T_{\text{mean}} + 17.8) \times R_a
 $$
 
 Where:
-- $\( J \)$ is the day of the year.
+- $\( T_{\text{max}} \)$ and $\( T_{\text{min}} \)$ are the daily maximum and minimum temperatures (°C).
+- $\( R_a \)$ is extraterrestrial radiation (mm/day).
 
-### 3. Inverse Relative Distance Earth-Sun
-
-$$
-d_r = 1 + 0.033 \times \cos\left(\frac{2\pi}{365}J\right)
-$$
-
-### 4. Sunset Hour Angle
+### 2. Mean Daily Temperature
 
 $$
-\omega_s = \arccos\left(-\tan(\phi) \times \tan(\delta)\right)
+T_{\text{mean}} = \frac{T_{\text{max}} + T_{\text{min}}}{2}
 $$
 
-Where:
-- $\( \phi \)$ is the latitude in radians.
-- $\( \delta \)$ is the solar declination.
-
-### 5. Extraterrestrial Radiation $(\( R_a \))$
+### 3. Extraterrestrial Radiation $\( R_a \)$
 
 $$
 R_a = \frac{24 \times 60}{\pi} \times G_{sc} \times d_r \times \left[
@@ -901,22 +886,36 @@ Where:
 - $G_{sc}$ = 0.0820 MJ $m^{-2}min^{-1}$
 - All other terms as defined above.
 
-### 6. Mean Daily Temperature
+### 4. Degree to Radian Conversion
 
 $$
-T_{\text{mean}} = \frac{T_{\text{max}} + T_{\text{min}}}{2}
+\text{radians} = \text{degrees} \times \frac{\pi}{180}
 $$
 
-### 7. Hargreaves Equation for Reference Evapotranspiration $\( ET_0 \)$
-
+### 5. Solar Declination Angle
 
 $$
-ET_0 = 0.0023 \times \sqrt{T_{\text{max}} - T_{\text{min}}} \times (T_{\text{mean}} + 17.8) \times R_a
+\delta = 0.409 \times \sin\left(\frac{2\pi}{365}J - 1.39\right)
 $$
 
 Where:
-- $\( T_{\text{max}} \)$ and $\( T_{\text{min}} \)$ are the daily maximum and minimum temperatures (°C).
-- $\( R_a \)$ is extraterrestrial radiation (mm/day).
+- $\( J \)$ is the day of the year.
+
+### 6. Inverse Relative Distance Earth-Sun
+
+$$
+d_r = 1 + 0.033 \times \cos\left(\frac{2\pi}{365}J\right)
+$$
+
+### 7. Sunset Hour Angle
+
+$$
+\omega_s = \arccos\left(-\tan(\phi) \times \tan(\delta)\right)
+$$
+
+Where:
+- $\( \phi \)$ is the latitude in radians.
+- $\( \delta \)$ is the solar declination.
 
 ### 8. Rain Threshold for Onset and Cessation Detection
 

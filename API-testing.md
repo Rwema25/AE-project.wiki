@@ -554,6 +554,13 @@ Key aspects of this approach include:
 
 In summary, the method extracts **point-specific precipitation values at the pixel level** from CHIRPS data, which provides spatially explicit and temporally continuous climate data suitable for subsequent onset detection and analysis at the selected locations.
 
+This table below compares different scale values and their effect on CHIRPS data extraction:
+
+| Scale Value           | Effect on CHIRPS Precipitation Data Extraction                                 |
+|-----------------------|--------------------------------------------------------------------------------|
+| Approx. 5566 meters   | Returns the value of the single native-resolution pixel under the point.        |
+| Much smaller (e.g., 10m) | Samples the same native pixel repeatedly; no added spatial detail, more compute. |
+| Larger than native     | Aggregates multiple pixels, returning spatial averages over larger areas.      |
 
 
 

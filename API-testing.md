@@ -538,6 +538,21 @@ Date, Total Precipitation (mm)
 2020-01-30, 12.607492506504059
 2020-01-31, 9.994294494390488
 ```
+### Point-Specific Data Extraction in Google Earth Engine (GEE)
+
+The precipitation data used in this analysis are sourced from the CHIRPS daily dataset via Google Earth Engine’s Python API. Data extraction is performed using the `reduceRegion()` function applied over a **single point geometry** representing the location of Nairobi.
+
+Key aspects of this approach include:
+
+- **Point Geometry:** The `ee.Geometry.Point` object ensures that extraction targets a specific geographic coordinate, avoiding larger polygons or arbitrary regions.
+- **Native Spatial Resolution:** The `scale` parameter is set to approximately 5566 meters, which corresponds to the native resolution of the CHIRPS dataset. This ensures that the value retrieved corresponds to the single raster pixel underlying the point.
+- **Use of Mean Reducer:** Applying the `ee.Reducer.mean()` over a point geometry effectively returns the precipitation value of that pixel, as no aggregation over multiple pixels occurs.
+- **No Aggregation Beyond Pixel Level:** Since CHIRPS pixels cover roughly 5.5 km by 5.5 km, the extracted value represents the average precipitation over this area intersecting the point, without further spatial averaging or tiling aggregation.
+- **Best Effort Parameter:** The `bestEffort=True` option allows Earth Engine to automatically adjust processing scale or reduce the resolution when necessary to ensure that the extraction completes successfully within computational limits, without compromising the point-specific nature of the data.
+- **Maximum Pixels Parameter:** The `maxPixels=1e9` argument sets a very high ceiling for the number of pixels that Earth Engine will process in your region of interest, which ensures that even if scaling or large requests occur, the computation will not be blocked due to overly strict pixel limits. For point geometries, this is typically not reached, but it adds robustness for efficient data extraction.
+- **Validation and Best Practices:** This method ensures exact pixel-level data retrieval for the defined points, aligning with Google Earth Engine best practices for point-based raster value extraction. For multiple points or more complex geometries, the `sampleRegions()` or `reduceRegions()` functions could be employed.
+
+In summary, the method extracts **point-specific precipitation values at the pixel level** from CHIRPS data, which provides spatially explicit and temporally continuous climate data suitable for subsequent onset detection and analysis at the selected locations.
 
 
 

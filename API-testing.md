@@ -494,7 +494,7 @@ while current_date <= end_date:
         precip_m = image.reduceRegion(
             reducer=ee.Reducer.mean(),
             geometry=nairobi,
-            scale=10000,  # ERA5 native resolution ~9 km; 10,000m used here
+            scale=30000,  # ERA5 native resolution ~31 km; 30,000m used here
             maxPixels=1e9,
             bestEffort=True
         ).get('total_precipitation').getInfo()
@@ -506,37 +506,126 @@ while current_date <= end_date:
 
 ```
 Date, Total Precipitation (mm)
-2020-01-01, 0.000609084963798523
-2020-01-02, 0.3779754042625427
-2020-01-03, 0.6145723164081573
-2020-01-04, 0.2590324729681015
-2020-01-05, 0.30939653515815735
-2020-01-06, 3.970738500356674
-2020-01-07, 1.8196124583482742
-2020-01-08, 3.096519038081169
-2020-01-09, 1.582600176334381
-2020-01-10, 3.0573997646570206
-2020-01-11, 2.657245844602585
-2020-01-12, 6.174053996801376
-2020-01-13, 7.1694739162921906
-2020-01-14, 4.740696400403976
-2020-01-15, 0.8538719266653061
-2020-01-16, 1.3177990913391113
-2020-01-17, 7.076513022184372
-2020-01-18, 4.429824650287628
-2020-01-19, 3.7414096295833588
-2020-01-20, 0.0985506922006607
-2020-01-21, 0.4185140132904053
-2020-01-22, 1.1481251567602158
-2020-01-23, 2.039514482021332
-2020-01-24, 0.9816642850637436
-2020-01-25, 0.28690509498119354
-2020-01-26, 1.4135781675577164
-2020-01-27, 3.6820396780967712
-2020-01-28, 9.058376774191856
-2020-01-29, 8.030232042074203
-2020-01-30, 12.607492506504059
-2020-01-31, 9.994294494390488
+2020-01-01, 0.004870817065238953
+2020-01-02, 0.4606954753398895
+2020-01-03, 1.0118503123521805
+2020-01-04, 0.11597387492656708
+2020-01-05, 1.1076070368289948
+2020-01-06, 4.25216369330883
+2020-01-07, 2.2987890988588333
+2020-01-08, 4.17330302298069
+2020-01-09, 1.657482236623764
+2020-01-10, 6.145646795630455
+2020-01-11, 2.6914402842521667
+2020-01-12, 5.795121192932129
+2020-01-13, 10.143805295228958
+2020-01-14, 4.366599023342133
+2020-01-15, 1.1030733585357666
+2020-01-16, 1.7602518200874329
+2020-01-17, 11.607900261878967
+2020-01-18, 9.046618826687336
+2020-01-19, 0.5304403603076935
+2020-01-20, 0.12766756117343903
+2020-01-21, 0.15154294669628143
+2020-01-22, 1.0277777910232544
+2020-01-23, 3.675827756524086
+2020-01-24, 0.8690860122442245
+2020-01-25, 0.6284154951572418
+2020-01-26, 1.7681196331977844
+2020-01-27, 2.2757556289434433
+2020-01-28, 6.732601672410965
+2020-01-29, 9.409807622432709
+2020-01-30, 4.783229902386665
+2020-01-31, 3.619477152824402
+```
+## AgERA5
+```python
+import ee
+import datetime
+
+# Initialize the Earth Engine API
+ee.Initialize()
+
+# Load AgERA5 daily dataset and select the precipitation band
+agera5 = ee.ImageCollection('projects/climate-engine-pro/assets/ce-ag-era5/daily').select('Precipitation_Flux')
+
+# Define Nairobi point geometry (longitude, latitude)
+nairobi = ee.Geometry.Point(36.817223, -1.286389)
+
+# Define date range
+start_date = datetime.date(2020, 1, 1)
+end_date = datetime.date(2020, 1, 31)
+delta = datetime.timedelta(days=1)
+
+current_date = start_date
+
+print("Date, Total Precipitation (mm)")
+
+while current_date <= end_date:
+    next_date = current_date + delta
+    
+    # # Filter the image collection to include only images from the current day
+    daily_collection = agera5.filterDate(current_date.isoformat(), next_date.isoformat())
+    
+    # Since AgERA5 provides one image per day with daily total precipitation, 
+# directly select the first (and only) image for that day without further aggregation
+    daily_image = daily_collection.first()  
+    
+    if daily_image is None:
+        print(f"{current_date}, No image found")
+    else:
+        # Extract precipitation value at Nairobi point
+        precip = daily_image.reduceRegion(
+            reducer=ee.Reducer.mean(),
+            geometry=nairobi,
+            scale=10000,  # ~9.6 km native resolution
+            maxPixels=1e9,
+            bestEffort=True
+        ).get('Precipitation_Flux')
+        
+        # Get value client-side
+        precip_mm = precip.getInfo() if precip else None
+        
+        if precip_mm is None:
+            print(f"{current_date}, No data at point")
+        else:
+            print(f"{current_date}, {precip_mm}")
+    
+    current_date = next_date
+```
+```
+Date, Total Precipitation (mm)
+2020-01-01, 0
+2020-01-02, 0.3799999952316284
+2020-01-03, 0.7699999809265137
+2020-01-04, 0.6100000143051147
+2020-01-05, 0.10999999940395355
+2020-01-06, 0.3700000047683716
+2020-01-07, 2.0399999618530273
+2020-01-08, 3.0899999141693115
+2020-01-09, 1.909999966621399
+2020-01-10, 0.949999988079071
+2020-01-11, 0.4000000059604645
+2020-01-12, 7.159999847412109
+2020-01-13, 4.840000152587891
+2020-01-14, 1.850000023841858
+2020-01-15, 0.8399999737739563
+2020-01-16, 0.8100000023841858
+2020-01-17, 4.25
+2020-01-18, 0.9900000095367432
+2020-01-19, 0.6299999952316284
+2020-01-20, 0.10000000149011612
+2020-01-21, 0.5
+2020-01-22, 0.7799999713897705
+2020-01-23, 1.7899999618530273
+2020-01-24, 0.6200000047683716
+2020-01-25, 0.33000001311302185
+2020-01-26, 1.309999942779541
+2020-01-27, 5.070000171661377
+2020-01-28, 13.260000228881836
+2020-01-29, 5.409999847412109
+2020-01-30, 8.0600004196167
+2020-01-31, 10.65999984741211
 ```
 ### Point-Specific Data Extraction in Google Earth Engine (GEE)
 

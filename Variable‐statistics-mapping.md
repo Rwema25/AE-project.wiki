@@ -1,5 +1,7 @@
 # Season Rainfall
 
+Summary of season characteristics we need to know for each season regarding the key season’s components and variables such as rainfall and temperature. We provide summary statistics for those variables and specify the functions required to analyze them. 
+
 | Current/Observed         | Description                                                             | Short name | Statistics                                                         | Formula/Function                        | Codes   | Associated Hazards |
 |-------------------------|-------------------------------------------------------------------------|------------|--------------------------------------------------------------------|------------------------------------------|---------|-------------------|
 | Onset Day (OD)          | Moisture supply ≥ 0.5 ET marks start                                    | OD         |                                                                    |                                          |         |                   |

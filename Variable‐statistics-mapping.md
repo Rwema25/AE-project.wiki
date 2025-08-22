@@ -27,10 +27,9 @@ Summary of season characteristics we need to know for each season regarding the 
 
 | Current/Observed         | Description                                                    | Short name | Statistics | Formula/Function     | Codes              | Associated Hazards      |
 |-------------------------|----------------------------------------------------------------|------------|------------|---------------------|--------------------|------------------------|
-| Temperature      |                                                                | T          |            | (Tmax + Tmin)/2     |                    |                        |
-| Maximum Temperature  |                                                            | Tmax       | Average    |                     | THI, HI, Tx> ..    |                        |
-| Minimum Temperature  |                                                           | Tmin       | Average    |                     |                    |                        |
-| Extreme Temperature Day  | A day with temperature ≥ specified threshold between OD and CD | ETD   |            |                     |                    |                        |
+| Average Temperature      |                                                                | Tav          |            | (Tmax + Tmin)/2     |                    |                        |
+| Maximum Temperature  |                                                            | Tmax       |     |         Average            |     |  THI, HI, Tx> ..                      |
+| Minimum Temperature  |                                                           | Tmin       |     |    Average                 |                    |                        |
 
 ---
 
@@ -38,7 +37,7 @@ Summary of season characteristics we need to know for each season regarding the 
 
 | Current/Observed         | Description | Short name | Statistics | Formula/Function | Codes | Associated Hazards |
 |-------------------------|-------------|------------|------------|------------------|-------|--------------------|
-| Temperature         |             |     T        |            |                  |       |                    |
+| Average Temperature         |             |     Tav        |            |                  |       |                    |
 | Maximum Temperature  |          |      Tmax      |            |                  |       |                    |
 | Minimum Temperature  |          |     Tmin       |            |                  |       |                    |
 ```

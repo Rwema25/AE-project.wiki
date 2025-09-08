@@ -2,8 +2,7 @@
 
 The soil water balance calculation is structured around a core function, `calc_daily_watbal`, which integrates several computation steps implemented through subfunctions (`AWCPTF`, `soilcap_calc`, `calc_pet`, `eabyep_subfun`, `calc_watbal_series`, and `validate_watbal` ) and internal calculations. The workflow starts with soil and weather input parameters and ends with a detailed daily water balance output.
 
-
-The process begins with reading and processing both soil and weather data to prepare a clean and integrated dataset for the full model function described below. Soil horizon data are sourced from two datasets (ISDA and SoilGrids2.0), while weather data are obtained from the POWER and CHIRPS datasets. The following table summarizes the key variables used from each source.
+The process begins with reading and processing both soil and weather data to prepare a clean and integrated dataset for the full model function described below. Soil horizon data are sourced from two datasets (ISDA and SoilGrids2.0), while weather data are obtained from the POWER and CHIRPS datasets. The following table summarizes the key variables used from each source. [R code used](https://github.com/CIAT/ERA_dev/blob/main/R/add_geodata/2_water_balance.R)
 
 | Soil Horizon Data    |                 | Weather Data     |           |
 |---------------------|-----------------|------------------|-----------|

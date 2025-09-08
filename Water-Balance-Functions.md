@@ -2,14 +2,24 @@
 
 The soil water balance calculation is structured around a core function, `calc_daily_watbal`, which integrates several computation steps implemented through subfunctions (`AWCPTF`, `soilcap_calc`, `calc_pet`, `eabyep_subfun`, `calc_watbal_series`, and `validate_watbal` ) and internal calculations. The workflow starts with soil and weather input parameters and ends with a detailed daily water balance output.
 
+
+The process begins with reading and processing both soil and weather data to prepare a clean and integrated dataset for the full model function described below. Soil horizon data are sourced from two datasets (ISDA and SoilGrids2.0), while weather data are obtained from the POWER and CHIRPS datasets. The following table summarizes the key variables used from each source.
+
+| Soil Horizon Data    |                 | Weather Data     |           |
+|---------------------|-----------------|------------------|-----------|
+| **ISDA**            | **SoilGrids2.0**| **POWER**        | **CHIRPS**|
+| <br> - `sand.tot.psa`: Sand content<br> - `silt.tot.psa`: Silt content<br> - `clay.tot.psa`: Clay content<br> - `oc`: Soil organic carbon<br> - `db.od`: Bulk density <br> - `ecec.f`: Cation exchange capacity<br> - `ph.h2o`: Soil pH in H2O| <br> - `sand`: Sand content<br> - `silt`: Silt content<br> - `clay`: Clay content<br> - `soc`: Soil organic carbon<br> - `bdod`: Bulk density<br> - `cec`: Cation exchange capacity<br> - `phh2o`: Soil pH in H2O| <br> - `srad`: Solar radiation<br> - `tmin`: Minimum temperature<br> - `tmax`: Maximum temperature<br> - `tmean`: Mean temperature| - `Rainfall` |
+
+The following section outlines the subfunctions developed to support the main `run_full_water_balance` function, highlighting their specific roles in the workflow, detailing their input and output variables, and providing the corresponding R code used.
+
 ### 1. `AWCPTF` Function (Available Water Capacity Pedotransfer Function)
 
 #### Description 
-Pedo-transfer function for available water capacity (AWC), based on Hodnett and Tomasella (2002). Calculates volumetric water content at various suctions (e.g. field capacity, wilting point), and from these values, derives available water capacity.
+Pedo-transfer function for available water capacity (AWC), based on Hodnett and Tomasella (2002). Calculates volumetric water content at various suctions (e.g., field capacity, wilting point), and from these values, derives available water capacity.
 
 | Input variable  | Output variable| Data source|
 |---------|-------------|-------------|
-|<br> - SNDPPT<br> - SLTPPT <br> - CLYPPT<br> - ORCDRC<br> - BLD = 1400<br> - CEC<br> - PHIHOX<br> - h1 = -10<br> - h2 = -20<br> - h3 = -31.6<br> - pwp = -1585<br> - PTF.coef  |<br> - AWC at suction h1<br> - AWC at suction h2<br> - AWC at suction h3 (commonly used for field capacity)<br> - Volumetric water content at wilting point (-1585 kPa),<br> - Saturated volumetric water content (tetaS)| <br> -SoilGrids2.0 <br> - ISDA <br> - POWER <br>- CHIRPS|
+|<br> - SNDPPT<br> - SLTPPT <br> - CLYPPT<br> - ORCDRC<br> - BLD = 1400<br> - CEC<br> - PHIHOX<br> - h1 = -10<br> - h2 = -20<br> - h3 = -31.6<br> - pwp = -1585<br> - PTF.coef  |<br> - AWC at suction h1<br> - AWC at suction h2<br> - AWC at suction h3 (commonly used for field capacity)<br> - Volumetric water content at wilting point (-1585 kPa),<br> - Saturated volumetric water content (tetaS)| <br> - SoilGrids2.0 <br> - ISDA |
 
 Code
 ```r

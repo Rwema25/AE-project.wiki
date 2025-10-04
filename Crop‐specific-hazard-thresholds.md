@@ -74,7 +74,7 @@ The table below compares the water (mm) required (optimal) for staple crops duri
 
 # Comparison of Crop temperature requirements from different sources
 
-The table below compares the temperature (C) required (optimal) for staple crops during the growing season and the soil temperature recommended for planting as needed for germination.
+The table below compares the temperature (ºC) required (optimal) for staple crops during the growing season and the soil temperature recommended for planting as needed for germination.
 
 |  No.| Crop name   |   ECROP    |Concern| Paper | CropSuit     | |Soil temperature required for planting|
 |--------------|--------------|--------------|--------------|--------------|--------------|--------------|--------------|

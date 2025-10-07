@@ -64,13 +64,13 @@ The table below compares the water (mm) required (optimal) for staple crops duri
 
 |  No.| Crop name   |   ECROP    |Concern| CropSuit| Paper      | |Minimum recommended for planting|
 |--------------|--------------|--------------|--------------|--------------|--------------|--------------|--------------|
-| 1 |Maize                             |600-1200  | <br>500-1200(with minimum 300 mm for short-season varieties) | | | | |
-| 2 |Cassava                          | 1000-1500 |500-5000/year with optimal 1400-1800 | | | |1-3 |
-| 3 |Rice                            | 1500-2000 |<br>800-1000(Upland rice) <br>1000-1500(Paddy rice) | | | | |
-| 4 |Sorghum                       | 500-1000 |400-900 | | | |20 |
-| 5 |Millet                         | 400-900 | 250-700| | | | 20|
-| 6 |Groundnuts (peanuts)        | 600-1500 |400-1200 | | | | |
-| 7 |Beans                       | 500-2000 | 500-1200| | | | |
+| 1 |Maize                             |600-1200  | <br>500-1200(with minimum 300 mm for short-season varieties) | 500-1200 (300mm/growing season for short-season varieties)| | | |
+| 2 |Cassava                          | 1000-1500 |500-5000/year with optimal 1400-1800/year |500-5000/year with optimal 1400-1800/year | | |1-3 |
+| 3 |Rice                            | 1500-2000 |<br>800-1000(Upland rice) <br>1000-1500(Paddy rice) | >1600| | | |
+| 4 |Sorghum                       | 500-1000 |400-900 |400-900 | | |20 |
+| 5 |Millet                         | 400-900 | 250-700| 300-600| | | 20|
+| 6 |Groundnuts (peanuts)        | 600-1500 |400-1200 |400-1100 | | | |
+| 7 |Beans                       | 500-2000 | 500-1200|400-500 | | | |
 
 # Comparison of Crop temperature requirements from different sources
 
@@ -78,13 +78,13 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 
 |  No.| Crop name   |   ECROP    |Concern| Paper | CropSuit     | |Soil temperature required for planting|
 |--------------|--------------|--------------|--------------|--------------|--------------|--------------|--------------|
-| 1 |Maize                             |18-33  | 18-32 |17–24 | | |16-18 |
-| 2 |Cassava                          |20-29 | 22-33|17–24 | | | |
-| 3 |Rice                            | 20-30 |24-30 |17–24 | | | |
-| 4 |Sorghum                       |27-35 | 23-31|17–24 | | |at least 17 |
-| 5 |Millet                         | 25-35 |25-30 (30-35 in West Africa) | | | | at least >12|
-| 6 |Groundnuts (peanuts)        | 22-32 |24-30) | | | | |
-| 7 |Beans                       | 16-25 | 21-26 (20-28 at germination) | 17–24| | |20-28 |
+| 1 |Maize                             |18-33  | 18-32 |17–24 |18-32 | |16-18 |
+| 2 |Cassava                          |20-29 | 22-33|17–24 |12-35 | | |
+| 3 |Rice                            | 20-30 |24-30 |17–24 |24-36 | | |
+| 4 |Sorghum                       |27-35 | 23-31|17–24 |21-32 | |at least 17 |
+| 5 |Millet                         | 25-35 |25-30 (30-35 in West Africa) | | 16-32| | at least >12|
+| 6 |Groundnuts (peanuts)        | 22-32 |24-30) | |22-28 | | |
+| 7 |Beans                       | 16-25 | 21-26 (20-28 at germination) | 17–24|18-30 (15-20 optimum and >15 for germination) | |20-28 |
 
 
 ## Livestock Heat Stress (Thermal Heat Index - THI)

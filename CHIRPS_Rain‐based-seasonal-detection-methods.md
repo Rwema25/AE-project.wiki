@@ -762,6 +762,28 @@ Year 2024: Long rains onset = 2024-04-22, Short rains onset = 2024-09-29
 | **Very Dry Region**  | Timbuktu, Mali          | 16.7700    | -3.0000     | Located in the Sahara Desert region, extremely low rainfall, ideal for dry climate test. |
 |                     | Aswan, Egypt            | 24.0900    | 32.9000     | Hot desert climate with minimal precipitation.                                          |
 
+| Location                 | Latitude  | Longitude  | Rainfall Regime Type         | Rainfall Pattern  | Notes                                                  |
+|--------------------------|-----------|------------|------------------------------|-------------------|--------------------------------------------------------|
+| Democratic Republic of Congo (Central) | -0.5     | +25.0      | High Rainfall Tropical       | Bimodal           | Tropical rainforest, very high rainfall (~2000 mm/year) |
+| Kigali, Rwanda           | -1.95     | +30.06     | High Rainfall Tropical       | Bimodal           | Rainforest zone with bimodal rainfall                   |
+| Kisangani, DR Congo      | +0.52     | +25.20     | High Rainfall Tropical       | Bimodal           | Equatorial rainforest climate with two rainy seasons   |
+| Kampala, Uganda          | +0.35     | +32.58     | High Rainfall Tropical       | Bimodal           | Equatorial climate with two rainy seasons               |
+| Accra, Ghana (Gulf of Guinea) | +5.55     | -0.20      | High Rainfall Coastal Bimodal| Bimodal           | Coastal with two rainy seasons                           |
+| Abidjan, Ivory Coast     | +5.35     | -4.00      | High Rainfall Coastal Tropical| Bimodal           | Coastal rainforest with two rainy seasons               |
+| Nairobi, Kenya           | -1.29     | +36.82     | Seasonal Savanna             | Unimodal          | Wet season May-Oct, moderate rainfall                    |
+| Kisumu, Kenya (Lake Victoria)  | -0.09     | +34.75     | Seasonal Bimodal             | Bimodal           | Distinct long and short rains, orographic effects       |
+| Dakar, Senegal           | +14.69    | -17.44     | Low Rainfall Semi-arid       | Unimodal          | Sahelian climate with short rainy season                |
+| Timbuktu, Mali           | +16.77    | -3.00      | Low Rainfall Arid            | Unimodal          | Sahara Desert, very low rainfall (<250 mm)               |
+| Niamey, Niger            | +13.52    | +2.12      | Low Rainfall Semi-arid       | Unimodal          | Sahelian zone, short distinct rainy season              |
+| Windhoek, Namibia        | -22.57    | +17.08     | Low Rainfall Semi-arid       | Unimodal          | Dryland with frequent droughts                           |
+| Mogadishu, Somalia       | +2.03     | +45.34     | Semi-arid / Variable         | Other (Variable)   | Dryland with variable seasonal rainfall                  |
+| Addis Ababa, Ethiopia    | +9.03     | +38.74     | Complex Seasonal             | Other (Multiple)   | Multiple onset dates, two rainy seasons in some parts   |
+| Kitale, Kenya            | +0.97     | +35.00     | Complex Seasonal             | Other (Variable)   | Orographic and local effects cause variable onset/cessation |
+| Kalahari Desert (Botswana area) | -23.70    | +22.50     | Low Rainfall Arid            | Unimodal          | Semi-arid desert, low and sporadic rainfall              |
+| Aswan, Egypt             | +24.09    | +32.90     | Low Rainfall Arid            | Unimodal          | Desert climate, extremely low rainfall, very dry conditions |
+
+
+
 ### Rationale and Context
 
 - **Bimodal Regions:** Equatorial East African locations such as Nairobi, Kisumu, and Dar es Salaam have two distinct rainy seasons due to the seasonal migration of the Inter-Tropical Convergence Zone (ITCZ).

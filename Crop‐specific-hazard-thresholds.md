@@ -91,13 +91,13 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 
 |  No.| Crop name   |   Optimal Temp.(ºC)    |Sensitive (Temp.(ºC))| Optimal water(mm) | Sensitive (Water (mm))     |Hazards |Growth cycle|
 |-----|-------------|------------------------|---------------------|---------------|-----------------------|--------|------------|
-| 1 |Beans                |18 ºC - 30 ºC  | ≤ 8 ºC and > 30 ºC |**400 mm - 500 mm** |< 250 mm | Waterlogging|<br> Green: 60 - 90 days<br>Dry: 90 - 120 days |
+| 1 |Beans                |18 ºC - 30 ºC  | ≤ 8 ºC and > 30 ºC |**400 mm - 500 mm** |< 250 mm | Waterlogging|<br>-Green: 60 - 90 days<br>-Dry: 90 - 120 days |
 | 2 |Maize                |18 ºC - 32 ºC  | < 14 ºC and > 40 ºC |500 mm - 12 mm |< 300 |Waterlogging | 90 - 130 days|
 | 3 |Millet               |16 ºC - 32 ºC  | < 16 ºC and > 32 ºC |300 mm - 600 mm |< 150 mm |<br>-Waterlogging<br>-Erosion hazards |70 - 105 days |
 | 4 |Groundnuts (peanuts) |22 ºC - 28 ºC  | < 18 ºC and > 30 ºC |400 mm - 1100 mm |< 200 mm and > 1900 mm |Flooding |90 -140 days |
 | 5 |Sorghum              |21 ºC - 32 ºC  | < 15 ºC |400 mm - 900 mm |< 150 mm and > 1400 mm |<br>-Frost<br>-Erosion hazards |90 - 130 days |
 | 6 |Cassava              |12 ºC - 35 ºC  | < 12 ºC |1400 mm - 1800 mm |< 500 mm | <br>-Waterlogging<br>-Flooding| |
-| 7 |Rice                 |24 ºC - 36 ºC  | < 10 ºC | > 1600 mm |> 650 mm<br>(Upland rice, rainfall in 1st month) |Frost |<br>Rainfed upland rice: 90 - 150 days<br>Rainfed bunded rice: 90 - 150 days |
+| 7 |Rice                 |24 ºC - 36 ºC  | < 10 ºC | > 1600 mm |> 650 mm<br>(Upland rice, rainfall in 1st month) |Frost |<br>-Rainfed upland rice: 90 - 150 days<br>-Rainfed bunded rice: 90 - 150 days |
 
 
 

@@ -87,6 +87,19 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 | 7 |Beans                       | 16-25 | 21-26 (20-28 at germination) | 17–24|18-30 (15-20 optimum and >15 for germination) | |20-28 |
 
 
+## Summary from CropSuit
+
+|  No.| Crop name   |   Optimal Temp.(ºC)    |Sensitive (Temp.(ºC))| Optimal water(mm) | Sensitive (Water (mm))     |Hazards |Growth cycle|
+|-----|-------------|------------------------|---------------------|---------------|-----------------------|--------|------------|
+| 1 |Beans                |18 ºC - 30 ºC  | ≤ 8 ºC and > 30 ºC |**400 mm - 500 mm** |< 250 mm | Waterlogging| |
+| 2 |Maize                |18 ºC - 32 ºC  | < 14 ºC and > 40 ºC |500 mm - 12 mm |< 300 |Waterlogging | |
+| 3 |Cassava              |12 ºC - 35 ºC  | < 12 ºC |1400 mm - 1800 mm |< 500 | <br>-Waterlogging<br>-Flooding| |
+| 4 |Rice                 |24 ºC - 36 ºC  | < 10 ºC | > 1600 mm|> 650 mm<br>(Upland rice, rainfall in 1st month) |Frost | |
+| 5 |Sorghum              |21 ºC - 32 ºC |  | | | | |
+| 6 |Millet               |  |  | | | | |
+| 7 |Groundnuts (peanuts) |  |  | | | | |
+
+
 ## Livestock Heat Stress (Thermal Heat Index - THI)
 
 Thermal Heat Index (THI) is a widely used indicator to assess heat stress levels in livestock, based on temperature thresholds that impact animal health, productivity, and welfare. This section summarizes THI ranges for cattle using daily maximum temperatures and for multiple livestock species using daily mean temperatures. 

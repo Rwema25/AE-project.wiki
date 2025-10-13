@@ -33,7 +33,7 @@ The table below compares the water (mm) required (optimal) for staple crops duri
 
 - **Optimal water** refers to the range within which the crop grows best, exhibiting peak development and yield.
 
-|  No.| Crop name   |   ECOROP    |Concern| CropSuite| Paper      | |Minimum recommended for planting|
+|  No.| Crop name   |   ECOROP    |Concern| Book by: Sys, C. O., van Ranst, E., Debaveye, J., and Beernaert, F.| Paper by: Asseng S, Spänkuch D, Hernandez-Ochoa IM, Laporta J.| |Minimum recommended for planting|
 |--------------|--------------|--------------|--------------|--------------|--------------|--------------|--------------|
 | 1 |Maize                             |600-1200  | <br>500-1200(with minimum 300 mm for short-season varieties) | 500-1200 (300mm/growing season for short-season varieties)| | | |
 | 2 |Cassava                          | 1000-1500 |500-5000/year with optimal 1400-1800/year |500-5000/year with optimal 1400-1800/year | | |1-3 |
@@ -49,7 +49,7 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 
 - **Optimal temperature** refers to the range within which the crop grows best, exhibiting peak development and yield.
 
-|  No.| Crop name   |   ECOROP    |Concern| Paper | CropSuite     | |Soil temperature required for planting|
+|  No.| Crop name   |   ECOROP    |Concern| Paper by: Asseng S, Spänkuch D, Hernandez-Ochoa IM, Laporta J. | Book by: Sys, C. O., van Ranst, E., Debaveye, J., and Beernaert, F.     | |Soil temperature required for planting|
 |--------------|--------------|--------------|--------------|--------------|--------------|--------------|--------------|
 | 1 |Maize                             |18-33  | 18-32 |17–24 |18-32 | |16-18 |
 | 2 |Cassava                          |20-29 | 22-33|17–24 |12-35 | | |
@@ -60,7 +60,7 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 | 7 |Beans                       | 16-25 | 21-26 (20-28 at germination) | 17–24|18-30 (15-20 optimum and >15 for germination) | |20-28 |
 
 
-## Summary from CropSuite
+## Summary from Book by Sys, C. O., van Ranst, E., Debaveye, J., and Beernaert, F.
 
 |  No.| Crop name   |   Optimal Temp.(ºC)    |Sensitive (Temp.(ºC))| Optimal water(mm) | Sensitive (Water (mm))     |Hazards |Growth cycle|
 |-----|-------------|------------------------|---------------------|---------------|-----------------------|--------|------------|
@@ -98,8 +98,9 @@ Thermal Heat Index (THI) is a widely used indicator to assess heat stress levels
 | Pigs     | 92                    |
 | Poultry  | 92                    |
 
-##Reference:##
-1. Ecocrop
-2. Concern
-3. CropSuite
-4. Paper
+## Reference:
+1. [Ecocrop](https://gaez.fao.org/pages/ecocrop-find-plant )
+2. [Concern worldwide: Crop Weather and Climate Vulnerability Profiles](https://admin.concern.net/sites/default/files/media/migrated/crop_weather_and_climate_vulnerability_profiles_.pdf) 
+3. Sys, C. O., van Ranst, E., Debaveye, J., and Beernaert, F.: Land evaluation: Part III Crop requirements, G.A.D.C, Brussels,
+598 1993.
+4. Asseng S, Spänkuch D, Hernandez-Ochoa IM, Laporta J. The upper temperature thresholds of life. The Lancet Planetary Health. 2021;5(6):e378-e385.

@@ -62,7 +62,7 @@ This table summarizes the optimal and absolute temperature and annual rainfall r
 
 The table below compares the water (mm) required (optimal) for staple crops during the growing season and the minimum accumulated water recommended for planting
 
-|  No.| Crop name   |   ECROP    |Concern| CropSuit| Paper      | |Minimum recommended for planting|
+|  No.| Crop name   |   ECOROP    |Concern| CropSuit| Paper      | |Minimum recommended for planting|
 |--------------|--------------|--------------|--------------|--------------|--------------|--------------|--------------|
 | 1 |Maize                             |600-1200  | <br>500-1200(with minimum 300 mm for short-season varieties) | 500-1200 (300mm/growing season for short-season varieties)| | | |
 | 2 |Cassava                          | 1000-1500 |500-5000/year with optimal 1400-1800/year |500-5000/year with optimal 1400-1800/year | | |1-3 |
@@ -76,7 +76,7 @@ The table below compares the water (mm) required (optimal) for staple crops duri
 
 The table below compares the temperature (ºC) required (optimal) for staple crops during the growing season and the soil temperature recommended for planting as needed for germination.
 
-|  No.| Crop name   |   ECROP    |Concern| Paper | CropSuit     | |Soil temperature required for planting|
+|  No.| Crop name   |   ECOROP    |Concern| Paper | CropSuit     | |Soil temperature required for planting|
 |--------------|--------------|--------------|--------------|--------------|--------------|--------------|--------------|
 | 1 |Maize                             |18-33  | 18-32 |17–24 |18-32 | |16-18 |
 | 2 |Cassava                          |20-29 | 22-33|17–24 |12-35 | | |

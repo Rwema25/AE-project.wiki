@@ -760,11 +760,12 @@ Year 2024: Long rains onset = 2024-04-22, Short rains onset = 2024-09-29
 | **Very Wet Region**  | Abidjan, Cote d' Ivoire       | 5.345     | -4.024      | One of Africa’s wettest capitals, very heavy rainfall.                            |
 |                     | Kisangani, DRC          | 0.5200     | 25.2000     | Located in the Congo Basin rainforest, very high rainfall.                              |
 | **Very Dry Region**  | Timbuktu, Mali          | 16.7700    | -3.0000     | Located in the Sahara Desert region, extremely low rainfall, ideal for dry climate test. |
-|                     | Aswan, Egypt            | 24.0900    | 32.9000     | Hot desert climate with minimal precipitation.                                          |
+|                     | Aswan, Egypt            | 24.0900    | 32.9000     | Hot desert climate with minimal precipitation. |                                         
+
+# Extended list of regions and coordinates used for testing the seasonality module to identify potential challenges.
 
 | Location                 | Latitude  | Longitude  | Rainfall Regime Type         | Rainfall Pattern  | Notes                                                  |
 |--------------------------|-----------|------------|------------------------------|-------------------|--------------------------------------------------------|
-| Democratic Republic of Congo (Central) | -0.5     | +25.0      | High Rainfall Tropical       | Bimodal           | Tropical rainforest, very high rainfall (~2000 mm/year) |
 | Kigali, Rwanda           | -1.95     | +30.06     | High Rainfall Tropical       | Bimodal           | Rainforest zone with bimodal rainfall                   |
 | Kisangani, DR Congo      | +0.52     | +25.20     | High Rainfall Tropical       | Bimodal           | Equatorial rainforest climate with two rainy seasons   |
 | Kampala, Uganda          | +0.35     | +32.58     | High Rainfall Tropical       | Bimodal           | Equatorial climate with two rainy seasons               |

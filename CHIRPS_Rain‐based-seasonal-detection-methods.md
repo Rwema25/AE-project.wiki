@@ -777,9 +777,9 @@ Year 2024: Long rains onset = 2024-04-22, Short rains onset = 2024-09-29
 | Timbuktu, Mali           | +16.77    | -3.00      | Low Rainfall Arid            | Unimodal          | Sahara Desert, very low rainfall (<250 mm)               |
 | Niamey, Niger            | +13.52    | +2.12      | Low Rainfall Semi-arid       | Unimodal          | Sahelian zone, short distinct rainy season              |
 | Windhoek, Namibia        | -22.57    | +17.08     | Low Rainfall Semi-arid       | Unimodal          | Dryland with frequent droughts                           |
-| Mogadishu, Somalia       | +2.03     | +45.34     | Semi-arid / Variable         | Other (Variable)   | Dryland with variable seasonal rainfall                  |
-| Addis Ababa, Ethiopia    | +9.03     | +38.74     | Complex Seasonal             | Other (Multiple)   | Multiple onset dates, two rainy seasons in some parts   |
-| Kitale, Kenya            | +0.97     | +35.00     | Complex Seasonal             | Other (Variable)   | Orographic and local effects cause variable onset/cessation |
+| Mogadishu, Somalia       | +2.03     | +45.34     | Semi-arid / Variable         | Other    | Dryland with variable seasonal rainfall                  |
+| Addis Ababa, Ethiopia    | +9.03     | +38.74     | Complex Seasonal             | Other    | Multiple onset dates, two rainy seasons in some parts   |
+| Kitale, Kenya            | +0.97     | +35.00     | Complex Seasonal             | Other    | Orographic and local effects cause variable onset/cessation |
 | Kalahari Desert (Botswana area) | -23.70    | +22.50     | Low Rainfall Arid            | Unimodal          | Semi-arid desert, low and sporadic rainfall              |
 | Aswan, Egypt             | +24.09    | +32.90     | Low Rainfall Arid            | Unimodal          | Desert climate, extremely low rainfall, very dry conditions |
 

@@ -72,6 +72,21 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 | 6 |Cassava              |12 ºC - 35 ºC  | < 12 ºC |1400 mm - 1800 mm |< 500 mm | <br>-Waterlogging<br>-Flooding| |
 | 7 |Rice                 |24 ºC - 36 ºC  | < 10 ºC | > 1600 mm |> 650 mm<br>(Upland rice, rainfall in 1st month) |Frost |<br>-Rainfed upland rice: 90 - 150 days<br>-Rainfed bunded rice: 90 - 150 days |
 
+## Synthesised summary
+
+- **Optimal (Opt) temperature ** refers to the range within which the crop grows best, exhibiting peak development and yield.
+- **Optimal (Opt) water** refers to the range within which the crop grows best, exhibiting peak development and yield.
+- **Sensitive (Sens) limit** refers to the critical level or threshold, either too much or too little, beyond which the crop cannot survive or function properly.
+
+|  No.| Crop name   |   Opt_day_min_temp(ºC) |Opt_day_max_temp(ºC)   |Sens_min_temp(ºC)|Sens_max_temp(ºC) | Opt_min_water(mm/year) |Opt_max_water(mm/year) | Sens_min_water(mm/year) |Sens_max_water(mm/year)     |Hazards |Growth cycle|
+|-----|-------------|---------------------|---|---------------------|---|------------|-------|-----------|-----|--------|------------|
+| 1 |Beans                |18 ºC   | 30 ºC | 7 ºC  | 32 ºC | 500 mm | 2000 mm | 300 mm | 4300 mm| Waterlogging|<br>-Green: 60 - 90 days<br>-Dry: 90 - 120 days |
+| 2 |Maize                |18 ºC   | 32 ºC | 14 ºC | 40 ºC | 500 mm | 1200 mm | 400 mm | 1800 mm | Waterlogging | 90 - 130 days|
+| 3 |Millet               |16 ºC   | 32 ºC | 12 ºC | 40 ºC | 300 mm | 600 mm| < 200 mm | 1700 mm| <br>-Waterlogging<br>-Erosion hazards |70 - 105 days |
+| 4 |Groundnuts (peanuts) |22 ºC   | 28 ºC | 18 ºC | 30 ºC | 400 mm | 1100 mm | 200 mm | 1900 mm  | Flooding |90 -140 days |
+| 5 |Sorghum              |21 ºC   | 32 ºC | 8 ºC | 40 ºC | 400 mm  | 900 mm| < 150 mm | 1400 mm |<br>-Frost<br>-Erosion hazards |90 - 130 days |
+| 6 |Cassava              |20 ºC   | 29 ºC | 10 ºC | 35 ºC | 1400 mm | 1800 mm  | 500 mm | 5000 mm| <br>-Waterlogging<br>-Flooding| |
+| 7 |Rice                 |20 ºC   | 30 ºC | 10 ºC | 36 ºC| 1500 mm | 2000 mm  | 1000 mm| 4000 mm |Frost |<br>-Rainfed upland rice: 90 - 150 days<br>-Rainfed bunded rice: 90 - 150 days |
 
 
 

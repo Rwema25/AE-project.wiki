@@ -74,7 +74,7 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 
 ## Synthesised summary
 
-- **Optimal (Opt) temperature ** refers to the range within which the crop grows best, exhibiting peak development and yield.
+- **Optimal (Opt) temperature** refers to the range within which the crop grows best, exhibiting peak development and yield.
 - **Optimal (Opt) water** refers to the range within which the crop grows best, exhibiting peak development and yield.
 - **Sensitive (Sens) limit** refers to the critical level or threshold, either too much or too little, beyond which the crop cannot survive or function properly.
 

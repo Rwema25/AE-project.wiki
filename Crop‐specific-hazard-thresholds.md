@@ -114,12 +114,59 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 | Rice     |Total Precip | Moderate stress_Up | in | 2000 mm - 4000 mm|
 | Rice    |Total Precip | Severe stress_Low | < | 1000 mm|
 |Rice      |Total Precip | Severe stress_Up | > | 4000 mm|
-
-
-
-
-
-
+| Beans       |TAVG   | No stress | in  |18 ºC - 30 ºC | 
+| Beans      |TAVG | Moderate stress_Low | in | 7 ºC - 18 ºC|
+| Beans      |TAVG | Moderate stress_Up | in | 30 ºC - 32 ºC|
+| Beans      |TAVG | Severe stress_Low | < | 7 ºC|
+| Beans      |TAVG | Severe stress_Up | > | 32 ºC|
+| Maize       |TAVG  | No stress | in  |18 ºC - 32 ºC| 
+| Maize      |TAVG | Moderate stress_Low | in | 14 ºC - 18 ºC|
+| Maize      |TAVG | Moderate stress_Up | in | 32 ºC - 40 ºC|
+| Maize      |TAVG | Severe stress_Low | < | 14 ºC|
+| Maize      |TAVG | Severe stress_Up | > | 40 ºC|
+| Millet       |TAVG   | No stress | in  | 16 ºC - 32 ºC | 
+| Millet     |TAVG | Moderate stress_Low | in | 12 ºC - 16 ºC|
+| Millet     |TAVG | Moderate stress_Up | in | 32 ºC - 40 ºC|
+| Millet     |TAVG | Severe stress_Low | < | 12 ºC|
+|Millet     |TAVG | Severe stress_Up | > | 40 ºC|
+| Groundnuts (peanuts)       |TAVG   | No stress | in  | 22 ºC - 28 ºC | 
+| Groundnuts (peanuts)     |TAVG | Moderate stress_Low | in | 18 ºC - 22 ºC|
+| Groundnuts (peanuts)    |TAVG | Moderate stress_Up | in | 28 ºC - 30 ºC|
+| Groundnuts (peanuts)    |TAVG | Severe stress_Low | < | 18 ºC|
+|Groundnuts (peanuts)     |TAVG | Severe stress_Up | > | 30 ºC|
+| Sorghum       |TAVG  | No stress | in  | 21 ºC - 32 ºC | 
+| Sorghum    |TAVG | Moderate stress_Low | in | 8 ºC - 21 ºC|
+| Sorghum   |TAVG | Moderate stress_Up | in | 32 ºC - 40 ºC|
+| Sorghum    |TAVG | Severe stress_Low | < | 8 ºC|
+|Sorghum     |TAVG | Severe stress_Up | > | 40 ºC|
+| Cassava        |TAVG   | No stress | in  |20 ºC - 29 ºC | 
+| Cassava     |TAVG | Moderate stress_Low | in | 10 ºC - 20 ºC|
+| Cassava    |TAVG| Moderate stress_Up | in | 29 ºC - 35 ºC|
+| Cassava   |TAVG | Severe stress_Low | < | 10 ºC|
+|Cassava     |TAVG | Severe stress_Up | > | 35 ºC|
+| Rice         |TAVG   | No stress | in  | 20 ºC - 30 ºC | 
+| Rice     |TAVG | Moderate stress_Low | in |10 ºC - 20 ºC|
+| Rice     |TAVG | Moderate stress_Up | in | 30 ºC - 36 ºC|
+| Rice    |TAVG | Severe stress_Low | < | 10 ºC|
+|Rice      |TAVG | Severe stress_Up | > | 36 ºC|
+|Generic| NDWL0 | Moderate | in | 2 - 5|
+|Generic| NDWL0 | Moderate | in | 5 - 8|
+|Generic| NDWL0 | Moderate | > | 8|
+|Generic| NDWS | Moderate | in | 15 - 20|
+|Generic| NDWS | Moderate | in | 20 - 25|
+|Generic| NDWS | Moderate | > | 25|
+|Generic| NTx35 | Moderate | in | 10 - 20|
+|Generic| NTx35 | Moderate | in | 20 - 25|
+|Generic| NTx35 | Moderate | > | 25|
+|Generic| NTx40 | Moderate | in | 1 - 5|
+|Generic| NTx40 | Moderate | in | 5 - 10|
+|Generic| NTx40 | Moderate | > | 10|
+|Generic| TAI | Moderate | in | 40 - 60|
+|Generic| TAI | Moderate | in | 60 - 80|
+|Generic| TAI | Moderate | > | 80|
+|Generic| THI_max | Mild stress | in | 73 - 78|
+|Generic| THI_max | Moderate | in | 79 - 89|
+|Generic| THI_max | Moderate | > | 89|
 
 ## Livestock Heat Stress (Thermal Heat Index - THI)
 

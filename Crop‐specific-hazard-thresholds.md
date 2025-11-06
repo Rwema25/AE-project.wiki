@@ -75,6 +75,50 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 | 6 |Cassava              |20 ºC   | 29 ºC | 10 ºC | 35 ºC | 1400 mm | 1800 mm  | 500 mm | 5000 mm| <br>-Waterlogging<br>-Flooding| |
 | 7 |Rice                 |20 ºC   | 30 ºC | 10 ºC | 36 ºC| 1500 mm | 2000 mm  | 1000 mm| 4000 mm |Frost |<br>-Rainfed upland rice: 90 - 150 days<br>-Rainfed bunded rice: 90 - 150 days |
 
+## Hazards Table
+
+|  Crop name   |  Index_name |Description   | Direction |Threshold | 
+|-------------|-------------|-------------|-----------|----------|
+| Beans       |Total Precip   | No stress | in  |500 mm - 2000 mm | 
+| Beans      |Total Precip | Moderate stress_Low | in | 300 mm - 500 mm|
+| Beans      |Total Precip | Moderate stress_Up | in | 2000 mm - 4300 mm|
+| Beans      |Total Precip | Severe stress_Low | < | 300 mm|
+| Beans      |Total Precip | Severe stress_Up | > | 4300 mm|
+| Maize       |Total Precip   | No stress | in  |500 mm - 1200 mm | 
+| Maize      |Total Precip | Moderate stress_Low | in | 400 mm - 500 mm|
+| Maize      |Total Precip | Moderate stress_Up | in | 1200 mm - 1800 mm|
+| Maize      |Total Precip | Severe stress_Low | < | 400 mm|
+| Maize      |Total Precip | Severe stress_Up | > | 1800 mm|
+| Millet       |Total Precip   | No stress | in  | mm -  mm | 
+| Millet     |Total Precip | Moderate stress_Low | in |  mm -  mm|
+| Millet     |Total Precip | Moderate stress_Up | in |  mm -  mm|
+| Millet     |Total Precip | Severe stress_Low | < |  mm|
+|Millet     |Total Precip | Severe stress_Up | > |  mm|
+| Groundnuts (peanuts)       |Total Precip   | No stress | in  | mm -  mm | 
+| Groundnuts (peanuts)     |Total Precip | Moderate stress_Low | in |  mm -  mm|
+| Groundnuts (peanuts)    |Total Precip | Moderate stress_Up | in |  mm -  mm|
+| Groundnuts (peanuts)    |Total Precip | Severe stress_Low | < |  mm|
+|Groundnuts (peanuts)     |Total Precip | Severe stress_Up | > |  mm|
+| Sorghum       |Total Precip   | No stress | in  | mm -  mm | 
+| Sorghum    |Total Precip | Moderate stress_Low | in |  mm -  mm|
+| Sorghum   |Total Precip | Moderate stress_Up | in |  mm -  mm|
+| Sorghum    |Total Precip | Severe stress_Low | < |  mm|
+|Sorghum     |Total Precip | Severe stress_Up | > |  mm|
+| Cassava        |Total Precip   | No stress | in  | mm -  mm | 
+| Cassava     |Total Precip | Moderate stress_Low | in |  mm -  mm|
+| Cassava    |Total Precip | Moderate stress_Up | in |  mm -  mm|
+| Cassava   |Total Precip | Severe stress_Low | < |  mm|
+|Cassava     |Total Precip | Severe stress_Up | > |  mm|
+| Rice         |Total Precip   | No stress | in  | mm -  mm | 
+| Rice     |Total Precip | Moderate stress_Low | in |  mm -  mm|
+| Rice     |Total Precip | Moderate stress_Up | in |  mm -  mm|
+| Rice    |Total Precip | Severe stress_Low | < |  mm|
+|Rice      |Total Precip | Severe stress_Up | > |  mm|
+
+
+
+
+
 
 
 ## Livestock Heat Stress (Thermal Heat Index - THI)

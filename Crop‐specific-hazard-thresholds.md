@@ -89,31 +89,31 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 | Maize      |Total Precip | Moderate stress_Up | in | 1200 mm - 1800 mm|
 | Maize      |Total Precip | Severe stress_Low | < | 400 mm|
 | Maize      |Total Precip | Severe stress_Up | > | 1800 mm|
-| Millet       |Total Precip   | No stress | in  | mm -  mm | 
-| Millet     |Total Precip | Moderate stress_Low | in |  mm -  mm|
-| Millet     |Total Precip | Moderate stress_Up | in |  mm -  mm|
-| Millet     |Total Precip | Severe stress_Low | < |  mm|
-|Millet     |Total Precip | Severe stress_Up | > |  mm|
-| Groundnuts (peanuts)       |Total Precip   | No stress | in  | mm -  mm | 
-| Groundnuts (peanuts)     |Total Precip | Moderate stress_Low | in |  mm -  mm|
-| Groundnuts (peanuts)    |Total Precip | Moderate stress_Up | in |  mm -  mm|
-| Groundnuts (peanuts)    |Total Precip | Severe stress_Low | < |  mm|
-|Groundnuts (peanuts)     |Total Precip | Severe stress_Up | > |  mm|
-| Sorghum       |Total Precip   | No stress | in  | mm -  mm | 
-| Sorghum    |Total Precip | Moderate stress_Low | in |  mm -  mm|
-| Sorghum   |Total Precip | Moderate stress_Up | in |  mm -  mm|
-| Sorghum    |Total Precip | Severe stress_Low | < |  mm|
-|Sorghum     |Total Precip | Severe stress_Up | > |  mm|
-| Cassava        |Total Precip   | No stress | in  | mm -  mm | 
-| Cassava     |Total Precip | Moderate stress_Low | in |  mm -  mm|
-| Cassava    |Total Precip | Moderate stress_Up | in |  mm -  mm|
-| Cassava   |Total Precip | Severe stress_Low | < |  mm|
-|Cassava     |Total Precip | Severe stress_Up | > |  mm|
-| Rice         |Total Precip   | No stress | in  | mm -  mm | 
-| Rice     |Total Precip | Moderate stress_Low | in |  mm -  mm|
-| Rice     |Total Precip | Moderate stress_Up | in |  mm -  mm|
-| Rice    |Total Precip | Severe stress_Low | < |  mm|
-|Rice      |Total Precip | Severe stress_Up | > |  mm|
+| Millet       |Total Precip   | No stress | in  | 300 mm - 600 mm | 
+| Millet     |Total Precip | Moderate stress_Low | in | 200 mm - 300 mm|
+| Millet     |Total Precip | Moderate stress_Up | in | 600 mm - 1700 mm|
+| Millet     |Total Precip | Severe stress_Low | < | 200 mm|
+|Millet     |Total Precip | Severe stress_Up | > | 1700 mm|
+| Groundnuts (peanuts)       |Total Precip   | No stress | in  | 400 mm - 1100 mm | 
+| Groundnuts (peanuts)     |Total Precip | Moderate stress_Low | in | 200 mm - 400 mm|
+| Groundnuts (peanuts)    |Total Precip | Moderate stress_Up | in | 1100 mm - 1900 mm|
+| Groundnuts (peanuts)    |Total Precip | Severe stress_Low | < | 200 mm|
+|Groundnuts (peanuts)     |Total Precip | Severe stress_Up | > | 1900 mm|
+| Sorghum       |Total Precip   | No stress | in  | 400 mm - 900 mm | 
+| Sorghum    |Total Precip | Moderate stress_Low | in | 150 mm - 400 mm|
+| Sorghum   |Total Precip | Moderate stress_Up | in | 900 mm - 1400 mm|
+| Sorghum    |Total Precip | Severe stress_Low | < | 150 mm|
+|Sorghum     |Total Precip | Severe stress_Up | > | 1400 mm|
+| Cassava        |Total Precip   | No stress | in  |1400 mm - 1800 mm | 
+| Cassava     |Total Precip | Moderate stress_Low | in | 500 mm - 1400 mm|
+| Cassava    |Total Precip | Moderate stress_Up | in | 1800 mm - 5000 mm|
+| Cassava   |Total Precip | Severe stress_Low | < | 500 mm|
+|Cassava     |Total Precip | Severe stress_Up | > | 5000 mm|
+| Rice         |Total Precip   | No stress | in  | 1500 mm - 2000 mm | 
+| Rice     |Total Precip | Moderate stress_Low | in |1000  mm - 1500 mm|
+| Rice     |Total Precip | Moderate stress_Up | in | 2000 mm - 4000 mm|
+| Rice    |Total Precip | Severe stress_Low | < | 1000 mm|
+|Rice      |Total Precip | Severe stress_Up | > | 4000 mm|
 
 
 

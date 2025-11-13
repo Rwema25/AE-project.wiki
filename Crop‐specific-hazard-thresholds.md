@@ -79,55 +79,55 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 
 |  Crop name   |  Index_name |Description   | Direction |Threshold | Boundary|
 |-------------|-------------|-------------|-----------|----------|-----------|
-| Beans       |Total Precip   | No stress | in  |500 mm - 2000 mm | 
-| Beans      |Total Precip | Moderate | in | 400 mm - 500 mm| Lower |
-| Beans      |Total Precip | Severe | in | 300 mm - 400 mm| Lower |
-| Beans      |Total Precip | Extreme | < | 300 mm| Lower|
-| Beans      |Total Precip | Moderate | in | 2000 mm - 3150 mm| Upper |
-| Beans      |Total Precip | Severe  | in | 3150 mm - 4300 mm| Upper |
-| Beans      |Total Precip | Extreme | > | 4300 mm| Upper |
-| Maize       |Total Precip   | No stress | in  |600 mm - 1200 mm | 
-| Maize      |Total Precip | Moderate | in | 500 mm - 600 mm| Lower|
-| Maize      |Total Precip | Severe | in | 400 mm - 500 mm| Lower|
-| Maize      |Total Precip | Extreme | < | 400 mm| Lower|
-| Maize      |Total Precip | Moderate | in | 1200 mm - 1500 mm| Upper|
-| Maize      |Total Precip | Severe  | in | 1500 mm - 1800 mm| Upper|
-| Maize      |Total Precip | Extreme | > | 1800 mm| Upper|
-| Millet       |Total Precip   | No stress | in  | 400 mm - 900 mm | 
-| Millet     |Total Precip | Moderate  | in | 300 mm - 400 mm| Lower|
-| Millet     |Total Precip | Severe | in | 200 mm - 300 mm| Lower|
-| Millet     |Total Precip | Extreme | < | 200 mm| Lower|
-| Millet     |Total Precip | Moderate | in | 900 mm - 1300 mm| Upper|
-| Millet     |Total Precip | Severe  | in | 1300 mm - 1700 mm| Upper|
-| Millet     |Total Precip | Extreme | > | 1700 mm| Upper|
-| Groundnuts (peanuts)       |Total Precip   | No stress | in  | 600 mm - 1500 mm | 
-| Groundnuts (peanuts)     |Total Precip | Moderate  | in | 500 mm - 600 mm| Lower|
-| Groundnuts (peanuts)    |Total Precip | Severe | in | 400 mm - 500 mm| Lower|
-| Groundnuts (peanuts)    |Total Precip | Extreme | < | 400 mm| Lower|
-|Groundnuts (peanuts)     |Total Precip | Moderate | in | 1500 mm - 2750 mm| Upper|
-|Groundnuts (peanuts)     |Total Precip | Severe | in | 2750 mm - 4000 mm| Upper|
-|Groundnuts (peanuts)     |Total Precip | Extreme | > | 4000 mm| Upper|
-| Sorghum       |Total Precip   | No stress | in  | 500 mm - 1000 mm | 
-| Sorghum    |Total Precip | Moderate | in | 400 mm - 500 mm| Lower|
-| Sorghum   |Total Precip | Severe | in | 300 mm - 400 mm| Lower|
-| Sorghum    |Total Precip | Extreme | < | 300 mm| Lower|
-|Sorghum     |Total Precip | Moderate | in | 1000 mm - 2000 mm| Upper|
-|Sorghum     |Total Precip | Severe | in | 2000 mm - 3000 mm| Upper|
-|Sorghum     |Total Precip | Extreme | > | 3000 mm| Upper |
-| Cassava        |Total Precip   | No stress | in  |1000 mm - 1500 mm | 
-| Cassava     |Total Precip | Moderate  | in | 750 mm - 1000 mm| Lower|
-| Cassava    |Total Precip | Severe | in | 500 mm - 750 mm| Lower|
-| Cassava   |Total Precip | Extreme | < | 500 mm| Lower|
-|Cassava     |Total Precip | Moderate | in | 1500 mm - 3250 mm| Upper|
-|Cassava     |Total Precip | Severe  | in | 3250 mm - 5000 mm| Upper|
-|Cassava     |Total Precip | Extreme | > | 5000 mm| Upper|
-| Rice         |Total Precip   | No stress | in  | 1500 mm - 2000 mm | 
-| Rice     |Total Precip | Moderate  | in |1250  mm - 1500 mm| Lower|
-| Rice     |Total Precip | Severe | in | 1000 mm - 1250 mm| Lower|
-| Rice    |Total Precip | Extreme| < | 1000 mm| Lower|
-|Rice      |Total Precip | Moderate | in | 2000 mm - 3000 mm| Upper|
-|Rice      |Total Precip | Severe  | in | 3000 mm - 4000 mm| Upper|
-|Rice      |Total Precip | Extreme | > | 4000 mm| Upper|
+| Beans       |Total_precipitation   | No stress | in  |500 mm - 2000 mm | 
+| Beans      |Total_precipitation  | Moderate | in | 400 mm - 500 mm| Lower |
+| Beans      |Total_precipitation  | Severe | in | 300 mm - 400 mm| Lower |
+| Beans      |Total_precipitation  | Extreme | < | 300 mm| Lower|
+| Beans      |Total_precipitation  | Moderate | in | 2000 mm - 3150 mm| Upper |
+| Beans      |Total_precipitation  | Severe  | in | 3150 mm - 4300 mm| Upper |
+| Beans      |Total_precipitation  | Extreme | > | 4300 mm| Upper |
+| Maize      |Total_precipitation  | No stress | in  |600 mm - 1200 mm | 
+| Maize      |Total_precipitation  | Moderate | in | 500 mm - 600 mm| Lower|
+| Maize      |Total_precipitation  | Severe | in | 400 mm - 500 mm| Lower|
+| Maize      |Total_precipitation  | Extreme | < | 400 mm| Lower|
+| Maize      |Total_precipitation  | Moderate | in | 1200 mm - 1500 mm| Upper|
+| Maize      |Total_precipitation  | Severe  | in | 1500 mm - 1800 mm| Upper|
+| Maize      |Total_precipitation  | Extreme | > | 1800 mm| Upper|
+| Millet     |Total_precipitation    | No stress | in  | 400 mm - 900 mm | 
+| Millet     |Total_precipitation  | Moderate  | in | 300 mm - 400 mm| Lower|
+| Millet     |Total_precipitation  | Severe | in | 200 mm - 300 mm| Lower|
+| Millet     |Total_precipitation  | Extreme | < | 200 mm| Lower|
+| Millet     |Total_precipitation  | Moderate | in | 900 mm - 1300 mm| Upper|
+| Millet     |Total_precipitation  | Severe  | in | 1300 mm - 1700 mm| Upper|
+| Millet     |Total_precipitation  | Extreme | > | 1700 mm| Upper|
+| Groundnuts (peanuts)       |Total_precipitation    | No stress | in  | 600 mm - 1500 mm | 
+| Groundnuts (peanuts)     |Total_precipitation  | Moderate  | in | 500 mm - 600 mm| Lower|
+| Groundnuts (peanuts)    |Total_precipitation  | Severe | in | 400 mm - 500 mm| Lower|
+| Groundnuts (peanuts)    |Total_precipitation  | Extreme | < | 400 mm| Lower|
+|Groundnuts (peanuts)     |Total_precipitation  | Moderate | in | 1500 mm - 2750 mm| Upper|
+|Groundnuts (peanuts)     |Total_precipitation  | Severe | in | 2750 mm - 4000 mm| Upper|
+|Groundnuts (peanuts)     |Total_precipitation  | Extreme | > | 4000 mm| Upper|
+| Sorghum       |Total_precipitation    | No stress | in  | 500 mm - 1000 mm | 
+| Sorghum    |Total_precipitation  | Moderate | in | 400 mm - 500 mm| Lower|
+| Sorghum   |Total_precipitation  | Severe | in | 300 mm - 400 mm| Lower|
+| Sorghum    |Total_precipitation  | Extreme | < | 300 mm| Lower|
+|Sorghum     |Total_precipitation | Moderate | in | 1000 mm - 2000 mm| Upper|
+|Sorghum     |Total_precipitation  | Severe | in | 2000 mm - 3000 mm| Upper|
+|Sorghum     |Total_precipitation  | Extreme | > | 3000 mm| Upper |
+| Cassava        |Total_precipitation    | No stress | in  |1000 mm - 1500 mm | 
+| Cassava     |Total_precipitation  | Moderate  | in | 750 mm - 1000 mm| Lower|
+| Cassava    |Total_precipitation  | Severe | in | 500 mm - 750 mm| Lower|
+| Cassava   |Total_precipitation  | Extreme | < | 500 mm| Lower|
+|Cassava     |Total_precipitation | Moderate | in | 1500 mm - 3250 mm| Upper|
+|Cassava     |Total_precipitation  | Severe  | in | 3250 mm - 5000 mm| Upper|
+|Cassava     |Total_precipitation  | Extreme | > | 5000 mm| Upper|
+| Rice         |Total_precipitation    | No stress | in  | 1500 mm - 2000 mm | 
+| Rice     |Total_precipitation  | Moderate  | in |1250  mm - 1500 mm| Lower|
+| Rice     |Total_precipitation  | Severe | in | 1000 mm - 1250 mm| Lower|
+| Rice    |Total_precipitation  | Extreme| < | 1000 mm| Lower|
+|Rice      |Total_precipitation  | Moderate | in | 2000 mm - 3000 mm| Upper|
+|Rice      |Total_precipitation  | Severe  | in | 3000 mm - 4000 mm| Upper|
+|Rice      |Total_precipitation  | Extreme | > | 4000 mm| Upper|
 | Beans       |TAVG   | No stress | in  |16 ºC - 32 ºC |  |
 | Beans      |TAVG | Moderate  | in | 11.5 ºC - 16 ºC| Lower |
 | Beans      |TAVG | Severe | in | 7 ºC - 11.5 ºC| Lower |

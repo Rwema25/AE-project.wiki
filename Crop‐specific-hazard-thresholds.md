@@ -79,98 +79,98 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 
 |  Crop name   |  Index_name |Description   | Direction |Threshold | Boundary|
 |-------------|-------------|-------------|-----------|----------|-----------|
-| Beans       |Total_precipitation   | No stress | in  |500 mm - 2000 mm | 
+| Beans       |Total_precipitation   | Optimal | in  |500 mm - 2000 mm | 
 | Beans      |Total_precipitation  | Moderate | in | 400 mm - 500 mm| Lower |
 | Beans      |Total_precipitation  | Severe | in | 300 mm - 400 mm| Lower |
 | Beans      |Total_precipitation  | Extreme | < | 300 mm| Lower|
 | Beans      |Total_precipitation  | Moderate | in | 2000 mm - 3150 mm| Upper |
 | Beans      |Total_precipitation  | Severe  | in | 3150 mm - 4300 mm| Upper |
 | Beans      |Total_precipitation  | Extreme | > | 4300 mm| Upper |
-| Maize      |Total_precipitation  | No stress | in  |600 mm - 1200 mm | 
+| Maize      |Total_precipitation  | Optimal | in  |600 mm - 1200 mm | 
 | Maize      |Total_precipitation  | Moderate | in | 500 mm - 600 mm| Lower|
 | Maize      |Total_precipitation  | Severe | in | 400 mm - 500 mm| Lower|
 | Maize      |Total_precipitation  | Extreme | < | 400 mm| Lower|
 | Maize      |Total_precipitation  | Moderate | in | 1200 mm - 1500 mm| Upper|
 | Maize      |Total_precipitation  | Severe  | in | 1500 mm - 1800 mm| Upper|
 | Maize      |Total_precipitation  | Extreme | > | 1800 mm| Upper|
-| Millet     |Total_precipitation    | No stress | in  | 400 mm - 900 mm | 
+| Millet     |Total_precipitation  | Optimal | in  | 400 mm - 900 mm | 
 | Millet     |Total_precipitation  | Moderate  | in | 300 mm - 400 mm| Lower|
 | Millet     |Total_precipitation  | Severe | in | 200 mm - 300 mm| Lower|
 | Millet     |Total_precipitation  | Extreme | < | 200 mm| Lower|
 | Millet     |Total_precipitation  | Moderate | in | 900 mm - 1300 mm| Upper|
 | Millet     |Total_precipitation  | Severe  | in | 1300 mm - 1700 mm| Upper|
 | Millet     |Total_precipitation  | Extreme | > | 1700 mm| Upper|
-| Groundnuts (peanuts)       |Total_precipitation    | No stress | in  | 600 mm - 1500 mm | 
+| Groundnuts (peanuts)       |Total_precipitation    | Optimal | in  | 600 mm - 1500 mm | 
 | Groundnuts (peanuts)     |Total_precipitation  | Moderate  | in | 500 mm - 600 mm| Lower|
 | Groundnuts (peanuts)    |Total_precipitation  | Severe | in | 400 mm - 500 mm| Lower|
 | Groundnuts (peanuts)    |Total_precipitation  | Extreme | < | 400 mm| Lower|
 |Groundnuts (peanuts)     |Total_precipitation  | Moderate | in | 1500 mm - 2750 mm| Upper|
 |Groundnuts (peanuts)     |Total_precipitation  | Severe | in | 2750 mm - 4000 mm| Upper|
 |Groundnuts (peanuts)     |Total_precipitation  | Extreme | > | 4000 mm| Upper|
-| Sorghum       |Total_precipitation    | No stress | in  | 500 mm - 1000 mm | 
+| Sorghum       |Total_precipitation    | Optimal | in  | 500 mm - 1000 mm | 
 | Sorghum    |Total_precipitation  | Moderate | in | 400 mm - 500 mm| Lower|
 | Sorghum   |Total_precipitation  | Severe | in | 300 mm - 400 mm| Lower|
 | Sorghum    |Total_precipitation  | Extreme | < | 300 mm| Lower|
 |Sorghum     |Total_precipitation | Moderate | in | 1000 mm - 2000 mm| Upper|
 |Sorghum     |Total_precipitation  | Severe | in | 2000 mm - 3000 mm| Upper|
 |Sorghum     |Total_precipitation  | Extreme | > | 3000 mm| Upper |
-| Cassava        |Total_precipitation    | No stress | in  |1000 mm - 1500 mm | 
+| Cassava        |Total_precipitation    | Optimal | in  |1000 mm - 1500 mm | 
 | Cassava     |Total_precipitation  | Moderate  | in | 750 mm - 1000 mm| Lower|
 | Cassava    |Total_precipitation  | Severe | in | 500 mm - 750 mm| Lower|
 | Cassava   |Total_precipitation  | Extreme | < | 500 mm| Lower|
 |Cassava     |Total_precipitation | Moderate | in | 1500 mm - 3250 mm| Upper|
 |Cassava     |Total_precipitation  | Severe  | in | 3250 mm - 5000 mm| Upper|
 |Cassava     |Total_precipitation  | Extreme | > | 5000 mm| Upper|
-| Rice         |Total_precipitation    | No stress | in  | 1500 mm - 2000 mm | 
+| Rice         |Total_precipitation    | Optimal | in  | 1500 mm - 2000 mm | 
 | Rice     |Total_precipitation  | Moderate  | in |1250  mm - 1500 mm| Lower|
 | Rice     |Total_precipitation  | Severe | in | 1000 mm - 1250 mm| Lower|
 | Rice    |Total_precipitation  | Extreme| < | 1000 mm| Lower|
 |Rice      |Total_precipitation  | Moderate | in | 2000 mm - 3000 mm| Upper|
 |Rice      |Total_precipitation  | Severe  | in | 3000 mm - 4000 mm| Upper|
 |Rice      |Total_precipitation  | Extreme | > | 4000 mm| Upper|
-| Beans       |TAVG   | No stress | in  |16 ºC - 32 ºC |  |
+| Beans       |TAVG   | Optimal | in  |16 ºC - 32 ºC |  |
 | Beans      |TAVG | Moderate  | in | 11.5 ºC - 16 ºC| Lower |
 | Beans      |TAVG | Severe | in | 7 ºC - 11.5 ºC| Lower |
 | Beans      |TAVG | Extreme | < | 7 ºC|Lower |
 | Beans      |TAVG | Moderate | in | 25 ºC - 28.5 ºC| Upper |
 | Beans      |TAVG | Severe | in | 28.5 ºC - 32 ºC| Upper |
 | Beans      |TAVG | Extreme | > | 32 ºC| Upper |
-| Maize       |TAVG  | No stress | in  |18 ºC - 32 ºC| |
+| Maize       |TAVG  | Optimal | in  |18 ºC - 32 ºC| |
 | Maize       |TAVG |Moderate | in | 16 ºC - 18 ºC | Lower|
 | Maize      |TAVG | Severe | in | 14 ºC - 16 ºC| Lower|
 | Maize      |TAVG | Extreme | < | 14 ºC| Lower|
 | Maize      |TAVG | Moderate | in | 32 ºC - 36 ºC| Upper|
 | Maize       |TAVG | Severe   | in | 36 ºC - 40 ºC| Upper|
 | Maize      |TAVG | Extreme | > | 40 ºC| Upper |
-| Millet       |TAVG   | No stress | in  | 25 ºC - 35 ºC | |
+| Millet       |TAVG   | Optimal | in  | 25 ºC - 35 ºC | |
 | Millet     |TAVG | Moderate | in | 18.5 ºC - 25 ºC| Lower|
 | Millet     |TAVG | Severe | in | 12 ºC - 18.5 ºC| Lower |
 | Millet     |TAVG | Extreme | < | 12 ºC| Lower|
 |Millet     |TAVG | Moderate | in | 35 ºC - 37.5 ºC| Upper|
 |Millet     |TAVG | Severe  | in | 37.5 ºC - 40 ºC| Upper|
 |Millet     |TAVG | Extreme | > | 40 ºC| Upper |
-| Groundnuts (peanuts)       |TAVG   | No stress | in  | 22 ºC - 32 ºC | 
+| Groundnuts (peanuts)       |TAVG   | Optimal | in  | 22 ºC - 32 ºC | 
 | Groundnuts (peanuts)     |TAVG | Moderate | in | 16 ºC - 22 ºC| Lower|
 | Groundnuts (peanuts)    |TAVG | Severe | in | 10 ºC - 16 ºC| Lower|
 | Groundnuts (peanuts)    |TAVG | Extreme | < | 10 ºC| Lower|
 |Groundnuts (peanuts)     |TAVG | Moderate | in | 32 ºC - 38.5 ºC| Upper |
 |Groundnuts (peanuts)     |TAVG | Severe  | in | 38.5 ºC - 45 ºC| Upper |
 |Groundnuts (peanuts)     |TAVG | Extreme | > | 45 ºC| Upper |
-| Sorghum       |TAVG  | No stress | in  | 22 ºC - 35 ºC | 
+| Sorghum       |TAVG  | Optimal | in  | 22 ºC - 35 ºC | 
 | Sorghum    |TAVG | Moderate | in | 15 ºC - 22 ºC| Lower|
 | Sorghum   |TAVG | Severe | in | 8 ºC - 15 ºC| Lower|
 | Sorghum    |TAVG | Extreme | < | 8 ºC| Lower|
 | Sorghum     |TAVG | Moderate | in | 35 ºC - 37.5 ºC| Upper |
 | Sorghum     |TAVG | Severe  | in | 37.5 ºC - 40 ºC| Upper |
 | Sorghum     |TAVG | Extreme| > | 40 ºC| Upper |
-| Cassava        |TAVG   | No stress | in  |20 ºC - 29 ºC | 
+| Cassava        |TAVG   | Optimal | in  |20 ºC - 29 ºC | 
 | Cassava     |TAVG | Moderate  | in | 15 ºC - 20 ºC| Lower |
 | Cassava    |TAVG| Severe | in | 10 ºC - 15 ºC| Lower|
 | Cassava   |TAVG | Extreme | < | 10 ºC| Lower|
 | Cassava     |TAVG | Moderate | in | 29 ºC - 32 ºC| Upper|
 | Cassava     |TAVG | Severe | in | 32 ºC - 35 ºC| Upper |
 | Cassava     |TAVG | Extreme | > | 35 ºC| Upper |
-| Rice         |TAVG   | No stress | in  | 20 ºC - 30 ºC | 
+| Rice         |TAVG   | Optimal | in  | 20 ºC - 30 ºC | 
 | Rice     |TAVG | Moderate | in |15 ºC - 20 ºC| LOwer |
 | Rice     |TAVG | Severe | in | 10 ºC - 15 ºC| Lower |
 | Rice    |TAVG | Extreme | < | 10 ºC| Lower |

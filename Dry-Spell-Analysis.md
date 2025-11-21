@@ -52,3 +52,7 @@
 |   |    |    |   |   |   |
 |   |    |    |   |   |   |
 |   |    |    |   |   |   |
+
+### A flow diagram
+
+![alt](https://github.com/Rwema25/AE-project/blob/main/wiki_images/Dry_Spell.drawio.png)

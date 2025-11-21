@@ -171,7 +171,7 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 | Cassava     |TAVG | Severe | in | 32 ºC - 35 ºC| Upper |
 | Cassava     |TAVG | Extreme | > | 35 ºC| Upper |
 | Rice         |TAVG   | Optimal | in  | 20 ºC - 30 ºC | 
-| Rice     |TAVG | Moderate | in |15 ºC - 20 ºC| LOwer |
+| Rice     |TAVG | Moderate | in |15 ºC - 20 ºC| Lower |
 | Rice     |TAVG | Severe | in | 10 ºC - 15 ºC| Lower |
 | Rice    |TAVG | Extreme | < | 10 ºC| Lower |
 | Rice      |TAVG | Moderate | in | 30 ºC - 33 ºC| Upper
@@ -195,6 +195,23 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 |Generic| THI_max | Moderate | in | 73 - 78|
 |Generic| THI_max | Severe | in | 79 - 89|
 |Generic| THI_max | Extreme | > | 89|
+
+## TAVG
+|Year| Variable| Season_average_value | NTAVG_m (1 day)|NTAVG_m episode (≥ 2 days)| Maximum episode length NTAVG_m| Mean episode length NTAVG_m | NTAVG_s (1 day)|NTAVG_s episode (≥ 2 days)| Maximum episode length NTAVG_s| Mean episode length NTAVG_s | NTAVG_e (1 day)|NTAVG_e episode (≥ 2 days)| Maximum episode length NTAVG_e| Mean episode length NTAVG_e | 
+|----------|------------|------------|--------------|---------------|----------------|------|-----|-----|-----|----|----|-----|----|----|
+| 1991  |  TAVG  |    |   |   |   |  |   |    |    |   |   |   |  |  |
+|  1992 |  TAVG    |    |   |   |   |  |   |    |    |   |   |   |  |  |
+|  1993 | TAVG     |    |   |   |   |  |   |    |    |   |   |   |  |  |
+| .  |  TAVG    |    |   |   |   |  |   |    |    |   |   |   |  |  |
+| .  |  TAVG    |    |   |   |   |  |   |    |    |   |   |   |  |  |
+| .  | TAVG     |    |   |   |   |  |   |    |    |   |   |   |  |  |
+| .  |  TAVG    |    |   |   |   |  |   |    |    |   |   |   |  |  |
+|  . | TAVG     |    |   |   |   |  |   |    |    |   |   |   |  |  |
+| .  |  TAVG    |    |   |   |   |  |   |    |    |   |   |   |  |  |
+|  . | TAVG     |    |   |   |   |  |   |    |    |   |   |   |  |  |
+| .  |  TAVG    |    |   |   |   |  |   |    |    |   |   |   |  |  |
+| .  |  TAVG    |    |   |   |   |  |   |    |    |   |   |   |  |  |
+| 2020  | TAVG     |    |   |   |   |  |   |    |    |   |   |   |  |  |
 
 ## Livestock Heat Stress (Thermal Heat Index - THI)
 

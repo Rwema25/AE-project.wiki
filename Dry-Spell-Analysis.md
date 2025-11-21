@@ -33,7 +33,7 @@
 |Maximum dry spell length | Longest dry spell (in days) in each year within the rainy season |
 |Mean dry spell length | Average length of all dry spells in each year within the rainy season|
 |Total dry days/year | Total number of days classified as dry in each year within the rainy season|
-|Frequency distribution | Distribution of dry spell lengths (e.g., 5–10 days, 11–15 days, etc.)|
+|Frequency distribution | Distribution of dry spell lengths (e.g., 7–10 days, 11–15 days, etc.)|
 
 ### 5. Present Results: Table
 

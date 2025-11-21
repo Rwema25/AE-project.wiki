@@ -7,6 +7,9 @@
 ### 2. Define Dry Spell Threshold
 <br>•	A dry spell is typically defined as a sequence of consecutive days with rainfall below a threshold. The threshold we used is:
 <br>o	1.0 mm/day (widely used for agricultural dry spells)
+<br>o   7 consecutive dry days (often used in agricultural and climate studies)
+
+<br>o  **Adopted definition:** The dry spell was defined as a period of at least 7 consecutive days with daily rainfall below 1.0 mm. 
 
 ### 3. Identify Dry Spells
 <br>•	For each year, scan the daily rainfall data within the rainy season.
@@ -56,3 +59,12 @@
 ### A flow diagram
 
 ![alt](https://github.com/Rwema25/AE-project/blob/main/wiki_images/Dry_Spell.drawio.png)
+
+### Reference
+1. G.S. Pratyusha Kranthi, K.V. Rao, K. Padmakumari. Dryspell analysis using gridded rainfall data for Telangana. Agriculture Association of Textile Chemical and Critical Reviews Journal (2024) 71-75.
+2.  J. Barrona, J. Rockströmb, F. Gichukic, N. Hatibud. Dry spell analysis and maize yields for two semi-arid locations in East Africa. Agricultural and Forest Meteorology 117 (2003) 23–37.
+3. R. D. Stern, M. D. Dennett, I. C. Dale. Analysing daily rainfall measurements to give agronomically useful results. II A modelling approach. Expl Agric. (1982), volume 18, pp. 237-253.
+4. R. D. Stern, M. D. Dennett, I. C. Dale. Analysing daily rainfall measurements to give agronomically useful results. I Direct methods. Expl Agric. (1982), volume 18, pp. 223-236.
+5. [Caribbean Regional Climate Center. Dry spells outlook](https://rcc.cimh.edu.bb/dry-spells-outlook-experimental/)
+
+

@@ -195,7 +195,9 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 |Generic| THI_max | Moderate | in | 73 - 78|
 |Generic| THI_max | Severe | in | 79 - 89|
 |Generic| THI_max | Extreme | > | 89|
-
+|Generic| NDD | Moderate | in | 15 - 20|
+|Generic| NDD | Severe | in | 20 - 25|
+|Generic| NDD | Extreme | > | 25|
 ## TAVG
 |Year| Variable| Season_average_value | NTAVG_m (1 day)|NTAVG_m episode (≥ 2 days)| Maximum episode length NTAVG_m| Mean episode length NTAVG_m | NTAVG_s (1 day)|NTAVG_s episode (≥ 2 days)| Maximum episode length NTAVG_s| Mean episode length NTAVG_s | NTAVG_e (1 day)|NTAVG_e episode (≥ 2 days)| Maximum episode length NTAVG_e| Mean episode length NTAVG_e | 
 |----------|------------|------------|--------------|---------------|----------------|------|-----|-----|-----|----|----|-----|----|----|

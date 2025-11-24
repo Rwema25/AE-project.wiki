@@ -19,12 +19,12 @@
 ### 4. Calculate Dry Spell Statistics
 <br>**•	For each year, compute:**
 <br>o	Number of dry spells
-<br>o	Maximum dry spell length
+<br>o	Maximum sequence of dry spell 
 <br>o	Mean dry spell length
 <br>o	Total number of dry days
 <br>**•	For the entire period (1991–2020), compute:**
 <br>o	Average number of dry spells per year
-<br>o	Average maximum dry spell length
+<br>o	Average maximum sequence of dry spell
 <br>o	Average mean dry spell length
 <br>o	Frequency distribution of dry spell lengths
 
@@ -33,14 +33,14 @@
 |Indicator| Description|
 |----------|------------|
 |Number of dry spells/year | Total number of dry spells identified in each year within the rainy season|
-|Maximum dry spell length | Longest dry spell (in days) in each year within the rainy season |
+|Maximum sequence of dry spell | Longest dry spell (in days) in each year within the rainy season |
 |Mean dry spell length | Average length of all dry spells in each year within the rainy season|
 |Total dry days/year | Total number of days classified as dry in each year within the rainy season|
 |Frequency distribution | Distribution of dry spell lengths (e.g., 7–10 days, 11–15 days, etc.)|
 
 ### 5. Present Results: Table
 
-|Year| Spell length (days)| Number of dry spells/year| Maximum dry spell length| Mean dry spell length | Total dry days/year|
+|Year| Spell length (days)| Number of dry spells/year| Maximum sequence of dry spell| Mean dry spell length | Total dry days/year|
 |----------|------------|------------|--------------|---------------|-----------------|
 |   |    |    |   |   |   |
 |   |    |    |   |   |   |
@@ -58,7 +58,7 @@
 
 ### A flow diagram
 
-![alt](https://github.com/Rwema25/AE-project/blob/main/wiki_images/Dry_Spell.drawio.png)
+![alt](https://github.com/Rwema25/AE-project/blob/main/wiki_images/Dry_Spell1.drawio.png)
 
 ### Reference
 1. G.S. Pratyusha Kranthi, K.V. Rao, K. Padmakumari. Dryspell analysis using gridded rainfall data for Telangana. Agriculture Association of Textile Chemical and Critical Reviews Journal (2024) 71-75.

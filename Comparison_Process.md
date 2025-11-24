@@ -13,3 +13,7 @@ These flow diagrams visually represent the comparison methodologies: one illustr
 
 ## Summary 3
 ![alt](https://github.com/Rwema25/AE-project/blob/main/wiki_images/Summary_21_11_2025_Diagram.drawio.png)
+
+## Summary 4
+
+![alt](https://github.com/Rwema25/AE-project/blob/main/wiki_images/Summary_Diagram24_11_2025.drawio.png)

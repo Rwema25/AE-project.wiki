@@ -547,7 +547,7 @@ import datetime
 ee.Initialize()
 
 # Load AgERA5 daily dataset and select the precipitation band
-agera5 = ee.ImageCollection('projects/climate-engine-pro/assets/ce-ag-era5/daily').select('Precipitation_Flux')
+agera5 = ee.ImageCollection('projects/climate-engine-pro/assets/ce-ag-era5-v2/daily').select('Precipitation_Flux')
 
 # Define Nairobi point geometry (longitude, latitude)
 nairobi = ee.Geometry.Point(36.817223, -1.286389)

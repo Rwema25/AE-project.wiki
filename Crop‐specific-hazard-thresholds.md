@@ -258,6 +258,82 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 | Lentil| NTx29| Severe| >| 14|
 | Lentil| NTx29| Extreme| >| 21|
 | Lentil| NTx29| Longest_ep_NTx29| ≥ | 2|
+| Barley| NTx30| Moderate| >| 7|
+| Barley| NTx30| Severe| >| 14|
+| Barley| NTx30| Extreme| >| 21|
+| Barley| NTx30| Longest_ep_NTx30| ≥ | 2|
+| Potato| NTx30| Moderate| >| 1|
+| Potato| NTx30| Severe| >| 5|
+| Potato| NTx30| Extreme| >| 10|
+| Potato| NTx30| Longest_ep_NTx30| ≥ | 2|
+| Robusta-coffee| NTx30| Moderate| >| 7|
+| Robusta-coffee| NTx30| Severe| >| 14|
+| Robusta-coffee| NTx30| Extreme| >| 21|
+| Robusta-coffee| NTx30| Longest_ep_NTx30| ≥ | 2|
+| Rice| NTx30| Moderate| >| 7|
+| Rice| NTx30| Severe| >| 14|
+| Rice| NTx30| Extreme| >| 21|
+| Rice| NTx30| Longest_ep_NTx30| ≥ | 2|
+| Sesame-seed| NTx30| Moderate| >| 7|
+| Sesame-seed| NTx30| Severe| >| 14|
+| Sesame-seed| NTx30| Extreme| >| 21|
+| Sesame-seed| NTx30| Longest_ep_NTx30| ≥ | 2|
+| Small-millet| NTx30| Moderate| >| 7|
+| Small-millet| NTx30| Severe| >| 14|
+| Small-millet| NTx30| Extreme| >| 21|
+| Small-millet| NTx30| Longest_ep_NTx30| ≥ | 2|
+| Sugarbeet| NTx30| Moderate| >| 7|
+| Sugarbeet| NTx30| Severe| >| 14|
+| Sugarbeet| NTx30| Extreme| >| 21|
+| Sugarbeet| NTx30| Longest_ep_NTx30| ≥ | 2|
+| Tea| NTx30| Moderate| >| 7|
+| Tea| NTx30| Severe| >| 14|
+| Tea| NTx30| Extreme| >| 21|
+| Tea| NTx30| Longest_ep_NTx30| ≥ | 2|
+| Tobacco| NTx30| Moderate| >| 7|
+| Tobacco| NTx30| Severe| >| 14|
+| Tobacco| NTx30| Extreme| >| 21|
+| Tobacco| NTx30| Longest_ep_NTx30| ≥ | 2|
+| Arabica-coffee| NTx31| Moderate| >| 7|
+| Arabica-coffee| NTx31| Severe| >| 14|
+| Arabica-coffee| NTx31| Extreme| >| 21|
+| Arabica-coffee| NTx31| Longest_ep_NTx31| ≥ | 2|
+| Lentil| NTx31| Moderate| >| 7|
+| Lentil| NTx31| Severe| >| 14|
+| Lentil| NTx31| Extreme| >| 21|
+| Lentil| NTx31| Longest_ep_NTx31| ≥ | 2|
+| Bean| NTx32| Moderate| >| 1|
+| Bean| NTx32| Severe| >| 5|
+| Bean| NTx32| Extreme| >| 10|
+| Bean| NTx32| Longest_ep_NTx32| ≥ | 2|
+| Cassava| NTx32| Moderate| >| 7|
+| Cassava| NTx32| Severe| >| 14|
+| Cassava| NTx32| Extreme| >| 21|
+| Cassava| NTx32| Longest_ep_NTx32| ≥ | 2|
+| Chickpea| NTx32| Moderate| >| 7|
+| Chickpea| NTx32| Severe| >| 14|
+| Chickpea| NTx32| Extreme| >| 21|
+| Chickpea| NTx32| Longest_ep_NTx32| ≥ | 2|
+| Cocoa| NTx32| Moderate| >| 7|
+| Cocoa| NTx32| Severe| >| 14|
+| Cocoa| NTx32| Extreme| >| 21|
+| Cocoa| NTx32| Longest_ep_NTx32| ≥ | 2|
+| Groundnut| NTx32| Moderate| >| 7|
+| Groundnut| NTx32| Severe| >| 14|
+| Groundnut| NTx32| Extreme| >| 21|
+| Groundnut| NTx32| Longest_ep_NTx32| ≥ | 2|
+| Lentil| NTx32| Moderate| >| 1|
+| Lentil| NTx32| Severe| >| 5|
+| Lentil| NTx32| Extreme| >| 10|
+| Lentil| NTx32| Longest_ep_NTx32| ≥ | 2|
+| Plantain| NTx32| Moderate| >| 7|
+| Plantain| NTx32| Severe| >| 14|
+| Plantain| NTx32| Extreme| >| 21|
+| Plantain| NTx32| Longest_ep_NTx32| ≥ | 2|
+| Yams| NTx32| Moderate| >| 7|
+| Yams| NTx32| Severe| >| 14|
+| Yams| NTx32| Extreme| >| 21|
+| Yams| NTx32| Longest_ep_NTx32| ≥ | 2|
 
 
 ## TAVG

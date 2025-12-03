@@ -198,6 +198,68 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 |Generic| NDD | Moderate | in | 15 - 20|
 |Generic| NDD | Severe | in | 20 - 25|
 |Generic| NDD | Extreme | > | 25|
+| Barley| NTx20| Moderate| >| 7|
+| Barley| NTx20| Severe| >| 14|
+| Barley| NTx20| Extreme| >| 21|
+| Barley| NTx20| Longest_ep_NTx20| ≥ | 2|
+| Wheat| NTx23| Moderate| >| 7|
+| Wheat| NTx23| Severe| >| 14|
+| Wheat| NTx23| Extreme| >| 21|
+| Wheat| NTx23| Longest_ep_NTx23| ≥ | 2|
+| Bean| NTx25| Moderate| >| 7|
+| Bean| NTx25| Severe| >| 14|
+| Bean| NTx25| Extreme| >| 21|
+| Bean| NTx25| Longest_ep_NTx25| ≥ | 2|
+| Potato| NTx25| Moderate| >| 7|
+| Potato| NTx25| Severe| >| 14|
+| Potato| NTx25| Extreme| >| 21|
+| Potato| NTx25| Longest_ep_NTx25| ≥ | 2|
+| Rapeseed| NTx25| Moderate| >| 7|
+| Rapeseed| NTx25| Severe| >| 14|
+| Rapeseed| NTx25| Extreme| >| 21|
+| Rapeseed| NTx25| Longest_ep_NTx25| ≥ | 2|
+| Sugarbeet| NTx25| Moderate| >| 7|
+| Sugarbeet| NTx25| Severe| >| 14|
+| Sugarbeet| NTx25| Extreme| >| 21|
+| Sugarbeet| NTx25| Longest_ep_NTx25| ≥ | 2|
+| Wheat| NTx25| Moderate| >| 7|
+| Wheat| NTx25| Severe| >| 14|
+| Wheat| NTx25| Extreme| >| 21|
+| Wheat| NTx25| Longest_ep_NTx25| ≥ | 2|
+| Wheat| NTx27| Moderate| >| 1|
+| Wheat| NTx27| Severe| >| 5|
+| Wheat| NTx27| Extreme| >| 10|
+| Wheat| NTx27| Longest_ep_NTx27| ≥ | 2|
+| Arabica-coffee| NTx28| Moderate| >| 7|
+| Arabica-coffee| NTx28| Severe| >| 14|
+| Arabica-coffee| NTx28| Extreme| >| 21|
+| Arabica-coffee| NTx28| Longest_ep_NTx28| ≥ | 2|
+| Potato| NTx28| Moderate| >| 7|
+| Potato| NTx28| Severe| >| 14|
+| Potato| NTx28| Extreme| >| 21|
+| Potato| NTx28| Longest_ep_NTx28| ≥ | 2|
+| Sweet-potato| NTx28| Moderate| >| 7|
+| Sweet-potato| NTx28| Severe| >| 14|
+| Sweet-potato| NTx28| Extreme| >| 21|
+| Sweet-potato| NTx28| Longest_ep_NTx28| ≥ | 2|
+| Bean| NTx29| Moderate| >| 7|
+| Bean| NTx29| Severe| >| 14|
+| Bean| NTx29| Extreme| >| 21|
+| Bean| NTx29| Longest_ep_NTx29| ≥ | 2|
+| Cassava| NTx29| Moderate| >| 7|
+| Cassava| NTx29| Severe| >| 14|
+| Cassava| NTx29| Extreme| >| 21|
+| Cassava| NTx29| Longest_ep_NTx29| ≥ | 2|
+| Chickpea| NTx29| Moderate| >| 7|
+| Chickpea| NTx29| Severe| >| 14|
+| Chickpea| NTx29| Extreme| >| 21|
+| Chickpea| NTx29| Longest_ep_NTx29| ≥ | 2|
+| Lentil| NTx29| Moderate| >| 7|
+| Lentil| NTx29| Severe| >| 14|
+| Lentil| NTx29| Extreme| >| 21|
+| Lentil| NTx29| Longest_ep_NTx29| ≥ | 2|
+
+
 ## TAVG
 |Year| Variable| Season_average_value | NTAVG_m (1 day)|NTAVG_m episode (≥ 2 days)| Maximum episode length NTAVG_m| Mean episode length NTAVG_m | NTAVG_s (1 day)|NTAVG_s episode (≥ 2 days)| Maximum episode length NTAVG_s| Mean episode length NTAVG_s | NTAVG_e (1 day)|NTAVG_e episode (≥ 2 days)| Maximum episode length NTAVG_e| Mean episode length NTAVG_e | 
 |----------|------------|------------|--------------|---------------|----------------|------|-----|-----|-----|----|----|-----|----|----|

@@ -104,30 +104,30 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 | Groundnuts (peanuts)     |Total_precipitation  | Moderate  | in | 500 mm - 600 mm| Lower|
 | Groundnuts (peanuts)    |Total_precipitation  | Severe | in | 400 mm - 500 mm| Lower|
 | Groundnuts (peanuts)    |Total_precipitation  | Extreme | < | 400 mm| Lower|
-|Groundnuts (peanuts)     |Total_precipitation  | Moderate | in | 1500 mm - 2750 mm| Upper|
-|Groundnuts (peanuts)     |Total_precipitation  | Severe | in | 2750 mm - 4000 mm| Upper|
-|Groundnuts (peanuts)     |Total_precipitation  | Extreme | > | 4000 mm| Upper|
+| Groundnuts (peanuts)     |Total_precipitation  | Moderate | in | 1500 mm - 2750 mm| Upper|
+| Groundnuts (peanuts)     |Total_precipitation  | Severe | in | 2750 mm - 4000 mm| Upper|
+| Groundnuts (peanuts)     |Total_precipitation  | Extreme | > | 4000 mm| Upper|
 | Sorghum       |Total_precipitation    | Optimal | in  | 500 mm - 1000 mm | 
 | Sorghum    |Total_precipitation  | Moderate | in | 400 mm - 500 mm| Lower|
 | Sorghum   |Total_precipitation  | Severe | in | 300 mm - 400 mm| Lower|
 | Sorghum    |Total_precipitation  | Extreme | < | 300 mm| Lower|
-|Sorghum     |Total_precipitation | Moderate | in | 1000 mm - 2000 mm| Upper|
-|Sorghum     |Total_precipitation  | Severe | in | 2000 mm - 3000 mm| Upper|
-|Sorghum     |Total_precipitation  | Extreme | > | 3000 mm| Upper |
+| Sorghum     |Total_precipitation | Moderate | in | 1000 mm - 2000 mm| Upper|
+| Sorghum     |Total_precipitation  | Severe | in | 2000 mm - 3000 mm| Upper|
+| Sorghum     |Total_precipitation  | Extreme | > | 3000 mm| Upper |
 | Cassava        |Total_precipitation    | Optimal | in  |1000 mm - 1500 mm | 
 | Cassava     |Total_precipitation  | Moderate  | in | 750 mm - 1000 mm| Lower|
 | Cassava    |Total_precipitation  | Severe | in | 500 mm - 750 mm| Lower|
 | Cassava   |Total_precipitation  | Extreme | < | 500 mm| Lower|
-|Cassava     |Total_precipitation | Moderate | in | 1500 mm - 3250 mm| Upper|
-|Cassava     |Total_precipitation  | Severe  | in | 3250 mm - 5000 mm| Upper|
-|Cassava     |Total_precipitation  | Extreme | > | 5000 mm| Upper|
+| Cassava     |Total_precipitation | Moderate | in | 1500 mm - 3250 mm| Upper|
+| Cassava     |Total_precipitation  | Severe  | in | 3250 mm - 5000 mm| Upper|
+| Cassava     |Total_precipitation  | Extreme | > | 5000 mm| Upper|
 | Rice         |Total_precipitation    | Optimal | in  | 1500 mm - 2000 mm | 
 | Rice     |Total_precipitation  | Moderate  | in |1250  mm - 1500 mm| Lower|
 | Rice     |Total_precipitation  | Severe | in | 1000 mm - 1250 mm| Lower|
 | Rice    |Total_precipitation  | Extreme| < | 1000 mm| Lower|
-|Rice      |Total_precipitation  | Moderate | in | 2000 mm - 3000 mm| Upper|
-|Rice      |Total_precipitation  | Severe  | in | 3000 mm - 4000 mm| Upper|
-|Rice      |Total_precipitation  | Extreme | > | 4000 mm| Upper|
+| Rice      |Total_precipitation  | Moderate | in | 2000 mm - 3000 mm| Upper|
+| Rice      |Total_precipitation  | Severe  | in | 3000 mm - 4000 mm| Upper|
+| Rice      |Total_precipitation  | Extreme | > | 4000 mm| Upper|
 | Beans       |TAVG   | Optimal | in  |16 ºC - 32 ºC |  |
 | Beans      |TAVG | Moderate  | in | 11.5 ºC - 16 ºC| Lower |
 | Beans      |TAVG | Severe | in | 7 ºC - 11.5 ºC| Lower |
@@ -146,16 +146,16 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 | Millet     |TAVG | Moderate | in | 18.5 ºC - 25 ºC| Lower|
 | Millet     |TAVG | Severe | in | 12 ºC - 18.5 ºC| Lower |
 | Millet     |TAVG | Extreme | < | 12 ºC| Lower|
-|Millet     |TAVG | Moderate | in | 35 ºC - 37.5 ºC| Upper|
-|Millet     |TAVG | Severe  | in | 37.5 ºC - 40 ºC| Upper|
-|Millet     |TAVG | Extreme | > | 40 ºC| Upper |
+| Millet     |TAVG | Moderate | in | 35 ºC - 37.5 ºC| Upper|
+| Millet     |TAVG | Severe  | in | 37.5 ºC - 40 ºC| Upper|
+| Millet     |TAVG | Extreme | > | 40 ºC| Upper |
 | Groundnuts (peanuts)       |TAVG   | Optimal | in  | 22 ºC - 32 ºC | 
 | Groundnuts (peanuts)     |TAVG | Moderate | in | 16 ºC - 22 ºC| Lower|
 | Groundnuts (peanuts)    |TAVG | Severe | in | 10 ºC - 16 ºC| Lower|
 | Groundnuts (peanuts)    |TAVG | Extreme | < | 10 ºC| Lower|
-|Groundnuts (peanuts)     |TAVG | Moderate | in | 32 ºC - 38.5 ºC| Upper |
-|Groundnuts (peanuts)     |TAVG | Severe  | in | 38.5 ºC - 45 ºC| Upper |
-|Groundnuts (peanuts)     |TAVG | Extreme | > | 45 ºC| Upper |
+| Groundnuts (peanuts)     |TAVG | Moderate | in | 32 ºC - 38.5 ºC| Upper |
+| Groundnuts (peanuts)     |TAVG | Severe  | in | 38.5 ºC - 45 ºC| Upper |
+| Groundnuts (peanuts)     |TAVG | Extreme | > | 45 ºC| Upper |
 | Sorghum       |TAVG  | Optimal | in  | 22 ºC - 35 ºC | 
 | Sorghum    |TAVG | Moderate | in | 15 ºC - 22 ºC| Lower|
 | Sorghum   |TAVG | Severe | in | 8 ºC - 15 ºC| Lower|
@@ -177,27 +177,27 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 | Rice      |TAVG | Moderate | in | 30 ºC - 33 ºC| Upper
 | Rice      |TAVG | Severe  | in | 33 ºC - 36 ºC| Upper|
 | Rice      |TAVG | Extreme | > | 36 ºC| Upper|
-|Generic| NDWL0 | Moderate | in | 2 - 5|
-|Generic| NDWL0 | Severe | in | 5 - 8|
-|Generic| NDWL0 | Extreme | > | 8|
-|Generic| NDWS | Moderate | in | 15 - 20|
-|Generic| NDWS | Severe | in | 20 - 25|
-|Generic| NDWS | Extreme | > | 25|
-|Generic| NTx35 | Moderate | in | 10 - 20|
-|Generic| NTx35 | Severe | in | 20 - 25|
-|Generic| NTx35 | Extreme | > | 25|
-|Generic| NTx40 | Moderate | in | 1 - 5|
-|Generic| NTx40 | Severe | in | 5 - 10|
-|Generic| NTx40 | Extreme | > | 10|
-|Generic| TAI | Moderate | in | 40 - 60|
-|Generic| TAI | Severe | in | 60 - 80|
-|Generic| TAI | Extreme | > | 80|
-|Generic| THI_max | Moderate | in | 73 - 78|
-|Generic| THI_max | Severe | in | 79 - 89|
-|Generic| THI_max | Extreme | > | 89|
-|Generic| NDD | Moderate | in | 15 - 20|
-|Generic| NDD | Severe | in | 20 - 25|
-|Generic| NDD | Extreme | > | 25|
+| Generic| NDWL0 | Moderate | in | 2 - 5|
+| Generic| NDWL0 | Severe | in | 5 - 8|
+| Generic| NDWL0 | Extreme | > | 8|
+| Generic| NDWS | Moderate | in | 15 - 20|
+| Generic| NDWS | Severe | in | 20 - 25|
+| Generic| NDWS | Extreme | > | 25|
+| Generic| NTx35 | Moderate | in | 10 - 20|
+| Generic| NTx35 | Severe | in | 20 - 25|
+| Generic| NTx35 | Extreme | > | 25|
+| Generic| NTx40 | Moderate | in | 1 - 5|
+| Generic| NTx40 | Severe | in | 5 - 10|
+| Generic| NTx40 | Extreme | > | 10|
+| Generic| TAI | Moderate | in | 40 - 60|
+| Generic| TAI | Severe | in | 60 - 80|
+| Generic| TAI | Extreme | > | 80|
+| Generic| THI_max | Moderate | in | 73 - 78|
+| Generic| THI_max | Severe | in | 79 - 89|
+| Generic| THI_max | Extreme | > | 89|
+| Generic| NDD | Moderate | in | 15 - 20|
+| Generic| NDD | Severe | in | 20 - 25|
+| Generic| NDD | Extreme | > | 25|
 | Barley| NTx20| Moderate| >| 7|
 | Barley| NTx20| Severe| >| 14|
 | Barley| NTx20| Extreme| >| 21|
@@ -206,10 +206,10 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 | Wheat| NTx23| Severe| >| 14|
 | Wheat| NTx23| Extreme| >| 21|
 | Wheat| NTx23| Longest_ep_NTx23| ≥ | 2|
-| Bean| NTx25| Moderate| >| 7|
-| Bean| NTx25| Severe| >| 14|
-| Bean| NTx25| Extreme| >| 21|
-| Bean| NTx25| Longest_ep_NTx25| ≥ | 2|
+| Beans| NTx25| Moderate| >| 7|
+| Beans| NTx25| Severe| >| 14|
+| Beans| NTx25| Extreme| >| 21|
+| Beans| NTx25| Longest_ep_NTx25| ≥ | 2|
 | Potato| NTx25| Moderate| >| 7|
 | Potato| NTx25| Severe| >| 14|
 | Potato| NTx25| Extreme| >| 21|
@@ -302,10 +302,10 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 | Lentil| NTx31| Severe| >| 14|
 | Lentil| NTx31| Extreme| >| 21|
 | Lentil| NTx31| Longest_ep_NTx31| ≥ | 2|
-| Bean| NTx32| Moderate| >| 1|
-| Bean| NTx32| Severe| >| 5|
-| Bean| NTx32| Extreme| >| 10|
-| Bean| NTx32| Longest_ep_NTx32| ≥ | 2|
+| Beans| NTx32| Moderate| >| 1|
+| Beans| NTx32| Severe| >| 5|
+| Beans| NTx32| Extreme| >| 10|
+| Beans| NTx32| Longest_ep_NTx32| ≥ | 2|
 | Cassava| NTx32| Moderate| >| 7|
 | Cassava| NTx32| Severe| >| 14|
 | Cassava| NTx32| Extreme| >| 21|
@@ -334,6 +334,138 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 | Yams| NTx32| Severe| >| 14|
 | Yams| NTx32| Extreme| >| 21|
 | Yams| NTx32| Longest_ep_NTx32| ≥ | 2|
+| Banana| NTx33| Moderate| >| 7|
+| Banana| NTx33| Severe| >| 14|
+| Banana| NTx33| Extreme| >| 21|
+| Banana| NTx33| Longest_ep_NTx33| ≥ | 2|
+| Maize| NTx33| Moderate| >| 7|
+| Maize| NTx33| Severe| >| 14|
+| Maize| NTx33| Extreme| >| 21|
+| Maize| NTx33| Longest_ep_NTx33| ≥ | 2|
+| Rapeseed| NTx33| Moderate| >| 7|
+| Rapeseed| NTx33| Severe| >| 14|
+| Rapeseed| NTx33| Extreme| >| 21|
+| Rapeseed| NTx33| Longest_ep_NTx33| ≥ | 2|
+| Robusta-coffee| NTx33| Moderate| >| 7|
+| Robusta-coffee| NTx33| Severe| >| 14|
+| Robusta-coffee| NTx33| Extreme| >| 21|
+| Robusta-coffee| NTx33| Longest_ep_NTx33| ≥ | 2|
+| Rice| NTx33| Moderate| >| 7|
+| Rice| NTx33| Severe| >| 14|
+| Rice| NTx33| Extreme| >| 21|
+| Rice| NTx33| Longest_ep_NTx33| ≥ | 2|
+| Small-millet| NTx33| Moderate| >| 7|
+| Small-millet| NTx33| Severe| >| 14|
+| Small-millet| NTx33| Extreme| >| 21|
+| Small-millet| NTx33| Longest_ep_NTx33| ≥ | 2|
+| Soybean| NTx33| Moderate| >| 7|
+| Soybean| NTx33| Severe| >| 14|
+| Soybean| NTx33| Extreme| >| 21|
+| Soybean| NTx33| Longest_ep_NTx33| ≥ | 2|
+| Sweet-potato| NTx33| Moderate| >| 7|
+| Sweet-potato| NTx33| Severe| >| 14|
+| Sweet-potato| NTx33| Extreme| >| 21|
+| Sweet-potato| NTx33| Longest_ep_NTx33| ≥ | 2|
+| Tea| NTx33| Moderate| >| 7|
+| Tea| NTx33| Severe| >| 14|
+| Tea| NTx33| Extreme| >| 21|
+| Tea| NTx33| Longest_ep_NTx33| ≥ | 2|
+| Tobacco| NTx33| Moderate| >| 7|
+| Tobacco| NTx33| Severe| >| 14|
+| Tobacco| NTx33| Extreme| >| 21|
+| Tobacco| NTx33| Longest_ep_NTx33| ≥ | 2|
+| Arabica-coffee| NTx34| Moderate| >| 7|
+| Arabica-coffee| NTx34| Severe| >| 14|
+| Arabica-coffee| NTx34| Extreme| >| 21|
+| Arabica-coffee| NTx34| Longest_ep_NTx34| ≥ | 2|
+| Coconut| NTx34| Moderate| >| 7|
+| Coconut| NTx34| Severe| >| 14|
+| Coconut| NTx34| Extreme| >| 21|
+| Coconut| NTx34| Longest_ep_NTx34| ≥ | 2|
+| Sunflower| NTx34| Moderate| >| 7|
+| Sunflower| NTx34| Severe| >| 14|
+| Sunflower| NTx34| Extreme| >| 21|
+| Sunflower| NTx34| Longest_ep_NTx34| ≥ | 2|
+| Generic-crop| NTx35| Moderate| >| 7|
+| Generic-crop| NTx35| Severe| >| 14|
+| Generic-crop| NTx35| Extreme| >| 21|
+| Generic-crop| NTx35| Longest_ep_NTx35| ≥ | 2|
+| Cassava| NTx35| Moderate| >| 1|
+| Cassava| NTx35| Severe| >| 5|
+| Cassava| NTx35| Extreme| >| 10|
+| Cassava| NTx35| Longest_ep_NTx35| ≥ | 2|
+| Chickpea| NTx35| Moderate| >| 1|
+| Chickpea| NTx35| Severe| >| 5|
+| Chickpea| NTx35| Extreme| >| 10|
+| Chickpea| NTx35| Longest_ep_NTx35| ≥ | 2|
+| Cocoa| NTx35| Moderate| >| 7|
+| Cocoa| NTx35| Severe| >| 14|
+| Cocoa| NTx35| Extreme| >| 21|
+| Cocoa| NTx35| Longest_ep_NTx35| ≥ | 2|
+| Cowpea| NTx35| Moderate| >| 7|
+| Cowpea| NTx35| Severe| >| 14|
+| Cowpea| NTx35| Extreme| >| 21|
+| Cowpea| NTx35| Longest_ep_NTx35| ≥ | 2|
+| Oilpalm| NTx35| Moderate| >| 7|
+| Oilpalm| NTx35| Severe| >| 14|
+| Oilpalm| NTx35| Extreme| >| 21|
+| Oilpalm| NTx35| Longest_ep_NTx35| ≥ | 2|
+| Pearl-millet| NTx35| Moderate| >| 7|
+| Pearl-millet| NTx35| Severe| >| 14|
+| Pearl-millet| NTx35| Extreme| >| 21|
+| Pearl-millet| NTx35| Longest_ep_NTx35| ≥ | 2|
+| Sesameseed| NTx35| Moderate| >| 7|
+| Sesameseed| NTx35| Severe| >| 14|
+| Sesameseed| NTx35| Extreme| >| 21|
+| Sesameseed| NTx35| Longest_ep_NTx35| ≥ | 2|
+| Small-millet| NTx35| Moderate| >| 1|
+| Small-millet| NTx35| Severe| >| 5|
+| Small-millet| NTx35| Extreme| >| 10|
+| Small-millet| NTx35| Longest_ep_NTx35| ≥ | 2|
+| Sorghum| NTx35| Moderate| >| 7|
+| Sorghum| NTx35| Severe| >| 14|
+| Sorghum| NTx35| Extreme| >| 21|
+| Sorghum| NTx35| Longest_ep_NTx35| ≥ | 2|
+| Sugarbeet| NTx35| Moderate| >| 1|
+| Sugarbeet| NTx35| Severe| >| 5|
+| Sugarbeet| NTx35| Extreme| >| 10|
+| Sugarbeet| NTx35| Longest_ep_NTx35| ≥ | 2|
+| Tea| NTx35| Moderate| >| 1|
+| Tea| NTx35| Severe| >| 5|
+| Tea| NTx35| Extreme| >| 10|
+| Tea| NTx35| Longest_ep_NTx35| ≥ | 2|
+| Tobacco| NTx35| Moderate| >| 1|
+| Tobacco| NTx35| Severe| >| 5|
+| Tobacco| NTx35| Extreme| >| 10|
+| Tbacco| NTx35| Longest_ep_NTx35| ≥ | 2|
+| Yams| NTx35| Moderate| >| 7|
+| Yams| NTx35| Severe| >| 14|
+| Yams| NTx35| Extreme| >| 21|
+| Yams| NTx35| Longest_ep_NTx35| ≥ | 2|
+| Coconut| NTx36| Moderate| >| 7|
+| Coconut| NTx36| Severe| >| 14|
+| Coconut| NTx36| Extreme| >| 21|
+| Coconut| NTx36| Longest_ep_NTx36| ≥ | 2|
+| Cotton| NTx36| Moderate| >| 7|
+| Cotton| NTx36| Severe| >| 14|
+| Cotton| NTx36| Extreme| >| 21|
+| Cotton| NTx36| Longest_ep_NTx36| ≥ | 2|
+| Plantain| NTx36| Moderate| >| 7|
+| Plantain| NTx36| Severe| >| 14|
+| Plantain| NTx36| Extreme| >| 21|
+| Plantain| NTx36| Longest_ep_NTx36| ≥ | 2|
+| Robusta-coffee| NTx36| Moderate| >| 1|
+| Robusta-coffee| NTx36| Severe| >| 5|
+| Robusta-coffee| NTx36| Extreme| >| 10|
+| Robusta-coffee| NTx36| Longest_ep_NTx36| ≥ | 2|
+| Rice| NTx36| Moderate| >| 1|
+| Rice| NTx36| Severe| >| 5|
+| Rice| NTx36| Extreme| >| 10|
+| Rice| NTx36| Longest_ep_NTx36| ≥ | 2|
+| Soybean| NTx36| Moderate| >| 7|
+| Soybean| NTx36| Severe| >| 14|
+| Soybean| NTx36| Extreme| >| 21|
+| Soybean| NTx36| Longest_ep_NTx36| ≥ | 2|
 
 
 ## TAVG

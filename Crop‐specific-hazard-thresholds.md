@@ -242,10 +242,10 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 | Sweet-potato| NTx28| Severe| >| 14|
 | Sweet-potato| NTx28| Extreme| >| 21|
 | Sweet-potato| NTx28| Longest_ep_NTx28| ≥ | 2|
-| Bean| NTx29| Moderate| >| 7|
-| Bean| NTx29| Severe| >| 14|
-| Bean| NTx29| Extreme| >| 21|
-| Bean| NTx29| Longest_ep_NTx29| ≥ | 2|
+| Beans| NTx29| Moderate| >| 7|
+| Beans| NTx29| Severe| >| 14|
+| Beans| NTx29| Extreme| >| 21|
+| Beans| NTx29| Longest_ep_NTx29| ≥ | 2|
 | Cassava| NTx29| Moderate| >| 7|
 | Cassava| NTx29| Severe| >| 14|
 | Cassava| NTx29| Extreme| >| 21|
@@ -437,7 +437,7 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 | Tobacco| NTx35| Moderate| >| 1|
 | Tobacco| NTx35| Severe| >| 5|
 | Tobacco| NTx35| Extreme| >| 10|
-| Tbacco| NTx35| Longest_ep_NTx35| ≥ | 2|
+| Tobacco| NTx35| Longest_ep_NTx35| ≥ | 2|
 | Yams| NTx35| Moderate| >| 7|
 | Yams| NTx35| Severe| >| 14|
 | Yams| NTx35| Extreme| >| 21|
@@ -466,6 +466,142 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 | Soybean| NTx36| Severe| >| 14|
 | Soybean| NTx36| Extreme| >| 21|
 | Soybean| NTx36| Longest_ep_NTx36| ≥ | 2|
+| Oilpalm| NTx37| Moderate| >| 7|
+| Oilpalm| NTx37| Severe| >| 14|
+| Oilpalm| NTx37| Extreme| >| 21|
+| Oilpalm| NTx37| Longest_ep_NTx37| ≥ | 2|
+| Sugarcane| NTx37| Moderate| >| 7|
+| Sugarcane| NTx37| Severe| >| 14|
+| Sugarcane| NTx37| Extreme| >| 21|
+| Surgarcane| NTx37| Longest_ep_NTx37| ≥ | 2|
+| Banana| NTx38| Moderate| >| 7|
+| Banana| NTx38| Severe| >| 14|
+| Banana| NTx38| Extreme| >| 21|
+| Banana| NTx38| Longest_ep_NTx38| ≥ | 2|
+| Coconut| NTx38| Moderate| >| 1|
+| Coconut| NTx38| Severe| >| 5|
+| Coconut| NTx38| Extreme| >| 10|
+| Coconut| NTx38| Longest_ep_NTx38| ≥ | 2|
+| Cocoa| NTx38| Moderate| >| 1|
+| Cocoa| NTx38| Severe| >| 5|
+| Cocoa| NTx38| Extreme| >| 10|
+| Cocoa| NTx38| Longest_ep_NTx38| ≥ | 2|
+| Cowpea| NTx38| Moderate| >| 7|
+| Cowpea| NTx38| Severe| >| 14|
+| Cowpea| NTx38| Extreme| >| 21|
+| Cowpea| NTx38| Longest_ep_NTx38| ≥ | 2|
+| Oilpalm| NTx38| Moderate| >| 1|
+| Oilpalm| NTx38| Severe| >| 5|
+| Oilpalm| NTx38| Extreme| >| 10|
+| Oilpam| NTx38| Longest_ep_NTx38| ≥ | 2|
+| Pigeonpea| NTx38| Moderate| >| 7|
+| Pigeonpea| NTx38| Severe| >| 14|
+| Pigeonpea| NTx38| Extreme| >| 21|
+| Pigeonpea| NTx38| Longest_ep_NTx38| ≥ | 2|
+| Pearl-millet| NTx38| Moderate| >| 7|
+| Pearl-millet| NTx38| Severe| >| 14|
+| Pearl-millet| NTx38| Extreme| >| 21|
+| Pearl-millet| NTx38| Longest_ep_NTx38| ≥ | 2|
+| Sorghum| NTx38| Moderate| >| 7|
+| Sorghum| NTx38| Severe| >| 14|
+| Sorghum| NTx38| Extreme| >| 21|
+| Sorghum| NTx38| Longest_ep_NTx38| ≥ | 2|
+| Soybean| NTx38| Moderate| >| 1|
+| Soybean| NTx38| Severe| >| 5|
+| Soybean| NTx38| Extreme| >| 10|
+| Soybean| NTx38| Longest_ep_NTx38| ≥ | 2|
+| Sweet-potato| NTx38| Moderate| >| 1|
+| Sweet-potato| NTx38| Severe| >| 5|
+| Sweet-potato| NTx38| Extreme| >| 10|
+| Sweet-potato| NTx38| Longest_ep_NTx38| ≥ | 2|
+| Yams| NTx38| Moderate| >| 1|
+| Yams| NTx38| Severe| >| 5|
+| Yams| NTx38| Extreme| >| 10|
+| Yams| NTx38| Longest_ep_NTx38| ≥ | 2|
+| Cotton| NTx39| Moderate| >| 7|
+| Cotton| NTx39| Severe| >| 14|
+| Cotton| NTx39| Extreme| >| 21|
+| Cotton| NTx39| Longest_ep_NTx39| ≥ | 2|
+| Groundnut| NTx39| Moderate| >| 7|
+| Groundnut| NTx39| Severe| >| 14|
+| Groundnut| NTx39| Extreme| >| 21|
+| Groundnut| NTx39| Longest_ep_NTx39| ≥ | 2|
+| Plantain| NTx39| Moderate| >| 1|
+| Plantain| NTx39| Severe| >| 5|
+| Plantain| NTx39| Extreme| >| 10|
+| Plantain| NTx39| Longest_ep_NTx39| ≥ | 2|
+| Sugarcane| NTx39| Moderate| >| 7|
+| Sugarcane| NTx39| Severe| >| 14|
+| Sugarcane| NTx39| Extreme| >| 21|
+| Sugarcane| NTx39| Longest_ep_NTx39| ≥ | 2|
+| Generic-crop| NTx40| Moderate| >| 7|
+| Generic-crop| NTx40| Severe| >| 14|
+| Generic-crop| NTx40| Extreme| >| 21|
+| Generic-crop| NTx40| Longest_ep_NTx40| ≥ | 2|
+| Barley| NTx40| Moderate| >| 1|
+| Barley| NTx40| Severe| >| 5|
+| Barley| NTx40| Extreme| >| 10|
+| Barley| NTx40| Longest_ep_NTx40| ≥ | 2|
+| Cowpea| NTx40| Moderate| >| 1|
+| Cowpea| NTx40| Severe| >| 5|
+| Cowpea| NTx40| Extreme| >| 10|
+| Cowpea| NTx40| Longest_ep_NTx40| ≥ | 2|
+| Maize| NTx40| Moderate| >| 7|
+| Maize| NTx40| Severe| >| 14|
+| Maize| NTx40| Extreme| >| 21|
+| Maize| NTx40| Longest_ep_NTx40| ≥ | 2|
+| Pearl-millet| NTx40| Moderate| >| 1|
+| Pearl-millet| NTx40| Severe| >| 5|
+| Pearl-millet| NTx40| Extreme| >| 10|
+| Pearl-millet| NTx40| Longest_ep_NTx40| ≥ | 2|
+| Sesameseed| NTx40| Moderate| >| 1|
+| Sesameseed| NTx40| Severe| >| 5|
+| Sesameseed| NTx40| Extreme| >| 10|
+| Sesameseed| NTx40| Longest_ep_NTx40| ≥ | 2|
+| Sorghum| NTx40| Moderate| >| 1|
+| Sorghum| NTx40| Severe| >| 5|
+| Sorghum| NTx40| Extreme| >| 10|
+| Sorghum| NTx40| Longest_ep_NTx40| ≥ | 2|
+| Sunflower| NTx40| Moderate| >| 7|
+| Sunflower| NTx40| Severe| >| 14|
+| Sunflower| NTx40| Extreme| >| 21|
+| Sunflower| NTx40| Longest_ep_NTx40| ≥ | 2|
+| Rapeseed| NTx41| Moderate| >| 1|
+| Rapeseed| NTx41| Severe| >| 5|
+| Rapeseed| NTx41| Extreme| >| 10|
+| Rapeseed| NTx41| Longest_ep_NTx41| ≥ | 2|
+| Sugarcane| NTx41| Moderate| >| 1|
+| Sugarcane| NTx41| Severe| >| 5|
+| Sugarcane| NTx41| Extreme| >| 10|
+| Sugarcane| NTx41| Longest_ep_NTx41| ≥ | 2|
+| Banana| NTx42| Moderate| >| 1|
+| Banana| NTx42| Severe| >| 5|
+| Banana| NTx42| Extreme| >| 10|
+| Banana| NTx42| Longest_ep_NTx42| ≥ | 2|
+| Cotton| NTx42| Moderate| >| 1|
+| Cotton| NTx42| Severe| >| 5|
+| Cotton| NTx42| Extreme| >| 10|
+| Cotton| NTx42| Longest_ep_NTx42| ≥ | 2|
+| Pigeonpea| NTx42| Moderate| >| 7|
+| Pigeonpea| NTx42| Severe| >| 14|
+| Pigeonpea| NTx42| Extreme| >| 21|
+| Pigeonpea| NTx42| Longest_ep_NTx42| ≥ | 2|
+| Groundnut| NTx45| Moderate| >| 1|
+| Groundnut| NTx45| Severe| >| 5|
+| Groundnut| NTx45| Extreme| >| 10|
+| Groundnut| NTx45| Longest_ep_NTx45| ≥ | 2|
+| Pigeonpea| NTx45| Moderate| >| 1|
+| Pigeonpea| NTx45| Severe| >| 5|
+| Pigeonpea| NTx45| Extreme| >| 10|
+| Pigeonpea| NTx45| Longest_ep_NTx45| ≥ | 2|
+| Sunflower| NTx45| Moderate| >| 1|
+| Sunflower| NTx45| Severe| >| 5|
+| Sunflower| NTx45| Extreme| >| 10|
+| Sunflower| NTx45| Longest_ep_NTx45| ≥ | 2|
+| Maize| NTx47| Moderate| >| 1|
+| Maize| NTx47| Severe| >| 5|
+| Maize| NTx47| Extreme| >| 10|
+| Maize| NTx47| Longest_ep_NTx47| ≥ | 2|
 
 
 ## TAVG

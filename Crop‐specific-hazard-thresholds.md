@@ -75,7 +75,7 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 | 6 |Cassava              |20 ºC   | 29 ºC | 10 ºC | 35 ºC | 1400 mm | 1800 mm  | 500 mm | 5000 mm| <br>-Waterlogging<br>-Flooding| |
 | 7 |Rice                 |20 ºC   | 30 ºC | 10 ºC | 36 ºC| 1500 mm | 2000 mm  | 1000 mm| 4000 mm |Frost |<br>-Rainfed upland rice: 90 - 150 days<br>-Rainfed bunded rice: 90 - 150 days |
 
-## Hazards Table
+## Hazards Table 1
 
 |  Crop name   |  Index_name |Description   | Direction |Threshold | Boundary|
 |-------------|-------------|-------------|-----------|----------|-----------|
@@ -621,7 +621,7 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 | .  |  TAVG    |    |   |   |   |  |   |    |    |   |   |   |  |  |
 | 2020  | TAVG     |    |   |   |   |  |   |    |    |   |   |   |  |  |
 
-#### New table
+#### New Hazards Table 2
 
 | Crop       | Variable      | Stress Category       | Range (min, max)     |
 |------------|---------------|----------------------|---------------------|

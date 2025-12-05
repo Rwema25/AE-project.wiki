@@ -835,8 +835,21 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 |            |               | severe_stress        | > 14                |
 |            |               | extreme_stress       | > 21                |
 |            |               | longest_ep_NTx40     |                     |
-
-
+| Generic    | NDWL0         | moderate_stress      |  2 - 5              |
+|            |               | severe_stress        |  5 - 8              |
+|            |               | extreme_stress       |  > 8                |
+| Generic    | NDWS          | moderate_stress      | 15 - 20             |
+|            |               | severe_stress        | 20 - 25             |
+|            |               | extreme_stress       | > 25                |
+| Generic    | TAI           | moderate_stress      | 40 - 60             |
+|            |               | severe_stress        | 60 - 80             |
+|            |               | extreme_stress       | > 80                |
+| Generic    | THI_max       | moderate_stress      | 73 - 78             |
+|            |               | severe_stress        | 79 - 89             |
+|            |               | extreme_stress       | > 89                |
+| Generic    | NDD           | moderate_stress      | 15 - 20             |
+|            |               | severe_stress        | 20 - 25             |
+|            |               | extreme_stress       | > 25                |
 
 ## Livestock Heat Stress (Thermal Heat Index - THI)
 

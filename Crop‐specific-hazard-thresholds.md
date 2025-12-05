@@ -621,6 +621,223 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 | .  |  TAVG    |    |   |   |   |  |   |    |    |   |   |   |  |  |
 | 2020  | TAVG     |    |   |   |   |  |   |    |    |   |   |   |  |  |
 
+#### New table
+
+| Crop       | Variable      | Stress Category       | Range (min, max)     |
+|------------|---------------|----------------------|---------------------|
+| Beans      | Total Precip  | optimal              | 500 – 2000          |
+|            |               | moderate_stress_low  | 400 – 500           |
+|            |               | moderate_stress_up   | 2000 – 3150         |
+|            |               | severe_stress_low    | 300 - 400           |
+|            |               | severe_stress_up     | 3150 - 4300         |
+|            |               | extreme_stress_low   | None – 300          |
+|            |               | extreme_stress_up    | 4300 – None         |
+|            | TAVG          | optimal              | 16 – 32             |
+|            |               | moderate_stress_low  | 11.5 – 16           |
+|            |               | moderate_stress_up   | 25 – 28.5           |
+|            |               | severe_stress_low    | 7 – 11.5            |
+|            |               | severe_stress_up     | 28.5 – 32           |
+|            |               | extreme_stress_low   | None – 7            |
+|            |               | extreme_stress_up    | 32 – None           |
+|            | NTx25         | moderate_stress      | > 7                 |
+|            |               | severe_stress        | > 14                |
+|            |               | extreme_stress       | > 21                |
+|            |               | longest_ep_NTx25    |                     |
+|            | NTx29         | moderate_stress      | > 7                 |
+|            |               | severe_stress        | > 14                |
+|            |               | extreme_stress       | > 21                |
+|            |               | longest_ep_NTx29    |                     |
+|            | NTx32         | moderate_stress      | > 1                 |
+|            |               | severe_stress        | > 5                 |
+|            |               | extreme_stress       | > 10                |
+|            |               | longest_ep_NTx32    |                     |
+|            | NTx35         | moderate_stress      | > 7                 |
+|            |               | severe_stress        | > 14                |
+|            |               | extreme_stress       | > 21                |
+|            |               | longest_ep_NTx35    |                     |
+|            | NTx40         | moderate_stress      | > 7                 |
+|            |               | severe_stress        | > 14                |
+|            |               | extreme_stress       | > 21                |
+|            |               | longest_ep_NTx40     |                     |
+| Maize      | Total Precip  | optimal              | 600 – 1200          |
+|            |               | moderate_stress_low  | 500 – 600           |
+|            |               | moderate_stress_up   | 1200 – 1500         |
+|            |               | severe_stress_low    | 400 – 500           |
+|            |               | severe_stress_up     | 1500 – 1800         |
+|            |               | extreme_stress_low   | None – 400          |
+|            |               | extreme_stress_up    | 1800 – None         |
+|            | TAVG          | optimal              | 18 – 32             |
+|            |               | moderate_stress_low  | 16 – 18             |
+|            |               | moderate_stress_up   | 32 – 36             |
+|            |               | severe_stress_low    | 14 – 16             |
+|            |               | severe_stress_up     | 36 – 40             |
+|            |               | extreme_stress_low   | None – 14           |
+|            |               | extreme_stress_up    | 40 – None           |
+|            | NTx33         | moderate_stress      | > 7                 |
+|            |               | severe_stress        | > 14                |
+|            |               | extreme_stress       | > 21                |
+|            |               | longest_ep_NTx33    |                     |
+|            | NTx35         | moderate_stress      | > 7                 |
+|            |               | severe_stress        | > 14                |
+|            |               | extreme_stress       | > 21                |
+|            |               | longest_ep_NTx35     |                     |
+|            | NTx40         | moderate_stress      | > 7                 |
+|            |               | severe_stress        | > 14                |
+|            |               | extreme_stress       | > 21                |
+|            |               | longest_ep_NTx40     |                     |
+|            | NTx47         | moderate_stress      | > 1                 |
+|            |               | severe_stress        | > 5                 |
+|            |               | extreme_stress       | > 10                |
+|            |               | longest_ep_NTx47     |                     |
+| Pearl- millet | Total Precip  | optimal           | 400 – 900           |
+|            |               | moderate_stress_low  | 300 – 400           |
+|            |               | moderate_stress_up   | 900 – 1300          |
+|            |               | severe_stress_low    | 200 – 300           |
+|            |               | severe_stress_up     | 1300 – 1700         |
+|            |               | extreme_stress_low   | None – 200          |
+|            |               | extreme_stress_up    | 1700 – None         |
+|            | TAVG          | optimal              | 25 – 35             |
+|            |               | moderate_stress_low  | 18.5 – 25           |
+|            |               | moderate_stress_up   | 35 – 37.5           |
+|            |               | severe_stress_low    | 12 – 18.5           |
+|            |               | severe_stress_up     | 37.5 – 40           |
+|            |               | extreme_stress_low   | None – 12           |
+|            |               | extreme_stress_up    | 40 – None           |
+|            | NTx35         | moderate_stress      | > 7                 |
+|            |               | severe_stress        | > 14                |
+|            |               | extreme_stress       | > 21                |
+|            |               | longest_ep_NTx35    |                     |
+|            | NTx38         | moderate_stress      | > 7                 |
+|            |               | severe_stress        | > 14                |
+|            |               | extreme_stress       | > 21                |
+|            |               | longest_ep_NTx38     |                     |
+|            | NTx40         | moderate_stress      | > 1                 |
+|            |               | severe_stress        | > 5                 |
+|            |               | extreme_stress       | > 10                |
+|            |               | longest_ep_NTx40     |                     |
+| Groundnuts | Total Precip  | optimal              | 600 – 1500          |
+|            |               | moderate_stress_low  | 500 – 600           |
+|            |               | moderate_stress_up   | 1500 – 2750         |
+|            |               | severe_stress_low    | 400 – 500           |
+|            |               | severe_stress_up     | 2750 – 4000         |
+|            |               | extreme_stress_low   | None – 400          |
+|            |               | extreme_stress_up    | 4000 – None         |
+|            | TAVG          | optimal              | 22 – 32             |
+|            |               | moderate_stress_low  | 16 – 22             |
+|            |               | moderate_stress_up   | 32 – 38.5           |
+|            |               | severe_stress_low    | 10 – 16             |
+|            |               | severe_stress_up     | 38.5 – 45           |
+|            |               | extreme_stress_low   | None – 10           |
+|            |               | extreme_stress_up    | 45 – None           |
+|            | NTx32         | moderate_stress      | > 7                 |
+|            |               | severe_stress        | > 14                |
+|            |               | extreme_stress       | > 21                |
+|            |               | longest_ep_NTx32     |                     |
+|            | NTx35         | moderate_stress      | > 7                 |
+|            |               | severe_stress        | > 14                |
+|            |               | extreme_stress       | > 21                |
+|            |               | longest_ep_NTx35     |                     |
+|            | NTx39         | moderate_stress      | > 7                 |
+|            |               | severe_stress        | > 14                |
+|            |               | extreme_stress       | > 21                |
+|            |               | longest_ep_NTx39     |                     |
+|            | NTx40         | moderate_stress      | > 7                 |
+|            |               | severe_stress        | > 14                |
+|            |               | extreme_stress       | > 21                |
+|            |               | longest_ep_NTx40     |                     |
+|            | NTx45         | moderate_stress      | > 1                 |
+|            |               | severe_stress        | > 5                 |
+|            |               | extreme_stress       | > 10                |
+|            |               | longest_ep_NTx45     |                     |
+| Sorghum    | Total Precip  | optimal              | 500 – 1000          |
+|            |               | moderate_stress_low  | 400 – 500           |
+|            |               | moderate_stress_up   | 1000 – 2000         |
+|            |               | severe_stress_low    | 300 – 400           |
+|            |               | severe_stress_up     | 2000 – 3000         |
+|            |               | extreme_stress_low   | None – 300          |
+|            |               | extreme_stress_up    | 3000 – None         |
+|            | TAVG          | optimal              | 22 – 35             |
+|            |               | moderate_stress_low  | 15 – 22             |
+|            |               | moderate_stress_up   | 35 – 37.5           |
+|            |               | severe_stress_low    | 8 – 15              |
+|            |               | severe_stress_up     | 37.5 – 40           |
+|            |               | extreme_stress_low   | None – 8            |
+|            |               | extreme_stress_up    | 40 – None           |
+|            | NTx35         | moderate_stress      | > 7                 |
+|            |               | severe_stress        | > 14                |
+|            |               | extreme_stress       | > 21                |
+|            |               | longest_ep_NTx35     |                     |
+|            | NTx38         | moderate_stress      | > 7                 |
+|            |               | severe_stress        | > 14                |
+|            |               | extreme_stress       | > 21                |
+|            |               | longest_ep_NTx38     |                     |
+|            | NTx40         | moderate_stress      | > 1                 |
+|            |               | severe_stress        | > 5                 |
+|            |               | extreme_stress       | > 10                |
+|            |               | longest_ep_NTx40     |                     |
+| Cassava    | Total Precip  | optimal              | 1000 – 1500         |
+|            |               | moderate_stress_low  | 750 – 1000          |
+|            |               | moderate_stress_up   | 1500– 3250          |
+|            |               | severe_stress_low    | 500 – 750           |
+|            |               | severe_stress_up     | 3250 – 5000         |
+|            |               | extreme_stress_low   | None – 500          |
+|            |               | extreme_stress_up    | 5000 – None         |
+|            | TAVG          | optimal              | 20 – 29             |
+|            |               | moderate_stress_low  | 15 – 20             |
+|            |               | moderate_stress_up   | 29 – 32             |
+|            |               | severe_stress_low    | 10 – 15             |
+|            |               | severe_stress_up     | 32 – 35             |
+|            |               | extreme_stress_low   | None – 10           |
+|            |               | extreme_stress_up    | 35 – None           |
+|            | NTx29         | moderate_stress      | > 7                 |
+|            |               | severe_stress        | > 14                |
+|            |               | extreme_stress       | > 21                |
+|            |               | longest_ep_NTx29     |                     |
+|            | NTx32         | moderate_stress      | > 7                 |
+|            |               | severe_stress        | > 14                |
+|            |               | extreme_stress       | > 21                |
+|            |               | longest_ep_NTx32     |                     |
+|            | NTx35         | moderate_stress      | > 1                 |
+|            |               | severe_stress        | > 5                 |
+|            |               | extreme_stress       | > 10                |
+|            |               | longest_ep_NTx35     |                     |
+|            | NTx40         | moderate_stress      | > 7                 |
+|            |               | severe_stress        | > 14                |
+|            |               | extreme_stress       | > 21                |
+|            |               | longest_ep_NTx40     |                     |
+| Rice       | Total Precip  | optimal              | 1500 – 2000         |
+|            |               | moderate_stress_low  | 1250 – 1500         |
+|            |               | moderate_stress_up   | 2000 – 3000         |
+|            |               | severe_stress_low    | 1000 – 1250         |
+|            |               | severe_stress_up     | 3000 – 4000         |
+|            |               | extreme_stress_low   | None – 1000         |
+|            |               | extreme_stress_up    | 4000 – None         |
+|            | TAVG          | optimal              | 20 – 30             |
+|            |               | moderate_stress_low  | 15 – 20             |
+|            |               | moderate_stress_up   | 30 – 33             |
+|            |               | severe_stress_low    | 10 – 15             |
+|            |               | severe_stress_up     | 33 – 36             |
+|            |               | extreme_stress_low   | None – 10           |
+|            |               | extreme_stress_up    | 36 – None           |
+|            | NTx30         | moderate_stress      | > 7                 |
+|            |               | severe_stress        | > 14                |
+|            |               | extreme_stress       | > 21                |
+|            |               | longest_ep_NTx30     |                     |
+|            | NTx35         | moderate_stress      | > 7                 |
+|            |               | severe_stress        | > 14                |
+|            |               | extreme_stress       | > 21                |
+|            |               | longest_ep_NTx35     |                     |
+|            | NTx36         | moderate_stress      | > 1                 |
+|            |               | severe_stress        | > 5                 |
+|            |               | extreme_stress       | > 10                |
+|            |               | longest_ep_NTx36     |                     |
+|            | NTx40         | moderate_stress      | > 7                 |
+|            |               | severe_stress        | > 14                |
+|            |               | extreme_stress       | > 21                |
+|            |               | longest_ep_NTx40     |                     |
+
+
+
 ## Livestock Heat Stress (Thermal Heat Index - THI)
 
 Thermal Heat Index (THI) is a widely used indicator to assess heat stress levels in livestock, based on temperature thresholds that impact animal health, productivity, and welfare. This section summarizes THI ranges for cattle using daily maximum temperatures and for multiple livestock species using daily mean temperatures. 

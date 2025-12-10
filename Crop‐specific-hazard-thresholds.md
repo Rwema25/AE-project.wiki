@@ -603,24 +603,6 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 | Maize| NTx47| Extreme| >| 10|
 | Maize| NTx47| Longest_ep_NTx47| ≥ | 2|
 
-
-## TAVG
-|Year| Variable| Season_average_value | NTAVG_m (1 day)|NTAVG_m episode (≥ 2 days)| Maximum episode length NTAVG_m| Mean episode length NTAVG_m | NTAVG_s (1 day)|NTAVG_s episode (≥ 2 days)| Maximum episode length NTAVG_s| Mean episode length NTAVG_s | NTAVG_e (1 day)|NTAVG_e episode (≥ 2 days)| Maximum episode length NTAVG_e| Mean episode length NTAVG_e | 
-|----------|------------|------------|--------------|---------------|----------------|------|-----|-----|-----|----|----|-----|----|----|
-| 1991  |  TAVG  |    |   |   |   |  |   |    |    |   |   |   |  |  |
-|  1992 |  TAVG    |    |   |   |   |  |   |    |    |   |   |   |  |  |
-|  1993 | TAVG     |    |   |   |   |  |   |    |    |   |   |   |  |  |
-| .  |  TAVG    |    |   |   |   |  |   |    |    |   |   |   |  |  |
-| .  |  TAVG    |    |   |   |   |  |   |    |    |   |   |   |  |  |
-| .  | TAVG     |    |   |   |   |  |   |    |    |   |   |   |  |  |
-| .  |  TAVG    |    |   |   |   |  |   |    |    |   |   |   |  |  |
-|  . | TAVG     |    |   |   |   |  |   |    |    |   |   |   |  |  |
-| .  |  TAVG    |    |   |   |   |  |   |    |    |   |   |   |  |  |
-|  . | TAVG     |    |   |   |   |  |   |    |    |   |   |   |  |  |
-| .  |  TAVG    |    |   |   |   |  |   |    |    |   |   |   |  |  |
-| .  |  TAVG    |    |   |   |   |  |   |    |    |   |   |   |  |  |
-| 2020  | TAVG     |    |   |   |   |  |   |    |    |   |   |   |  |  |
-
 #### New Hazards Table 2
 
 | Crop       | Variable      | Stress Category       | Range (min, max)     |
@@ -639,25 +621,25 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 |            |               | severe_stress_up     | 28.5 – 32           |
 |            |               | extreme_stress_low   | None – 7            |
 |            |               | extreme_stress_up    | 32 – None           |
-|            | NTx25         | moderate_stress      | > 7                 |
-|            |               | severe_stress        | > 14                |
-|            |               | extreme_stress       | > 21                |
+|            | NTx25         | moderate_stress      | 7 < M ≤ 14          |
+|            |               | severe_stress        | 14 < S ≤ 21         |
+|            |               | extreme_stress       | 21 < E ≤ 999        |
 |            |               | longest_ep_NTx25     |                     |
-|            | NTx29         | moderate_stress      | > 7                 |
-|            |               | severe_stress        | > 14                |
-|            |               | extreme_stress       | > 21                |
+|            | NTx29         | moderate_stress      | 7 < M ≤ 14          |
+|            |               | severe_stress        | 14 < S ≤ 21         |
+|            |               | extreme_stress       | 21 < E ≤ 999        |
 |            |               | longest_ep_NTx29     |                     |
-|            | NTx32         | moderate_stress      | > 1                 |
-|            |               | severe_stress        | > 5                 |
-|            |               | extreme_stress       | > 10                |
+|            | NTx32         | moderate_stress      | 1 < M ≤ 5           |
+|            |               | severe_stress        | 5 < S ≤ 10          |
+|            |               | extreme_stress       | 10 < E ≤ 999        |
 |            |               | longest_ep_NTx32     |                     |
-|            | NTx35         | moderate_stress      | > 7                 |
-|            |               | severe_stress        | > 14                |
-|            |               | extreme_stress       | > 21                |
+|            | NTx35         | moderate_stress      | 7 < M ≤ 14                 |
+|            |               | severe_stress        | 14 < S ≤ 21                 |
+|            |               | extreme_stress       | 21 < E ≤ 999                |
 |            |               | longest_ep_NTx35     |                     |
-|            | NTx40         | moderate_stress      | > 7                 |
-|            |               | severe_stress        | > 14                |
-|            |               | extreme_stress       | > 21                |
+|            | NTx40         | moderate_stress      | 7 < M ≤ 14                 |
+|            |               | severe_stress        | 14 < S ≤ 21                |
+|            |               | extreme_stress       | 21 < E ≤ 999                |
 |            |               | longest_ep_NTx40     |                     |
 | Maize      | Total Precip  | optimal              | 600 – 1200          |
 |            |               | moderate_stress_low  | 500 – 600           |
@@ -673,21 +655,21 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 |            |               | severe_stress_up     | 36 – 40             |
 |            |               | extreme_stress_low   | None – 14           |
 |            |               | extreme_stress_up    | 40 – None           |
-|            | NTx33         | moderate_stress      | > 7                 |
-|            |               | severe_stress        | > 14                |
-|            |               | extreme_stress       | > 21                |
+|            | NTx33         | moderate_stress      | 7 < M ≤ 14                 |
+|            |               | severe_stress        | 14 < S ≤ 21                |
+|            |               | extreme_stress       | 21 < E ≤ 999                |
 |            |               | longest_ep_NTx33    |                     |
-|            | NTx35         | moderate_stress      | > 7                 |
-|            |               | severe_stress        | > 14                |
-|            |               | extreme_stress       | > 21                |
+|            | NTx35         | moderate_stress      | 7 < M ≤ 14                 |
+|            |               | severe_stress        | 14 < S ≤ 21                |
+|            |               | extreme_stress       | 21 < E ≤ 999                |
 |            |               | longest_ep_NTx35     |                     |
-|            | NTx40         | moderate_stress      | > 7                 |
-|            |               | severe_stress        | > 14                |
-|            |               | extreme_stress       | > 21                |
+|            | NTx40         | moderate_stress      | 7 < M ≤ 14                 |
+|            |               | severe_stress        | 14 < S ≤ 21                |
+|            |               | extreme_stress       | 21 < E ≤ 999                |
 |            |               | longest_ep_NTx40     |                     |
-|            | NTx47         | moderate_stress      | > 1                 |
-|            |               | severe_stress        | > 5                 |
-|            |               | extreme_stress       | > 10                |
+|            | NTx47         | moderate_stress      | 1 < M ≤ 5                 |
+|            |               | severe_stress        | 5 < S ≤ 10                 |
+|            |               | extreme_stress       | 10 < E ≤ 999                |
 |            |               | longest_ep_NTx47     |                     |
 | Pearl- millet | Total Precip  | optimal           | 400 – 900           |
 |            |               | moderate_stress_low  | 300 – 400           |
@@ -703,17 +685,17 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 |            |               | severe_stress_up     | 37.5 – 40           |
 |            |               | extreme_stress_low   | None – 12           |
 |            |               | extreme_stress_up    | 40 – None           |
-|            | NTx35         | moderate_stress      | > 7                 |
-|            |               | severe_stress        | > 14                |
-|            |               | extreme_stress       | > 21                |
+|            | NTx35         | moderate_stress      | 7 < M ≤ 14                 |
+|            |               | severe_stress        | 14 < S ≤ 21                |
+|            |               | extreme_stress       | 21 < E ≤ 999                |
 |            |               | longest_ep_NTx35    |                     |
-|            | NTx38         | moderate_stress      | > 7                 |
-|            |               | severe_stress        | > 14                |
-|            |               | extreme_stress       | > 21                |
+|            | NTx38         | moderate_stress      | 7 < M ≤ 14                |
+|            |               | severe_stress        | 14 < S ≤ 21               |
+|            |               | extreme_stress       | 21 < E ≤ 999                |
 |            |               | longest_ep_NTx38     |                     |
-|            | NTx40         | moderate_stress      | > 1                 |
-|            |               | severe_stress        | > 5                 |
-|            |               | extreme_stress       | > 10                |
+|            | NTx40         | moderate_stress      | 1 < M ≤ 5                 |
+|            |               | severe_stress        | 5 < S ≤ 10                 |
+|            |               | extreme_stress       | 10 < E ≤ 999                |
 |            |               | longest_ep_NTx40     |                     |
 | Groundnuts | Total Precip  | optimal              | 600 – 1500          |
 |            |               | moderate_stress_low  | 500 – 600           |
@@ -729,25 +711,25 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 |            |               | severe_stress_up     | 38.5 – 45           |
 |            |               | extreme_stress_low   | None – 10           |
 |            |               | extreme_stress_up    | 45 – None           |
-|            | NTx32         | moderate_stress      | > 7                 |
-|            |               | severe_stress        | > 14                |
-|            |               | extreme_stress       | > 21                |
+|            | NTx32         | moderate_stress      | 7 < M ≤ 14                 |
+|            |               | severe_stress        | 14 < S ≤ 21                |
+|            |               | extreme_stress       | 21 < E ≤ 999                |
 |            |               | longest_ep_NTx32     |                     |
-|            | NTx35         | moderate_stress      | > 7                 |
-|            |               | severe_stress        | > 14                |
-|            |               | extreme_stress       | > 21                |
+|            | NTx35         | moderate_stress      | 7 < M ≤ 14                 |
+|            |               | severe_stress        | 14 < S ≤ 21               |
+|            |               | extreme_stress       | 21 < E ≤ 999                |
 |            |               | longest_ep_NTx35     |                     |
-|            | NTx39         | moderate_stress      | > 7                 |
-|            |               | severe_stress        | > 14                |
-|            |               | extreme_stress       | > 21                |
+|            | NTx39         | moderate_stress      | 7 < M ≤ 14                 |
+|            |               | severe_stress        | 14 < S ≤ 21                |
+|            |               | extreme_stress       | 21 < E ≤ 999                |
 |            |               | longest_ep_NTx39     |                     |
-|            | NTx40         | moderate_stress      | > 7                 |
-|            |               | severe_stress        | > 14                |
-|            |               | extreme_stress       | > 21                |
+|            | NTx40         | moderate_stress      | 7 < M ≤ 14                 |
+|            |               | severe_stress        | 14 < S ≤ 21                |
+|            |               | extreme_stress       | 21 < E ≤ 999                |
 |            |               | longest_ep_NTx40     |                     |
-|            | NTx45         | moderate_stress      | > 1                 |
-|            |               | severe_stress        | > 5                 |
-|            |               | extreme_stress       | > 10                |
+|            | NTx45         | moderate_stress      | 1 < M ≤ 5                 |
+|            |               | severe_stress        | 5 < S ≤ 10                 |
+|            |               | extreme_stress       | 10 < E ≤ 999                |
 |            |               | longest_ep_NTx45     |                     |
 | Sorghum    | Total Precip  | optimal              | 500 – 1000          |
 |            |               | moderate_stress_low  | 400 – 500           |
@@ -763,17 +745,17 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 |            |               | severe_stress_up     | 37.5 – 40           |
 |            |               | extreme_stress_low   | None – 8            |
 |            |               | extreme_stress_up    | 40 – None           |
-|            | NTx35         | moderate_stress      | > 7                 |
-|            |               | severe_stress        | > 14                |
-|            |               | extreme_stress       | > 21                |
+|            | NTx35         | moderate_stress      | 7 < M ≤ 14                 |
+|            |               | severe_stress        | 14 < S ≤ 21                |
+|            |               | extreme_stress       | 21 < E ≤ 999                |
 |            |               | longest_ep_NTx35     |                     |
-|            | NTx38         | moderate_stress      | > 7                 |
-|            |               | severe_stress        | > 14                |
-|            |               | extreme_stress       | > 21                |
+|            | NTx38         | moderate_stress      | 7 < M ≤ 14                 |
+|            |               | severe_stress        | 14 < S ≤ 21               |
+|            |               | extreme_stress       | 21 < E ≤ 999                |
 |            |               | longest_ep_NTx38     |                     |
-|            | NTx40         | moderate_stress      | > 1                 |
-|            |               | severe_stress        | > 5                 |
-|            |               | extreme_stress       | > 10                |
+|            | NTx40         | moderate_stress      | 1 < M ≤ 5                 |
+|            |               | severe_stress        | 5 < S ≤ 10                 |
+|            |               | extreme_stress       | 10 < E ≤ 999                |
 |            |               | longest_ep_NTx40     |                     |
 | Cassava    | Total Precip  | optimal              | 1000 – 1500         |
 |            |               | moderate_stress_low  | 750 – 1000          |
@@ -789,21 +771,21 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 |            |               | severe_stress_up     | 32 – 35             |
 |            |               | extreme_stress_low   | None – 10           |
 |            |               | extreme_stress_up    | 35 – None           |
-|            | NTx29         | moderate_stress      | > 7                 |
-|            |               | severe_stress        | > 14                |
-|            |               | extreme_stress       | > 21                |
+|            | NTx29         | moderate_stress      | 7 < M ≤ 14                 |
+|            |               | severe_stress        | 14 < S ≤ 21                |
+|            |               | extreme_stress       | 21 < E ≤ 999                |
 |            |               | longest_ep_NTx29     |                     |
-|            | NTx32         | moderate_stress      | > 7                 |
-|            |               | severe_stress        | > 14                |
-|            |               | extreme_stress       | > 21                |
+|            | NTx32         | moderate_stress      | 7 < M ≤ 14                 |
+|            |               | severe_stress        | 14 < S ≤ 21                |
+|            |               | extreme_stress       | 21 < E ≤ 999                |
 |            |               | longest_ep_NTx32     |                     |
-|            | NTx35         | moderate_stress      | > 1                 |
-|            |               | severe_stress        | > 5                 |
-|            |               | extreme_stress       | > 10                |
+|            | NTx35         | moderate_stress      | 1 < M ≤ 5                 |
+|            |               | severe_stress        | 5 < S ≤ 10                 |
+|            |               | extreme_stress       | 10 < E ≤ 999                |
 |            |               | longest_ep_NTx35     |                     |
-|            | NTx40         | moderate_stress      | > 7                 |
-|            |               | severe_stress        | > 14                |
-|            |               | extreme_stress       | > 21                |
+|            | NTx40         | moderate_stress      | 7 < M ≤ 14                 |
+|            |               | severe_stress        | 14 < S ≤ 21                |
+|            |               | extreme_stress       | 21 < E ≤ 999                |
 |            |               | longest_ep_NTx40     |                     |
 | Rice       | Total Precip  | optimal              | 1500 – 2000         |
 |            |               | moderate_stress_low  | 1250 – 1500         |
@@ -819,21 +801,21 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 |            |               | severe_stress_up     | 33 – 36             |
 |            |               | extreme_stress_low   | None – 10           |
 |            |               | extreme_stress_up    | 36 – None           |
-|            | NTx30         | moderate_stress      | > 7                 |
-|            |               | severe_stress        | > 14                |
-|            |               | extreme_stress       | > 21                |
+|            | NTx30         | moderate_stress      | 7 < M ≤ 14                 |
+|            |               | severe_stress        | 14 < S ≤ 21                |
+|            |               | extreme_stress       | 21 < E ≤ 999                |
 |            |               | longest_ep_NTx30     |                     |
-|            | NTx35         | moderate_stress      | > 7                 |
-|            |               | severe_stress        | > 14                |
-|            |               | extreme_stress       | > 21                |
+|            | NTx35         | moderate_stress      | 7 < M ≤ 14                 |
+|            |               | severe_stress        | 14 < S ≤ 21                |
+|            |               | extreme_stress       | 21 < E ≤ 999                |
 |            |               | longest_ep_NTx35     |                     |
-|            | NTx36         | moderate_stress      | > 1                 |
-|            |               | severe_stress        | > 5                 |
-|            |               | extreme_stress       | > 10                |
+|            | NTx36         | moderate_stress      | 7 < M ≤ 14                 |
+|            |               | severe_stress        | 14 < S ≤ 21                 |
+|            |               | extreme_stress       | 21 < E ≤ 999                |
 |            |               | longest_ep_NTx36     |                     |
-|            | NTx40         | moderate_stress      | > 7                 |
-|            |               | severe_stress        | > 14                |
-|            |               | extreme_stress       | > 21                |
+|            | NTx40         | moderate_stress      | 7 < M ≤ 14                 |
+|            |               | severe_stress        | 14 < S ≤ 21                |
+|            |               | extreme_stress       | 21 < E ≤ 999                |
 |            |               | longest_ep_NTx40     |                     |
 | Yams      | Total Precip   | optimal              | 1000 – 1500         |
 |            |               | moderate_stress_low  | 900 – 1000           |
@@ -849,21 +831,21 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 |            |               | severe_stress_up     | 35 – 38             |
 |            |               | extreme_stress_low   | None – 15           |
 |            |               | extreme_stress_up    | 38 – None           |
-|            | NTx32         | moderate_stress      | > 7                 |
-|            |               | severe_stress        | > 14                |
-|            |               | extreme_stress       | > 21                |
+|            | NTx32         | moderate_stress      | 7 < M ≤ 14                 |
+|            |               | severe_stress        | 14 < S ≤ 21                |
+|            |               | extreme_stress       | 21 < E ≤ 999                |
 |            |               | longest_ep_NTx32     |                     |
-|            | NTx35         | moderate_stress      | > 7                 |
-|            |               | severe_stress        | > 14                |
-|            |               | extreme_stress       | > 21                |
+|            | NTx35         | moderate_stress      | 7 < M ≤ 14                 |
+|            |               | severe_stress        | 14 < S ≤ 21                |
+|            |               | extreme_stress       | 21 < E ≤ 999                |
 |            |               | longest_ep_NTx35     |                     |
-|            | NTx38         | moderate_stress      | > 1                 |
-|            |               | severe_stress        | > 5                 |
-|            |               | extreme_stress       | > 10                |
+|            | NTx38         | moderate_stress      | 1 < M ≤ 5                 |
+|            |               | severe_stress        | 5 < S ≤ 10                 |
+|            |               | extreme_stress       | 10 < E ≤ 999                |
 |            |               | longest_ep_NTx38     |                     |
-|            | NTx40         | moderate_stress      | > 1                 |
-|            |               | severe_stress        | > 5                 |
-|            |               | extreme_stress       | > 10                |
+|            | NTx40         | moderate_stress      | 1 < M ≤ 5                 |
+|            |               | severe_stress        | 5 < S ≤ 10                 |
+|            |               | extreme_stress       | 10 < E ≤ 999                |
 |            |               | longest_ep_NTx40     |                     |
 |Sweet potato| Total Precip  | optimal              | 750 – 2000          |
 |            |               | moderate_stress_low  | 550 – 750           |
@@ -879,25 +861,25 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 |            |               | severe_stress_up     | 33 – 38             |
 |            |               | extreme_stress_low   | None – 10           |
 |            |               | extreme_stress_up    | 38 – None           |
-|            | NTx28         | moderate_stress      | > 7                 |
-|            |               | severe_stress        | > 14                |
-|            |               | extreme_stress       | > 21                |
+|            | NTx28         | moderate_stress      | 7 < M ≤ 14                 |
+|            |               | severe_stress        | 14 < S ≤ 21                |
+|            |               | extreme_stress       | 21 < E ≤ 999                |
 |            |               | longest_ep_NTx28     |                     |
-|            | NTx33         | moderate_stress      | > 7                 |
-|            |               | severe_stress        | > 14                |
-|            |               | extreme_stress       | > 21                |
+|            | NTx33         | moderate_stress      | 7 < M ≤ 14                 |
+|            |               | severe_stress        | 14 < S ≤ 21                |
+|            |               | extreme_stress       | 21 < E ≤ 999                |
 |            |               | longest_ep_NTx33     |                     |
-|            | NTx35         | moderate_stress      | > 7                 |
-|            |               | severe_stress        | > 14                |
-|            |               | extreme_stress       | > 21                |
+|            | NTx35         | moderate_stress      | 7 < M ≤ 14                 |
+|            |               | severe_stress        | 14 < S ≤ 21                |
+|            |               | extreme_stress       | 21 < E ≤ 999                |
 |            |               | longest_ep_NTx35     |                     |
-|            | NTx38         | moderate_stress      | > 1                 |
-|            |               | severe_stress        | > 5                 |
-|            |               | extreme_stress       | > 10                |
+|            | NTx38         | moderate_stress      | 1 < M ≤ 5                 |
+|            |               | severe_stress        | 5 < S ≤ 10                 |
+|            |               | extreme_stress       | 10 < E ≤ 999                |
 |            |               | longest_ep_NTx38     |                     |
-|            | NTx40         | moderate_stress      | > 1                 |
-|            |               | severe_stress        | > 5                 |
-|            |               | extreme_stress       | > 10                |
+|            | NTx40         | moderate_stress      | 1 < M ≤ 5                 |
+|            |               | severe_stress        | 5 < S ≤ 10                 |
+|            |               | extreme_stress       | 10 < E ≤ 999                |
 |            |               | longest_ep_NTx40     |                     |
 |Wheat       | Total Precip  | optimal              | 750 – 900           |
 |            |               | moderate_stress_low  | 525 – 750           |
@@ -913,25 +895,25 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 |            |               | severe_stress_up     | 25 – 27             |
 |            |               | extreme_stress_low   | None – 5            |
 |            |               | extreme_stress_up    | 27 – None           |
-|            | NTx23         | moderate_stress      | > 7                 |
-|            |               | severe_stress        | > 14                |
-|            |               | extreme_stress       | > 21                |
+|            | NTx23         | moderate_stress      | 7 < M ≤ 14                |
+|            |               | severe_stress        | 14 < S ≤ 21                |
+|            |               | extreme_stress       | 21 < E ≤ 999                |
 |            |               | longest_ep_NTx23     |                     |
-|            | NTx25         | moderate_stress      | > 7                 |
-|            |               | severe_stress        | > 14                |
-|            |               | extreme_stress       | > 21                |
+|            | NTx25         | moderate_stress      | 7 < M ≤ 14                 |
+|            |               | severe_stress        | 14 < S ≤ 21                |
+|            |               | extreme_stress       | 21 < E ≤ 999                |
 |            |               | longest_ep_NTx25     |                     |
-|            | NTx27         | moderate_stress      | > 1                 |
-|            |               | severe_stress        | > 5                 |
-|            |               | extreme_stress       | > 10                |
+|            | NTx27         | moderate_stress      | 1 < M ≤ 5                 |
+|            |               | severe_stress        | 5 < S ≤ 10                 |
+|            |               | extreme_stress       | 10 < E ≤ 999                |
 |            |               | longest_ep_NTx27     |                     |
-|            | NTx35         | moderate_stress      | > 7                 |
-|            |               | severe_stress        | > 14                |
-|            |               | extreme_stress       | > 21                |
+|            | NTx35         | moderate_stress      | 7 < M ≤ 14                 |
+|            |               | severe_stress        | 14 < S ≤ 21                |
+|            |               | extreme_stress       | 21 < E ≤ 999                |
 |            |               | longest_ep_NTx35     |                     |
-|            | NTx40         | moderate_stress      | > 1                 |
-|            |               | severe_stress        | > 5                 |
-|            |               | extreme_stress       | > 10                |
+|            | NTx40         | moderate_stress      | 1 < M ≤ 5                 |
+|            |               | severe_stress        | 5 < S ≤ 10                 |
+|            |               | extreme_stress       | 10 < E ≤ 999                |
 |            |               | longest_ep_NTx40     |                     |
 |Cowpea       | Total Precip  | optimal              | 500 – 1500         |
 |            |               | moderate_stress_low  | 400 – 500           |
@@ -947,17 +929,17 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 |            |               | severe_stress_up     | 37.5 – 40           |
 |            |               | extreme_stress_low   | None – 15           |
 |            |               | extreme_stress_up    | 40 – None           |
-|            | NTx35         | moderate_stress      | > 7                 |
-|            |               | severe_stress        | > 14                |
-|            |               | extreme_stress       | > 21                |
+|            | NTx35         | moderate_stress      | 7 < M ≤ 14                 |
+|            |               | severe_stress        | 14 < S ≤ 21                |
+|            |               | extreme_stress       | 21 < E ≤ 999                |
 |            |               | longest_ep_NTx35     |                     |
-|            | NTx38         | moderate_stress      | > 7                 |
-|            |               | severe_stress        | > 14                |
-|            |               | extreme_stress       | > 21                |
+|            | NTx38         | moderate_stress      | 7 < M ≤ 14                 |
+|            |               | severe_stress        | 14 < S ≤ 21                |
+|            |               | extreme_stress       | 21 < E ≤ 999                |
 |            |               | longest_ep_NTx38     |                     |
-|            | NTx40         | moderate_stress      | > 1                 |
-|            |               | severe_stress        | > 5                 |
-|            |               | extreme_stress       | > 10                |
+|            | NTx40         | moderate_stress      | 1 < M ≤ 5                  |
+|            |               | severe_stress        | 5 < S ≤ 10                 |
+|            |               | extreme_stress       | 10 < E ≤ 999                |
 |            |               | longest_ep_NTx40     |                     |
 |Pigeon peas | Total Precip  | optimal              | 600 – 1500          |
 |            |               | moderate_stress_low  | 500 – 600           |
@@ -973,21 +955,21 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 |            |               | severe_stress_up     | 41.5 – 45           |
 |            |               | extreme_stress_low   | None – 10           |
 |            |               | extreme_stress_up    | 45 – None           |
-|            | NTx38         | moderate_stress      | > 7                 |
-|            |               | severe_stress        | > 14                |
-|            |               | extreme_stress       | > 21                |
+|            | NTx38         | moderate_stress      | 7 < M ≤ 14                 |
+|            |               | severe_stress        | 14 < S ≤ 21                |
+|            |               | extreme_stress       | 21 < E ≤ 999                |
 |            |               | longest_ep_NTx38     |                     |
-|            | NTx40         | moderate_stress      | > 1                 |
-|            |               | severe_stress        | > 5                 |
-|            |               | extreme_stress       | > 10                |
+|            | NTx40         | moderate_stress      | 1 < M ≤ 5                  |
+|            |               | severe_stress        | 5 < S ≤ 10                 |
+|            |               | extreme_stress       | 10 < E ≤ 999                |
 |            |               | longest_ep_NTx40     |                     |
-|            | NTx42         | moderate_stress      | > 7                 |
-|            |               | severe_stress        | > 14                |
-|            |               | extreme_stress       | > 21                |
+|            | NTx42         | moderate_stress      | 7 < M ≤ 14                 |
+|            |               | severe_stress        | 14 < S ≤ 21                |
+|            |               | extreme_stress       | 21 < E ≤ 999                |
 |            |               | longest_ep_NTx42     |                     |
-|            | NTx45         | moderate_stress      | > 1                 |
-|            |               | severe_stress        | > 5                 |
-|            |               | extreme_stress       | > 10                |
+|            | NTx45         | moderate_stress      | 1 < M ≤ 5                  |
+|            |               | severe_stress        | 5 < S ≤ 10                 |
+|            |               | extreme_stress       | 10 < E ≤ 999                |
 |            |               | longest_ep_NTx45     |                     |
 |Sesame seeds| Total Precip  | optimal              | 500 – 1000          |
 |            |               | moderate_stress_low  | 400 – 500           |
@@ -1003,17 +985,17 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 |            |               | severe_stress_up     | 35 – 40             |
 |            |               | extreme_stress_low   | None – 10           |
 |            |               | extreme_stress_up    | 40 – None           |
-|            | NTx30         | moderate_stress      | > 7                 |
-|            |               | severe_stress        | > 14                |
-|            |               | extreme_stress       | > 21                |
+|            | NTx30         | moderate_stress      | 7 < M ≤ 14                 |
+|            |               | severe_stress        | 14 < S ≤ 21                |
+|            |               | extreme_stress       | 21 < E ≤ 999                |
 |            |               | longest_ep_NTx30     |                     |
-|            | NTx35         | moderate_stress      | > 7                 |
-|            |               | severe_stress        | > 14                |
-|            |               | extreme_stress       | > 21                |
+|            | NTx35         | moderate_stress      | 7 < M ≤ 14                 |
+|            |               | severe_stress        | 14 < S ≤ 21                |
+|            |               | extreme_stress       | 21 < E ≤ 999                |
 |            |               | longest_ep_NTx35     |                     |
-|            | NTx40         | moderate_stress      | > 1                 |
-|            |               | severe_stress        | > 5                 |
-|            |               | extreme_stress       | > 10                |
+|            | NTx40         | moderate_stress      | 1 < M ≤ 5                 |
+|            |               | severe_stress        | 5 < S ≤ 10                 |
+|            |               | extreme_stress       | 10 < E ≤ 999                |
 |            |               | longest_ep_NTx40     |                     |
 | Generic    | NDWL0         | moderate_stress      |  2 - 5              |
 |            |               | severe_stress        |  5 - 8              |

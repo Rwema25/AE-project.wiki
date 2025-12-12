@@ -997,21 +997,314 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 |            |               | severe_stress        | 5 < S ≤ 10                 |
 |            |               | extreme_stress       | 10 < E ≤ 999                |
 |            |               | longest_ep_NTx40     |                     |
-| Generic    | NDWL0         | moderate_stress      |  2 - 5              |
-|            |               | severe_stress        |  5 - 8              |
-|            |               | extreme_stress       |  > 8                |
-| Generic    | NDWS          | moderate_stress      | 15 - 20             |
-|            |               | severe_stress        | 20 - 25             |
-|            |               | extreme_stress       | > 25                |
-| Generic    | TAI           | moderate_stress      | 40 - 60             |
-|            |               | severe_stress        | 60 - 80             |
-|            |               | extreme_stress       | > 80                |
-| Generic    | THI_max       | moderate_stress      | 73 - 78             |
-|            |               | severe_stress        | 79 - 89             |
-|            |               | extreme_stress       | > 89                |
-| Generic    | NDD           | moderate_stress      | 15 - 20             |
-|            |               | severe_stress        | 20 - 25             |
-|            |               | extreme_stress       | > 25                |
+| Generic    | NDWL0         | moderate_stress      |  2 < M ≤ 5              |
+|            |               | severe_stress        |  5 < S ≤ 8              |
+|            |               | extreme_stress       |  8 < E ≤ 999                |
+| Generic    | NDWS          | moderate_stress      | 15 < M ≤ 20             |
+|            |               | severe_stress        | 20 < S ≤ 25             |
+|            |               | extreme_stress       | 25 < E ≤ 999               |
+| Generic    | TAI           | moderate_stress      | 40 < M ≤ 60             |
+|            |               | severe_stress        | 60 < S ≤ 80             |
+|            |               | extreme_stress       | 80 < E ≤ 999               |
+| Generic    | THI_max       | moderate_stress      | 72 < M ≤ 78             |
+|            |               | severe_stress        | 78 < S ≤ 89             |
+|            |               | extreme_stress       | 89 < E ≤ 999               |
+| Generic    | THI_mean       | moderate_stress      | 72 < M ≤ 78             |
+|            |               | severe_stress        | 78 < S ≤ 89             |
+|            |               | extreme_stress       | 89 < E ≤ 999               |
+| Generic    | NDD           | moderate_stress      | 15 < M ≤  20             |
+|            |               | severe_stress        | 20 < S ≤ 25             |
+|            |               | extreme_stress       | 25 < E ≤ 999             |
+|            |               |                      |                     |
+| **Livestock**| **Variable**    | **Stress Category**    | **Range (min, max)**  |
+|Cattle-tropical| Total Precip  | moderate_stress_low  | 400 – 500           |
+|               |               | moderate_stress_up   | 1200 – 1600         |
+|               |               | severe_stress_low    | 300 - 400           |
+|               |               | severe_stress_up     | 1600 - 1800         |
+|               |               | extreme_stress_low   | None – 300          |
+|               |               | extreme_stress_up    | 1800 – None         |
+|               | NDWL0       | moderate_stress      |  2 < M ≤ 5         |
+|               |             | severe_stress        |  5 < S ≤ 8         |
+|               |             | extreme_stress       |  8 < E ≤ 999       |
+|               | NDWS        | moderate_stress      |  15 < M ≤ 20       |
+|               |             | severe_stress        |  20 < S ≤ 25       |
+|               |             | extreme_stress       |  25 < E ≤ 999       |
+|               | NTx35       | moderate_stress      |  7 < M ≤ 14       |
+|               |             | severe_stress        |  14 < S ≤ 21       |
+|               |             | extreme_stress       |  21 < E ≤ 999       |
+|            |               | longest_ep_NTx35     |                     |
+|            | NTx40         | moderate_stress      | 1 < M ≤ 5                 |
+|            |               | severe_stress        | 5 < S ≤ 10                 |
+|            |               | extreme_stress       | 10 < E ≤ 999                |
+|            |               | longest_ep_NTx40     |                     |
+|            | TAI         | moderate_stress      | 40 < M ≤ 60                 |
+|            |               | severe_stress        | 60 < S ≤ 80                 |
+|            |               | extreme_stress       | 80 < E ≤ 999                |
+|            | THI_mean      | moderate_stress      | 74 < M ≤ 82                 |
+|            |               | severe_stress        | 82 < S ≤ 94                 |
+|            |               | extreme_stress       | 94 < E ≤ 999                |
+|            | THI_max       | moderate_stress      | 74 < M ≤ 82                 |
+|            |               | severe_stress        | 82 < S ≤ 94                 |
+|            |               | extreme_stress       | 94 < E ≤ 999                |
+|Cattle-highland| Total Precip  | moderate_stress_low  | 400 – 500           |
+|               |               | moderate_stress_up   | 1200 – 1600         |
+|               |               | severe_stress_low    | 300 - 400           |
+|               |               | severe_stress_up     | 1600 - 1800         |
+|               |               | extreme_stress_low   | None – 300          |
+|               |               | extreme_stress_up    | 1800 – None         |
+|               | NDWL0       | moderate_stress      |  2 < M ≤ 5         |
+|               |             | severe_stress        |  5 < S ≤ 8         |
+|               |             | extreme_stress       |  8 < E ≤ 999       |
+|               | NDWS        | moderate_stress      |  15 < M ≤ 20       |
+|               |             | severe_stress        |  20 < S ≤ 25       |
+|               |             | extreme_stress       |  25 < E ≤ 999       |
+|               | NTx35       | moderate_stress      |  7 < M ≤ 14       |
+|               |             | severe_stress        |  14 < S ≤ 21       |
+|               |             | extreme_stress       |  21 < E ≤ 999       |
+|            |               | longest_ep_NTx35     |                     |
+|            | NTx40         | moderate_stress      | 1 < M ≤ 5                 |
+|            |               | severe_stress        | 5 < S ≤ 10                 |
+|            |               | extreme_stress       | 10 < E ≤ 999                |
+|            |               | longest_ep_NTx40     |                     |
+|            | TAI         | moderate_stress      | 40 < M ≤ 60                 |
+|            |               | severe_stress        | 60 < S ≤ 80                 |
+|            |               | extreme_stress       | 80 < E ≤ 999                |
+|            | THI_mean      | moderate_stress      | 72 < M ≤ 79                 |
+|            |               | severe_stress        | 79 < S ≤ 89                 |
+|            |               | extreme_stress       | 89 < E ≤ 999                |
+|            | THI_max       | moderate_stress      | 72 < M ≤ 79                 |
+|            |               | severe_stress        | 79 < S ≤ 89                 |
+|            |               | extreme_stress       | 89 < E ≤ 999                |
+|Goats-tropical| Total Precip  | moderate_stress_low  | 400 – 500           |
+|               |               | moderate_stress_up   | 1200 – 1600         |
+|               |               | severe_stress_low    | 300 - 400           |
+|               |               | severe_stress_up     | 1600 - 1800         |
+|               |               | extreme_stress_low   | None – 300          |
+|               |               | extreme_stress_up    | 1800 – None         |
+|               | NDWL0       | moderate_stress      |  2 < M ≤ 5         |
+|               |             | severe_stress        |  5 < S ≤ 8         |
+|               |             | extreme_stress       |  8 < E ≤ 999       |
+|               | NDWS        | moderate_stress      |  15 < M ≤ 20       |
+|               |             | severe_stress        |  20 < S ≤ 25       |
+|               |             | extreme_stress       |  25 < E ≤ 999       |
+|               | NTx35       | moderate_stress      |  7 < M ≤ 14       |
+|               |             | severe_stress        |  14 < S ≤ 21       |
+|               |             | extreme_stress       |  21 < E ≤ 999       |
+|            |               | longest_ep_NTx35     |                     |
+|            | NTx40         | moderate_stress      | 1 < M ≤ 5                 |
+|            |               | severe_stress        | 5 < S ≤ 10                 |
+|            |               | extreme_stress       | 10 < E ≤ 999                |
+|            |               | longest_ep_NTx40     |                     |
+|            | TAI         | moderate_stress      | 40 < M ≤ 60                 |
+|            |               | severe_stress        | 60 < S ≤ 80                 |
+|            |               | extreme_stress       | 80 < E ≤ 999                |
+|            | THI_mean      | moderate_stress      | 74 < M ≤ 82                 |
+|            |               | severe_stress        | 82 < S ≤ 94                 |
+|            |               | extreme_stress       | 94 < E ≤ 999                |
+|            | THI_max       | moderate_stress      | 74 < M ≤ 82                 |
+|            |               | severe_stress        | 82 < S ≤ 94                 |
+|            |               | extreme_stress       | 94 < E ≤ 999                |
+|Goats-highland| Total Precip  | moderate_stress_low  | 400 – 500           |
+|               |               | moderate_stress_up   | 1200 – 1600         |
+|               |               | severe_stress_low    | 300 - 400           |
+|               |               | severe_stress_up     | 1600 - 1800         |
+|               |               | extreme_stress_low   | None – 300          |
+|               |               | extreme_stress_up    | 1800 – None         |
+|               | NDWL0       | moderate_stress      |  2 < M ≤ 5         |
+|               |             | severe_stress        |  5 < S ≤ 8         |
+|               |             | extreme_stress       |  8 < E ≤ 999       |
+|               | NDWS        | moderate_stress      |  15 < M ≤ 20       |
+|               |             | severe_stress        |  20 < S ≤ 25       |
+|               |             | extreme_stress       |  25 < E ≤ 999       |
+|               | NTx35       | moderate_stress      |  7 < M ≤ 14       |
+|               |             | severe_stress        |  14 < S ≤ 21       |
+|               |             | extreme_stress       |  21 < E ≤ 999       |
+|            |               | longest_ep_NTx35     |                     |
+|            | NTx40         | moderate_stress      | 1 < M ≤ 5                 |
+|            |               | severe_stress        | 5 < S ≤ 10                 |
+|            |               | extreme_stress       | 10 < E ≤ 999                |
+|            |               | longest_ep_NTx40     |                     |
+|            | TAI         | moderate_stress      | 40 < M ≤ 60                 |
+|            |               | severe_stress        | 60 < S ≤ 80                 |
+|            |               | extreme_stress       | 80 < E ≤ 999                |
+|            | THI_mean      | moderate_stress      | 72 < M ≤ 79                 |
+|            |               | severe_stress        | 79 < S ≤ 89                 |
+|            |               | extreme_stress       | 89 < E ≤ 999                |
+|            | THI_max       | moderate_stress      | 72 < M ≤ 79                 |
+|            |               | severe_stress        | 79 < S ≤ 89                 |
+|            |               | extreme_stress       | 89 < E ≤ 999                |
+|Sheep-tropical| Total Precip  | moderate_stress_low  | 400 – 500           |
+|               |               | moderate_stress_up   | 1200 – 1600         |
+|               |               | severe_stress_low    | 300 - 400           |
+|               |               | severe_stress_up     | 1600 - 1800         |
+|               |               | extreme_stress_low   | None – 300          |
+|               |               | extreme_stress_up    | 1800 – None         |
+|               | NDWL0       | moderate_stress      |  2 < M ≤ 5         |
+|               |             | severe_stress        |  5 < S ≤ 8         |
+|               |             | extreme_stress       |  8 < E ≤ 999       |
+|               | NDWS        | moderate_stress      |  15 < M ≤ 20       |
+|               |             | severe_stress        |  20 < S ≤ 25       |
+|               |             | extreme_stress       |  25 < E ≤ 999       |
+|               | NTx35       | moderate_stress      |  7 < M ≤ 14       |
+|               |             | severe_stress        |  14 < S ≤ 21       |
+|               |             | extreme_stress       |  21 < E ≤ 999       |
+|            |               | longest_ep_NTx35     |                     |
+|            | NTx40         | moderate_stress      | 1 < M ≤ 5                 |
+|            |               | severe_stress        | 5 < S ≤ 10                 |
+|            |               | extreme_stress       | 10 < E ≤ 999                |
+|            |               | longest_ep_NTx40     |                     |
+|            | TAI         | moderate_stress      | 40 < M ≤ 60                 |
+|            |               | severe_stress        | 60 < S ≤ 80                 |
+|            |               | extreme_stress       | 80 < E ≤ 999                |
+|            | THI_mean      | moderate_stress      | 74 < M ≤ 81                 |
+|            |               | severe_stress        | 81 < S ≤ 93                 |
+|            |               | extreme_stress       | 93 < E ≤ 999                |
+|            | THI_max      | moderate_stress      | 74 < M ≤ 81                 |
+|            |               | severe_stress        | 81 < S ≤ 93                 |
+|            |               | extreme_stress       | 93 < E ≤ 999                |
+|Sheep-highland| Total Precip  | moderate_stress_low  | 400 – 500           |
+|               |               | moderate_stress_up   | 1200 – 1600         |
+|               |               | severe_stress_low    | 300 - 400           |
+|               |               | severe_stress_up     | 1600 - 1800         |
+|               |               | extreme_stress_low   | None – 300          |
+|               |               | extreme_stress_up    | 1800 – None         |
+|               | NDWL0       | moderate_stress      |  2 < M ≤ 5         |
+|               |             | severe_stress        |  5 < S ≤ 8         |
+|               |             | extreme_stress       |  8 < E ≤ 999       |
+|               | NDWS        | moderate_stress      |  15 < M ≤ 20       |
+|               |             | severe_stress        |  20 < S ≤ 25       |
+|               |             | extreme_stress       |  25 < E ≤ 999       |
+|               | NTx35       | moderate_stress      |  7 < M ≤ 14       |
+|               |             | severe_stress        |  14 < S ≤ 21       |
+|               |             | extreme_stress       |  21 < E ≤ 999       |
+|            |               | longest_ep_NTx35     |                     |
+|            | NTx40         | moderate_stress      | 1 < M ≤ 5                 |
+|            |               | severe_stress        | 5 < S ≤ 10                 |
+|            |               | extreme_stress       | 10 < E ≤ 999                |
+|            |               | longest_ep_NTx40     |                     |
+|            | TAI         | moderate_stress      | 40 < M ≤ 60                 |
+|            |               | severe_stress        | 60 < S ≤ 80                 |
+|            |               | extreme_stress       | 80 < E ≤ 999                |
+|            | THI_mean      | moderate_stress      | 72 < M ≤ 78                 |
+|            |               | severe_stress        | 78 < S ≤ 86                 |
+|            |               | extreme_stress       | 86 < E ≤ 999                |
+|            | THI_max       | moderate_stress      | 72 < M ≤ 78                 |
+|            |               | severe_stress        | 78 < S ≤ 86                 |
+|            |               | extreme_stress       | 86 < E ≤ 999                |
+|Pigs-tropical| Total Precip  | moderate_stress_low  | 400 – 500           |
+|               |               | moderate_stress_up   | 1200 – 1600         |
+|               |               | severe_stress_low    | 300 - 400           |
+|               |               | severe_stress_up     | 1600 - 1800         |
+|               |               | extreme_stress_low   | None – 300          |
+|               |               | extreme_stress_up    | 1800 – None         |
+|               | NDWL0       | moderate_stress      |  2 < M ≤ 5         |
+|                 |             | severe_stress        |  5 < S ≤ 8         |
+|                 |             | extreme_stress       |  8 < E ≤ 999       |
+|               | NDWS        | moderate_stress      |  15 < M ≤ 20       |
+|               |             | severe_stress        |  20 < S ≤ 25       |
+|               |             | extreme_stress       |  25 < E ≤ 999       |
+|               | NTx35       | moderate_stress      |  7 < M ≤ 14       |
+|               |             | severe_stress        |  14 < S ≤ 21       |
+|               |             | extreme_stress       |  21 < E ≤ 999       |
+|            |               | longest_ep_NTx35     |                     |
+|            | NTx40         | moderate_stress      | 1 < M ≤ 5                 |
+|            |               | severe_stress        | 5 < S ≤ 10                 |
+|            |               | extreme_stress       | 10 < E ≤ 999                |
+|            |               | longest_ep_NTx40     |                     |
+|            | TAI         | moderate_stress      | 40 < M ≤ 60                 |
+|            |               | severe_stress        | 60 < S ≤ 80                 |
+|            |               | extreme_stress       | 80 < E ≤ 999                |
+|            | THI_mean      | moderate_stress      | 75 < M ≤ 79                 |
+|            |               | severe_stress        | 79 < S ≤ 92                 |
+|            |               | extreme_stress       | 92 < E ≤ 999                |
+|            | THI_max       | moderate_stress      | 75 < M ≤ 79                 |
+|            |               | severe_stress        | 79 < S ≤ 92                 |
+|            |               | extreme_stress       | 92 < E ≤ 999                |
+|Pigs-highland| Total Precip  | moderate_stress_low  | 400 – 500           |
+|               |               | moderate_stress_up   | 1200 – 1600         |
+|               |               | severe_stress_low    | 300 - 400           |
+|               |               | severe_stress_up     | 1600 - 1800         |
+|               |               | extreme_stress_low   | None – 300          |
+|               |               | extreme_stress_up    | 1800 – None         |
+|               | NDWL0       | moderate_stress      |  2 < M ≤ 5         |
+|                 |             | severe_stress        |  5 < S ≤ 8         |
+|                 |             | extreme_stress       |  8 < E ≤ 999       |
+|               | NTx35       | moderate_stress      |  7 < M ≤ 14       |
+|               |             | severe_stress        |  14 < S ≤ 21       |
+|               |             | extreme_stress       |  21 < E ≤ 999       |
+|            |               | longest_ep_NTx35     |                     |
+|            | NTx40         | moderate_stress      | 1 < M ≤ 5                 |
+|            |               | severe_stress        | 5 < S ≤ 10                 |
+|            |               | extreme_stress       | 10 < E ≤ 999                |
+|            |               | longest_ep_NTx40     |                     |
+|            | TAI         | moderate_stress      | 40 < M ≤ 60                 |
+|            |               | severe_stress        | 60 < S ≤ 80                 |
+|            |               | extreme_stress       | 80 < E ≤ 999                |
+|            | THI_mean      | moderate_stress      | 75 < M ≤ 79                 |
+|            |               | severe_stress        | 79 < S ≤ 89                 |
+|            |               | extreme_stress       | 89 < E ≤ 999                |
+|            | THI_max      | moderate_stress      | 75 < M ≤ 79                 |
+|            |               | severe_stress        | 79 < S ≤ 89                 |
+|            |               | extreme_stress       | 89 < E ≤ 999                |
+|Poultry-tropical| Total Precip  | moderate_stress_low  | 400 – 500           |
+|               |               | moderate_stress_up   | 1200 – 1600         |
+|               |               | severe_stress_low    | 300 - 400           |
+|               |               | severe_stress_up     | 1600 - 1800         |
+|               |               | extreme_stress_low   | None – 300          |
+|               |               | extreme_stress_up    | 1800 – None         |
+|               | NDWL0       | moderate_stress      |  2 < M ≤ 5         |
+|               |             | severe_stress        |  5 < S ≤ 8         |
+|               |             | extreme_stress       |  8 < E ≤ 999       |
+|               | NDWS        | moderate_stress      |  15 < M ≤ 20       |
+|               |             | severe_stress        |  20 < S ≤ 25       |
+|               |             | extreme_stress       |  25 < E ≤ 999       |
+|               | NTx35       | moderate_stress      |  7 < M ≤ 14       |
+|               |             | severe_stress        |  14 < S ≤ 21       |
+|               |             | extreme_stress       |  21 < E ≤ 999       |
+|            |               | longest_ep_NTx35     |                     |
+|            | NTx40         | moderate_stress      | 1 < M ≤ 5                 |
+|            |               | severe_stress        | 5 < S ≤ 10                 |
+|            |               | extreme_stress       | 10 < E ≤ 999                |
+|            |               | longest_ep_NTx40     |                     |
+|            | TAI         | moderate_stress      | 40 < M ≤ 60                 |
+|            |               | severe_stress        | 60 < S ≤ 80                 |
+|            |               | extreme_stress       | 80 < E ≤ 999                |
+|            | THI_mean      | moderate_stress      | 74 < M ≤ 79                 |
+|            |               | severe_stress        | 79 < S ≤ 92                 |
+|            |               | extreme_stress       | 92 < E ≤ 999                |
+|            | THI_max      | moderate_stress      | 74 < M ≤ 79                 |
+|            |               | severe_stress        | 79 < S ≤ 92                 |
+|            |               | extreme_stress       | 92 < E ≤ 999                |
+|Poultry-highland| Total Precip  | moderate_stress_low  | 400 – 500           |
+|               |               | moderate_stress_up   | 1200 – 1600         |
+|               |               | severe_stress_low    | 300 - 400           |
+|               |               | severe_stress_up     | 1600 - 1800         |
+|               |               | extreme_stress_low   | None – 300          |
+|               |               | extreme_stress_up    | 1800 – None         |
+|               | NDWL0       | moderate_stress      |  2 < M ≤ 5         |
+|               |             | severe_stress        |  5 < S ≤ 8         |
+|               |             | extreme_stress       |  8 < E ≤ 999       |
+|               | NDWS        | moderate_stress      |  15 < M ≤ 20       |
+|               |             | severe_stress        |  20 < S ≤ 25       |
+|               |             | extreme_stress       |  25 < E ≤ 999       |
+|               | NTx35       | moderate_stress      |  7 < M ≤ 14       |
+|               |             | severe_stress        |  14 < S ≤ 21       |
+|               |             | extreme_stress       |  21 < E ≤ 999       |
+|            |               | longest_ep_NTx35     |                     |
+|            | NTx40         | moderate_stress      | 1 < M ≤ 5                 |
+|            |               | severe_stress        | 5 < S ≤ 10                 |
+|            |               | extreme_stress       | 10 < E ≤ 999                |
+|            |               | longest_ep_NTx40     |                     |
+|            | TAI         | moderate_stress      | 40 < M ≤ 60                 |
+|            |               | severe_stress        | 60 < S ≤ 80                 |
+|            |               | extreme_stress       | 80 < E ≤ 999                |
+|            | THI_mean      | moderate_stress      | 71 < M ≤ 76                 |
+|            |               | severe_stress        | 76 < S ≤ 79                 |
+|            |               | extreme_stress       | 79 < E ≤ 999                |
+|            | THI_max      | moderate_stress      | 71 < M ≤ 76                 |
+|            |               | severe_stress        | 76 < S ≤ 79                 |
+|            |               | extreme_stress       | 79 < E ≤ 999                |
+
 
 ## Livestock Heat Stress (Thermal Heat Index - THI)
 

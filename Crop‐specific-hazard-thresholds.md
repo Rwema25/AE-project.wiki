@@ -1306,29 +1306,6 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 |            |               | extreme_stress       | 79 < E ≤ 999                |
 
 
-## Livestock Heat Stress (Thermal Heat Index - THI)
-
-Thermal Heat Index (THI) is a widely used indicator to assess heat stress levels in livestock, based on temperature thresholds that impact animal health, productivity, and welfare. This section summarizes THI ranges for cattle using daily maximum temperatures and for multiple livestock species using daily mean temperatures. 
-
-### Heat stress for livestock (cattle) calculated using daily maximum temperature (ºC)
-
-| Stress Level     | THI Units (Max Temp)   |
-|------------------|-----------------------|
-| No stress        | ≤ 72                  |
-| Mild stress      | 73–78                 |
-| Moderate stress  | 79–89                 |
-| Severe stress    | ≥ 90                  |
-
-### Heat stress for livestock (multiple species) calculated using daily mean temperature (ºC)
-
-| Species  | THI Units (Mean Temp) |
-|----------|-----------------------|
-| Cattle   | 94                    |
-| Goats    | 94                    |
-| Sheep    | 93                    |
-| Pigs     | 92                    |
-| Poultry  | 92                    |
-
 ## Reference:
 1. [Ecocrop](https://gaez.fao.org/pages/ecocrop-find-plant )
 2. [Concern worldwide: Crop Weather and Climate Vulnerability Profiles](https://admin.concern.net/sites/default/files/media/migrated/crop_weather_and_climate_vulnerability_profiles_.pdf) 

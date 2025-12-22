@@ -1029,14 +1029,6 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 |               | NDWS        | moderate_stress      |  15 < M ≤ 20       |
 |               |             | severe_stress        |  20 < S ≤ 25       |
 |               |             | extreme_stress       |  25 < E ≤ 999       |
-|               | NTx35       | moderate_stress      |  7 < M ≤ 14       |
-|               |             | severe_stress        |  14 < S ≤ 21       |
-|               |             | extreme_stress       |  21 < E ≤ 999       |
-|            |               | longest_ep_NTx35     |                     |
-|            | NTx40         | moderate_stress      | 1 < M ≤ 5                 |
-|            |               | severe_stress        | 5 < S ≤ 10                 |
-|            |               | extreme_stress       | 10 < E ≤ 999                |
-|            |               | longest_ep_NTx40     |                     |
 |            | TAI         | moderate_stress      | 40 < M ≤ 60                 |
 |            |               | severe_stress        | 60 < S ≤ 80                 |
 |            |               | extreme_stress       | 80 < E ≤ 999                |
@@ -1058,14 +1050,6 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 |               | NDWS        | moderate_stress      |  15 < M ≤ 20       |
 |               |             | severe_stress        |  20 < S ≤ 25       |
 |               |             | extreme_stress       |  25 < E ≤ 999       |
-|               | NTx35       | moderate_stress      |  7 < M ≤ 14       |
-|               |             | severe_stress        |  14 < S ≤ 21       |
-|               |             | extreme_stress       |  21 < E ≤ 999       |
-|            |               | longest_ep_NTx35     |                     |
-|            | NTx40         | moderate_stress      | 1 < M ≤ 5                 |
-|            |               | severe_stress        | 5 < S ≤ 10                 |
-|            |               | extreme_stress       | 10 < E ≤ 999                |
-|            |               | longest_ep_NTx40     |                     |
 |            | TAI         | moderate_stress      | 40 < M ≤ 60                 |
 |            |               | severe_stress        | 60 < S ≤ 80                 |
 |            |               | extreme_stress       | 80 < E ≤ 999                |
@@ -1087,14 +1071,6 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 |               | NDWS        | moderate_stress      |  15 < M ≤ 20       |
 |               |             | severe_stress        |  20 < S ≤ 25       |
 |               |             | extreme_stress       |  25 < E ≤ 999       |
-|               | NTx35       | moderate_stress      |  7 < M ≤ 14       |
-|               |             | severe_stress        |  14 < S ≤ 21       |
-|               |             | extreme_stress       |  21 < E ≤ 999       |
-|            |               | longest_ep_NTx35     |                     |
-|            | NTx40         | moderate_stress      | 1 < M ≤ 5                 |
-|            |               | severe_stress        | 5 < S ≤ 10                 |
-|            |               | extreme_stress       | 10 < E ≤ 999                |
-|            |               | longest_ep_NTx40     |                     |
 |            | TAI         | moderate_stress      | 40 < M ≤ 60                 |
 |            |               | severe_stress        | 60 < S ≤ 80                 |
 |            |               | extreme_stress       | 80 < E ≤ 999                |
@@ -1116,14 +1092,6 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 |               | NDWS        | moderate_stress      |  15 < M ≤ 20       |
 |               |             | severe_stress        |  20 < S ≤ 25       |
 |               |             | extreme_stress       |  25 < E ≤ 999       |
-|               | NTx35       | moderate_stress      |  7 < M ≤ 14       |
-|               |             | severe_stress        |  14 < S ≤ 21       |
-|               |             | extreme_stress       |  21 < E ≤ 999       |
-|            |               | longest_ep_NTx35     |                     |
-|            | NTx40         | moderate_stress      | 1 < M ≤ 5                 |
-|            |               | severe_stress        | 5 < S ≤ 10                 |
-|            |               | extreme_stress       | 10 < E ≤ 999                |
-|            |               | longest_ep_NTx40     |                     |
 |            | TAI         | moderate_stress      | 40 < M ≤ 60                 |
 |            |               | severe_stress        | 60 < S ≤ 80                 |
 |            |               | extreme_stress       | 80 < E ≤ 999                |
@@ -1145,14 +1113,6 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 |               | NDWS        | moderate_stress      |  15 < M ≤ 20       |
 |               |             | severe_stress        |  20 < S ≤ 25       |
 |               |             | extreme_stress       |  25 < E ≤ 999       |
-|               | NTx35       | moderate_stress      |  7 < M ≤ 14       |
-|               |             | severe_stress        |  14 < S ≤ 21       |
-|               |             | extreme_stress       |  21 < E ≤ 999       |
-|            |               | longest_ep_NTx35     |                     |
-|            | NTx40         | moderate_stress      | 1 < M ≤ 5                 |
-|            |               | severe_stress        | 5 < S ≤ 10                 |
-|            |               | extreme_stress       | 10 < E ≤ 999                |
-|            |               | longest_ep_NTx40     |                     |
 |            | TAI         | moderate_stress      | 40 < M ≤ 60                 |
 |            |               | severe_stress        | 60 < S ≤ 80                 |
 |            |               | extreme_stress       | 80 < E ≤ 999                |
@@ -1174,14 +1134,6 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 |               | NDWS        | moderate_stress      |  15 < M ≤ 20       |
 |               |             | severe_stress        |  20 < S ≤ 25       |
 |               |             | extreme_stress       |  25 < E ≤ 999       |
-|               | NTx35       | moderate_stress      |  7 < M ≤ 14       |
-|               |             | severe_stress        |  14 < S ≤ 21       |
-|               |             | extreme_stress       |  21 < E ≤ 999       |
-|            |               | longest_ep_NTx35     |                     |
-|            | NTx40         | moderate_stress      | 1 < M ≤ 5                 |
-|            |               | severe_stress        | 5 < S ≤ 10                 |
-|            |               | extreme_stress       | 10 < E ≤ 999                |
-|            |               | longest_ep_NTx40     |                     |
 |            | TAI         | moderate_stress      | 40 < M ≤ 60                 |
 |            |               | severe_stress        | 60 < S ≤ 80                 |
 |            |               | extreme_stress       | 80 < E ≤ 999                |
@@ -1203,14 +1155,6 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 |               | NDWS        | moderate_stress      |  15 < M ≤ 20       |
 |               |             | severe_stress        |  20 < S ≤ 25       |
 |               |             | extreme_stress       |  25 < E ≤ 999       |
-|               | NTx35       | moderate_stress      |  7 < M ≤ 14       |
-|               |             | severe_stress        |  14 < S ≤ 21       |
-|               |             | extreme_stress       |  21 < E ≤ 999       |
-|            |               | longest_ep_NTx35     |                     |
-|            | NTx40         | moderate_stress      | 1 < M ≤ 5                 |
-|            |               | severe_stress        | 5 < S ≤ 10                 |
-|            |               | extreme_stress       | 10 < E ≤ 999                |
-|            |               | longest_ep_NTx40     |                     |
 |            | TAI         | moderate_stress      | 40 < M ≤ 60                 |
 |            |               | severe_stress        | 60 < S ≤ 80                 |
 |            |               | extreme_stress       | 80 < E ≤ 999                |
@@ -1229,14 +1173,6 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 |               | NDWL0       | moderate_stress      |  2 < M ≤ 5         |
 |                 |             | severe_stress        |  5 < S ≤ 8         |
 |                 |             | extreme_stress       |  8 < E ≤ 999       |
-|               | NTx35       | moderate_stress      |  7 < M ≤ 14       |
-|               |             | severe_stress        |  14 < S ≤ 21       |
-|               |             | extreme_stress       |  21 < E ≤ 999       |
-|            |               | longest_ep_NTx35     |                     |
-|            | NTx40         | moderate_stress      | 1 < M ≤ 5                 |
-|            |               | severe_stress        | 5 < S ≤ 10                 |
-|            |               | extreme_stress       | 10 < E ≤ 999                |
-|            |               | longest_ep_NTx40     |                     |
 |            | TAI         | moderate_stress      | 40 < M ≤ 60                 |
 |            |               | severe_stress        | 60 < S ≤ 80                 |
 |            |               | extreme_stress       | 80 < E ≤ 999                |
@@ -1258,14 +1194,6 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 |               | NDWS        | moderate_stress      |  15 < M ≤ 20       |
 |               |             | severe_stress        |  20 < S ≤ 25       |
 |               |             | extreme_stress       |  25 < E ≤ 999       |
-|               | NTx35       | moderate_stress      |  7 < M ≤ 14       |
-|               |             | severe_stress        |  14 < S ≤ 21       |
-|               |             | extreme_stress       |  21 < E ≤ 999       |
-|            |               | longest_ep_NTx35     |                     |
-|            | NTx40         | moderate_stress      | 1 < M ≤ 5                 |
-|            |               | severe_stress        | 5 < S ≤ 10                 |
-|            |               | extreme_stress       | 10 < E ≤ 999                |
-|            |               | longest_ep_NTx40     |                     |
 |            | TAI         | moderate_stress      | 40 < M ≤ 60                 |
 |            |               | severe_stress        | 60 < S ≤ 80                 |
 |            |               | extreme_stress       | 80 < E ≤ 999                |
@@ -1287,14 +1215,6 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 |               | NDWS        | moderate_stress      |  15 < M ≤ 20       |
 |               |             | severe_stress        |  20 < S ≤ 25       |
 |               |             | extreme_stress       |  25 < E ≤ 999       |
-|               | NTx35       | moderate_stress      |  7 < M ≤ 14       |
-|               |             | severe_stress        |  14 < S ≤ 21       |
-|               |             | extreme_stress       |  21 < E ≤ 999       |
-|            |               | longest_ep_NTx35     |                     |
-|            | NTx40         | moderate_stress      | 1 < M ≤ 5                 |
-|            |               | severe_stress        | 5 < S ≤ 10                 |
-|            |               | extreme_stress       | 10 < E ≤ 999                |
-|            |               | longest_ep_NTx40     |                     |
 |            | TAI         | moderate_stress      | 40 < M ≤ 60                 |
 |            |               | severe_stress        | 60 < S ≤ 80                 |
 |            |               | extreme_stress       | 80 < E ≤ 999                |

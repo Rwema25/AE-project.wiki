@@ -1307,8 +1307,12 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 
 
 ## Reference:
-1. [Ecocrop](https://gaez.fao.org/pages/ecocrop-find-plant )
-2. [Concern worldwide: Crop Weather and Climate Vulnerability Profiles](https://admin.concern.net/sites/default/files/media/migrated/crop_weather_and_climate_vulnerability_profiles_.pdf) 
-3. Sys, C. O., van Ranst, E., Debaveye, J., and Beernaert, F.: Land evaluation: Part III Crop requirements, G.A.D.C, Brussels,
+1. Asseng S, Spänkuch D, Hernandez-Ochoa IM, Laporta J. The upper temperature thresholds of life. The Lancet Planetary Health. 2021;5(6):e378-e385.
+2. [Concern worldwide: Crop Weather and Climate Vulnerability Profiles](https://admin.concern.net/sites/default/files/media/migrated/crop_weather_and_climate_vulnerability_profiles_.pdf)
+3. [Ecocrop](https://gaez.fao.org/pages/ecocrop-find-plant ) 
+4. Sys, C. O., van Ranst, E., Debaveye, J., and Beernaert, F.: Land evaluation: Part III Crop requirements, G.A.D.C, Brussels,
 598 1993.
-4. Asseng S, Spänkuch D, Hernandez-Ochoa IM, Laporta J. The upper temperature thresholds of life. The Lancet Planetary Health. 2021;5(6):e378-e385.
+5.  Thornton, P., Nelson, G., Mayberry, D., Herrero, M.: Increases in extreme heat stress in domesticated livestock species during the twenty- first century. Global Change Biology. 2021; 27: 5762– 5772. [doi](https://doi.org/10.1111/gcb.15825)
+
+
+

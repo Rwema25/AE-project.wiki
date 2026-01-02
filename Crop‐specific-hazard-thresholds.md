@@ -607,623 +607,623 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 
 | Crop       | Variable      | Stress Category       | Direction1         | Threshold_low  | Direction2 | Threshold_high | Boundary |
 |------------|---------------|----------------------|---------------------|----------------|------------|----------------|----------|
-| Beans      | Total Precip  | optimal              | 500 – 2000          |               |            |               |          |
-|            |               | moderate             | 400 – 500           |               |            |               | low         |
-|            |               | moderate             | 2000 – 3150         |               |            |               | high        |
-|            |               | severe               | 300 - 400           |               |            |               | low         |
-|            |               | severe               | 3150 - 4300         |               |            |               | high        |
-|            |               | extreme              | None – 300          |               |            |               | low         |
-|            |               | extreme              | 4300 – None         |               |            |               | high        |
-|            | TAVG          | optimal              | 16 – 32             |               |            |               |             |
-|            |               | moderate             | 11.5 – 16           |               |            |               | low         |
-|            |               | moderate             | 25 – 28.5           |               |            |               | high        |
-|            |               | severe               | 7 – 11.5            |               |            |               | low         |
-|            |               | severe               | 28.5 – 32           |               |            |               | high        |
-|            |               | extreme              | None – 7            |               |            |               | low         |
-|            |               | extreme              | 32 – None           |               |            |               | high        |
-|            | NTx25         | moderate             | 7 < M ≤ 14          |               |            |               |          |
-|            |               | severe               | 14 < S ≤ 21         |               |            |               |          |
-|            |               | extreme              | 21 < E ≤ 999        |               |            |               |          |
-|            |               | longest_ep_NTx25     |                     |               |            |               |          |
-|            | NTx29         | moderate             | 7 < M ≤ 14          |               |            |               |          |
-|            |               | severe               | 14 < S ≤ 21         |               |            |               |          |
-|            |               | extreme              | 21 < E ≤ 999        |               |            |               |          |
-|            |               | longest_ep_NTx29     |                     |               |            |               |          |
-|            | NTx32         | moderate             | 1 < M ≤ 5           |               |            |               |          |
-|            |               | severe               | 5 < S ≤ 10          |               |            |               |          |
-|            |               | extreme              | 10 < E ≤ 999        |               |            |               |          |
-|            |               | longest_ep_NTx32     |                     |               |            |               |          |
-|            | NTx35         | moderate             | 7 < M ≤ 14          |               |            |               |          |
-|            |               | severe               | 14 < S ≤ 21         |               |            |               |          |
-|            |               | extreme              | 21 < E ≤ 999        |               |            |               |          |
-|            |               | longest_ep_NTx35     |                     |               |            |               |          |
-|            | NTx40         | moderate             | 7 < M ≤ 14          |               |            |               |          |
-|            |               | severe               | 14 < S ≤ 21         |               |            |               |          |
-|            |               | extreme              | 21 < E ≤ 999        |               |            |               |          |
-|            |               | longest_ep_NTx40     |                     |               |            |               |          |
-| Maize      | Total Precip  | optimal              | 600 – 1200          |               |            |               |          |
-|            |               | moderate  | 500 – 600           |               |            |               | low      |
-|            |               | moderate   | 1200 – 1500         |               |            |               | high     |
-|            |               | severe    | 400 – 500           |               |            |               | low      |
-|            |               | severe     | 1500 – 1800         |               |            |               | high     |
-|            |               | extreme   | None – 400          |               |            |               | low      |
-|            |               | extreme    | 1800 – None         |               |            |               | high     |
-|            | TAVG          | optimal              | 18 – 32             |               |            |               |          |
-|            |               | moderate  | 16 – 18             |               |            |               | low      |
-|            |               | moderate   | 32 – 36             |               |            |               | high     |
-|            |               | severe    | 14 – 16             |               |            |               | low      |
-|            |               | severe     | 36 – 40             |               |            |               | high     |
-|            |               | extreme   | None – 14           |               |            |               | low      |
-|            |               | extreme    | 40 – None           |               |            |               | high     |
-|            | NTx33         | moderate      | 7 < M ≤ 14          |               |            |               |          |
-|            |               | severe        | 14 < S ≤ 21         |               |            |               |          |
-|            |               | extreme       | 21 < E ≤ 999        |               |            |               |          |
-|            |               | longest_ep_NTx33    |                      |               |            |               |          |
-|            | NTx35         | moderate      | 7 < M ≤ 14          |               |            |               |          |
-|            |               | severe        | 14 < S ≤ 21         |               |            |               |          |
-|            |               | extreme       | 21 < E ≤ 999        |               |            |               |          |
-|            |               | longest_ep_NTx35     |                     |               |            |               |          |
-|            | NTx40         | moderate     | 7 < M ≤ 14          |               |            |               |          |
-|            |               | severe        | 14 < S ≤ 21         |               |            |               |          |
-|            |               | extreme       | 21 < E ≤ 999        |               |            |               |          |
-|            |               | longest_ep_NTx40     |                     |               |            |               |          |
-|            | NTx47         | moderate    | 1 < M ≤ 5           |               |            |               |          |
-|            |               | severe        | 5 < S ≤ 10          |               |            |               |          |
-|            |               | extreme       | 10 < E ≤ 999        |               |            |               |          |
-|            |               | longest_ep_NTx47     |                     |               |            |               |          |
-| Pearl- millet | Total Precip  | optimal           | 400 – 900           |               |            |               |          |
-|            |               | moderate  | 300 – 400           |               |            |               | low      |
-|            |               | moderate   | 900 – 1300          |               |            |               | high     |
-|            |               | severe    | 200 – 300           |               |            |               | low      |
-|            |               | severe     | 1300 – 1700         |               |            |               | high     |
-|            |               | extreme  | None – 200          |               |            |               | low      |
-|            |               | extreme    | 1700 – None         |               |            |               | high    |
-|            | TAVG          | optimal              | 25 – 35             |               |            |               |          |
-|            |               | moderate  | 18.5 – 25           |               |            |               | low      |
-|            |               | moderate  | 35 – 37.5           |               |            |               | high     |
-|            |               | severe    | 12 – 18.5           |               |            |               | low      |
-|            |               | severe    | 37.5 – 40           |               |            |               | high     |
-|            |               | extreme  | None – 12           |               |            |               | low      |
-|            |               | extreme    | 40 – None           |               |            |               | high     |
-|            | NTx35         | moderate      | 7 < M ≤ 14          |               |            |               |          |
-|            |               | severe        | 14 < S ≤ 21         |               |            |               |          |
-|            |               | extreme       | 21 < E ≤ 999        |               |            |               |          |
-|            |               | longest_ep_NTx35    |                      |               |            |               |          |
-|            | NTx38         | moderate      | 7 < M ≤ 14          |               |            |               |          |
-|            |               | severe        | 14 < S ≤ 21         |               |            |               |          |
-|            |               | extreme       | 21 < E ≤ 999        |               |            |               |          |
-|            |               | longest_ep_NTx38     |                     |               |            |               |          |
-|            | NTx40         | moderate      | 1 < M ≤ 5           |               |            |               |          |
-|            |               | severe        | 5 < S ≤ 10          |               |            |               |          |
-|            |               | extreme       | 10 < E ≤ 999        |               |            |               |          |
-|            |               | longest_ep_NTx40     |                     |               |            |               |          |
-| Groundnuts | Total Precip  | optimal              | 600 – 1500          |               |            |               |          |
-|            |               | moderate  | 500 – 600           |               |            |               | low      |
-|            |               | moderate   | 1500 – 2750         |               |            |               | high     |
-|            |               | severe    | 400 – 500           |               |            |               | low      |
-|            |               | severe     | 2750 – 4000         |               |            |               | high     |
-|            |               | extreme   | None – 400          |               |            |               | low      |
-|            |               | extreme    | 4000 – None         |               |            |               | high     |
-|            | TAVG          | optimal              | 22 – 32             |               |            |               |          |
-|            |               | moderate  | 16 – 22             |               |            |               | low      |
-|            |               | moderate   | 32 – 38.5           |               |            |               | high     |
-|            |               | severe    | 10 – 16             |               |            |               | low      |
-|            |               | severe     | 38.5 – 45           |               |            |               | high     |
-|            |               | extreme   | None – 10           |               |            |               | low      |
-|            |               | extreme    | 45 – None           |               |            |               | high     |
-|            | NTx32         | moderate     | 7 < M ≤ 14          |               |            |               |          |
-|            |               | severe       | 14 < S ≤ 21         |               |            |               |          |
-|            |               | extreme       | 21 < E ≤ 999        |               |            |               |          |
-|            |               | longest_ep_NTx32     |                     |               |            |               |          |
-|            | NTx35         | moderate       | 7 < M ≤ 14          |               |            |               |          |
-|            |               | severe         | 14 < S ≤ 21         |               |            |               |          |
-|            |               | extreme       | 21 < E ≤ 999        |               |            |               |          |
-|            |               | longest_ep_NTx35     |                     |               |            |               |          |
-|            | NTx39         | moderate       | 7 < M ≤ 14          |               |            |               |          |
-|            |               | severe         | 14 < S ≤ 21         |               |            |               |          |
-|            |               | extreme        | 21 < E ≤ 999        |               |            |               |          |
-|            |               | longest_ep_NTx39     |                     |               |            |               |          |
-|            | NTx40         | moderate       | 7 < M ≤ 14          |               |            |               |          |
-|            |               | severe         | 14 < S ≤ 21         |               |            |               |          |
-|            |               | extreme        | 21 < E ≤ 999        |               |            |               |          |
-|            |               | longest_ep_NTx40     |                     |               |            |               |          |
-|            | NTx45         | moderate       | 1 < M ≤ 5           |               |            |               |          |
-|            |               | severe         | 5 < S ≤ 10          |               |            |               |          |
-|            |               | extreme        | 10 < E ≤ 999        |               |            |               |          |
-|            |               | longest_ep_NTx45     |                     |               |            |               |          |
-| Sorghum    | Total Precip  | optimal              | 500 – 1000          |               |            |               |          |
-|            |               | moderate   | 400 – 500           |               |            |               | low      |
-|            |               | moderate    | 1000 – 2000         |               |            |               | high     |
-|            |               | severe     | 300 – 400           |               |            |               | low      |
-|            |               | severe      | 2000 – 3000         |               |            |               | high     |
-|            |               | extreme    | None – 300          |               |            |               | low      |
-|            |               | extreme     | 3000 – None         |               |            |               | high     |
-|            | TAVG          | optimal              | 22 – 35             |               |            |               |          |
-|            |               | moderate   | 15 – 22             |               |            |               | low      |
-|            |               | moderate   | 35 – 37.5           |               |            |               | high     |
-|            |               | severe     | 8 – 15              |               |            |               | low      |
-|            |               | severe     | 37.5 – 40           |               |            |               | high     |
-|            |               | extreme    | None – 8            |               |            |               | low      |
-|            |               | extreme     | 40 – None           |               |            |               | high     |
-|            | NTx35         | moderate       | 7 < M ≤ 14          |               |            |               |          |
-|            |               | severe         | 14 < S ≤ 21         |               |            |               |          |
-|            |               | extreme        | 21 < E ≤ 999        |               |            |               |          |
-|            |               | longest_ep_NTx35     |                     |               |            |               |          |
-|            | NTx38         | moderate       | 7 < M ≤ 14          |               |            |               |          |
-|            |               | severe         | 14 < S ≤ 21         |               |            |               |          |
-|            |               | extreme        | 21 < E ≤ 999        |               |            |               |          |
-|            |               | longest_ep_NTx38     |                     |               |            |               |          |
-|            | NTx40         | moderate        | 1 < M ≤ 5           |               |            |               |          |
-|            |               | severe         | 5 < S ≤ 10          |               |            |               |          |
-|            |               | extreme        | 10 < E ≤ 999        |               |            |               |          |
-|            |               | longest_ep_NTx40     |                     |               |            |               |          |
-| Cassava    | Total Precip  | optimal              | 1000 – 1500         |               |            |               |          |
-|            |               | moderate   | 750 – 1000          |               |            |               | low      |
-|            |               | moderate    | 1500– 3250          |               |            |               | high     |
-|            |               | severe     | 500 – 750           |               |            |               | low      |
-|            |               | severe      | 3250 – 5000         |               |            |               | high     |
-|            |               | extreme    | None – 500          |               |            |               | low      |
-|            |               | extreme     | 5000 – None         |               |            |               | high     |
-|            | TAVG          | optimal              | 20 – 29             |               |            |               |          |
-|            |               | moderate   | 15 – 20             |               |            |               | low      |
-|            |               | moderate    | 29 – 32             |               |            |               | high     |
-|            |               | severe     | 10 – 15             |               |            |               | low      |
-|            |               | severe      | 32 – 35             |               |            |               | high     |
-|            |               | extreme    | None – 10           |               |            |               | low      |
-|            |               | extreme     | 35 – None           |               |            |               | high     |
-|            | NTx29         | moderate       | 7 < M ≤ 14          |               |            |               |          |
-|            |               | severe         | 14 < S ≤ 21         |               |            |               |          |
-|            |               | extreme        | 21 < E ≤ 999        |               |            |               |          |
-|            |               | longest_ep_NTx29     |                     |               |            |               |          |
-|            | NTx32         | moderate       | 7 < M ≤ 14          |               |            |               |          |
-|            |               | severe         | 14 < S ≤ 21         |               |            |               |          |
-|            |               | extreme       | 21 < E ≤ 999        |               |            |               |          |
-|            |               | longest_ep_NTx32     |                     |               |            |               |          |
-|            | NTx35         | moderate       | 1 < M ≤ 5           |               |            |               |          |
-|            |               | severe         | 5 < S ≤ 10          |               |            |               |          |
-|            |               | extreme        | 10 < E ≤ 999        |               |            |               |          |
-|            |               | longest_ep_NTx35     |                     |               |            |               |          |
-|            | NTx40         | moderate       | 7 < M ≤ 14          |               |            |               |          |
-|            |               | severe        | 14 < S ≤ 21         |               |            |               |          |
-|            |               | extreme        | 21 < E ≤ 999        |               |            |               |          |
-|            |               | longest_ep_NTx40     |                     |               |            |               |          |
-| Rice       | Total Precip  | optimal              | 1500 – 2000         |               |            |               |          |
-|            |               | moderate   | 1250 – 1500         |               |            |               | low      |
-|            |               | moderate    | 2000 – 3000         |               |            |               | high     |
-|            |               | severe    | 1000 – 1250         |               |            |               | low      |
-|            |               | severe    | 3000 – 4000         |               |            |               | high     |
-|            |               | extreme   | None – 1000         |               |            |               | low      |
-|            |               | extreme    | 4000 – None         |               |            |               | high     |
-|            | TAVG          | optimal              | 20 – 30             |               |            |               |          |
-|            |               | moderate   | 15 – 20             |               |            |               | low      |
-|            |               | moderate    | 30 – 33             |               |            |               | high     |
-|            |               | severe     | 10 – 15             |               |            |               | low      |
-|            |               | severe      | 33 – 36             |               |            |               | high     |
-|            |               | extreme    | None – 10           |               |            |               | low      |
-|            |               | extreme     | 36 – None           |               |            |               | high     |
-|            | NTx30         | moderate       | 7 < M ≤ 14                 |               |            |               |          |
-|            |               | severe         | 14 < S ≤ 21                |               |            |               |          |
-|            |               | extreme        | 21 < E ≤ 999               |               |            |               |          |
-|            |               | longest_ep_NTx30     |                            |               |            |               |          |
-|            | NTx35         | moderate      | 7 < M ≤ 14                 |               |            |               |          |
-|            |               | severe        | 14 < S ≤ 21                |               |            |               |          |
-|            |               | extreme        | 21 < E ≤ 999               |               |            |               |          |
-|            |               | longest_ep_NTx35     |                            |               |            |               |          |
-|            | NTx36         | moderate       | 7 < M ≤ 14                 |               |            |               |          |
-|            |               | severe        | 14 < S ≤ 21                |               |            |               |          |
-|            |               | extreme        | 21 < E ≤ 999               |               |            |               |          |
-|            |               | longest_ep_NTx36     |                            |               |            |               |          |
-|            | NTx40         | moderate      | 7 < M ≤ 14                 |               |            |               |          |
-|            |               | severe       | 14 < S ≤ 21                |               |            |               |          |
-|            |               | extreme        | 21 < E ≤ 999               |               |            |               |          |
-|            |               | longest_ep_NTx40     |                     |               |            |               |          |
-| Yams      | Total Precip   | optimal              | 1000 – 1500         |               |            |               |          |
-|            |               | moderate   | 900 – 1000          |               |            |               | low      |
-|            |               | moderate    | 1500 – 2250         |               |            |               | high     |
-|            |               | severe     | 800 - 900           |               |            |               | low      |
-|            |               | severe     | 2250 - 3000         |               |            |               | high     |
-|            |               | extreme    | None – 800          |               |            |               | low      |
-|            |               | extreme     | 3000 – None         |               |            |               | high     |
-|            | TAVG          | optimal              | 25 – 32             |               |            |               |          |
-|            |               | moderate   | 20 – 25             |               |            |               | low      |
-|            |               | moderate   | 32 – 35             |               |            |               | high     |
-|            |               | severe     | 15 – 20             |               |            |               | low      |
-|            |               | severe      | 35 – 38             |               |            |               | high     |
-|            |               | extreme    | None – 15           |               |            |               | low      |
-|            |               | extreme     | 38 – None           |               |            |               | high     |
-|            | NTx32         | moderate       | 7 < M ≤ 14                 |               |            |               |          |
-|            |               | severe         | 14 < S ≤ 21                |               |            |               |          |
-|            |               | extreme        | 21 < E ≤ 999               |               |            |               |          |
-|            |               | longest_ep_NTx32     |                            |               |            |               |          |
-|            | NTx35         | moderate       | 7 < M ≤ 14                 |               |            |               |          |
-|            |               | severe        | 14 < S ≤ 21                |               |            |               |          |
-|            |               | extreme       | 21 < E ≤ 999               |               |            |               |          |
-|            |               | longest_ep_NTx35     |                           |               |            |               |          |
-|            | NTx38         | moderate       | 1 < M ≤ 5                 |               |            |               |          |
-|            |               | severe         | 5 < S ≤ 10                |               |            |               |          |
-|            |               | extreme        | 10 < E ≤ 999              |               |            |               |          |
-|            |               | longest_ep_NTx38     |                           |               |            |               |          |
-|            | NTx40         | moderate       | 1 < M ≤ 5                 |               |            |               |          |
-|            |               | severe         | 5 < S ≤ 10                |               |            |               |          |
-|            |               | extreme        | 10 < E ≤ 999              |               |            |               |          |
-|            |               | longest_ep_NTx40     |                     |               |            |               |          |
-|Sweet potato| Total Precip  | optimal              | 750 – 2000          |               |            |               |          |
-|            |               | moderate   | 550 – 750           |               |            |               | low     |
-|            |               | moderate    | 2000 – 3500         |               |            |               | high    |
-|            |               | severe     | 350 - 550           |               |            |               | low     |
-|            |               | severe      | 3500 - 5000         |               |            |               | high    |
-|            |               | extreme    | None – 350          |               |            |               | low     |
-|            |               | extreme     | 5000 – None         |               |            |               | high    |
-|            | TAVG          | optimal              | 18 – 28             |               |            |               |          |
-|            |               | moderate  | 14 – 18             |               |            |               | low      |
-|            |               | moderate   | 28 – 33             |               |            |               | high     |
-|            |               | severe     | 10 – 14             |               |            |               | low      |
-|            |               | severe     | 33 – 38             |               |            |               | high     |
-|            |               | extreme    | None – 10           |               |            |               | low      |
-|            |               | extreme     | 38 – None           |               |            |               | high     |
-|            | NTx28         | moderate       | 7 < M ≤ 14                 |               |            |               |          |
-|            |               | severe         | 14 < S ≤ 21                |               |            |               |          |
-|            |               | extreme        | 21 < E ≤ 999               |               |            |               |          |
-|            |               | longest_ep_NTx28     |                            |               |            |               |          |
-|            | NTx33         | moderate       | 7 < M ≤ 14                 |               |            |               |          |
-|            |               | severe         | 14 < S ≤ 21                |               |            |               |          |
-|            |               | extreme        | 21 < E ≤ 999               |               |            |               |          |
-|            |               | longest_ep_NTx33     |                            |               |            |               |          |
-|            | NTx35         | moderate       | 7 < M ≤ 14                 |               |            |               |          |
-|            |               | severe         | 14 < S ≤ 21                |               |            |               |          |
-|            |               | extreme        | 21 < E ≤ 999               |               |            |               |          |
-|            |               | longest_ep_NTx35     |                           |               |            |               |          |
-|            | NTx38         | moderate       | 1 < M ≤ 5                 |               |            |               |          |
-|            |               | severe         | 5 < S ≤ 10                |               |            |               |          |
-|            |               | extreme        | 10 < E ≤ 999              |               |            |               |          |
-|            |               | longest_ep_NTx38     |                           |               |            |               |          |
-|            | NTx40         | moderate       | 1 < M ≤ 5                 |               |            |               |          |
-|            |               | severe         | 5 < S ≤ 10                |               |            |               |          |
-|            |               | extreme        | 10 < E ≤ 999              |               |            |               |          |
-|            |               | longest_ep_NTx40     |                     |               |            |               |          |
-|Wheat       | Total Precip  | optimal              | 750 – 900           |               |            |               |          |
-|            |               | moderate   | 525 – 750           |               |            |               | low      |
-|            |               | moderate   | 900 – 1250          |               |            |               | high     |
-|            |               | severe     | 300 - 525           |               |            |               | low      |
-|            |               | severe      | 1250 - 1600         |               |            |               | high     |
-|            |               | extreme    | None – 300          |               |            |               | low      |
-|            |               | extreme     | 1600 – None         |               |            |               | high     |
-|            | TAVG          | optimal              | 15 – 23             |               |            |               |          |
-|            |               | moderate  | 10 – 15             |               |            |               | low      |
-|            |               | moderate    | 23 – 25             |               |            |               | high     |
-|            |               | severe     | 5 – 10              |               |            |               | low      |
-|            |               | severe      | 25 – 27             |               |            |               | high     |
-|            |               | extreme    | None – 5            |               |            |               | low      |
-|            |               | extreme     | 27 – None           |               |            |               | high     |
-|            | NTx23         | moderate       | 7 < M ≤ 14                 |               |            |               |          |
-|            |               | severe         | 14 < S ≤ 21                |               |            |               |          |
-|            |               | extreme        | 21 < E ≤ 999               |               |            |               |          |
-|            |               | longest_ep_NTx23     |                            |               |            |               |          |
-|            | NTx25         | moderate      | 7 < M ≤ 14                 |               |            |               |          |
-|            |               | severe        | 14 < S ≤ 21                |               |            |               |          |
-|            |               | extreme        | 21 < E ≤ 999               |               |            |               |          |
-|            |               | longest_ep_NTx25     |                            |               |            |               |          |
-|            | NTx27         | moderate       | 1 < M ≤ 5                  |               |            |               |          |
-|            |               | severe         | 5 < S ≤ 10                 |               |            |               |          |
-|            |               | extreme        | 10 < E ≤ 999               |               |            |               |          |
-|            |               | longest_ep_NTx27     |                            |               |            |               |          |
-|            | NTx35         | moderate       | 7 < M ≤ 14                 |               |            |               |          |
-|            |               | severe         | 14 < S ≤ 21                |               |            |               |          |
-|            |               | extreme        | 21 < E ≤ 999               |               |            |               |          |
-|            |               | longest_ep_NTx35     |                            |               |            |               |          |
-|            | NTx40         | moderate       | 1 < M ≤ 5                  |               |            |               |          |
-|            |               | severe        | 5 < S ≤ 10                 |               |            |               |          |
-|            |               | extreme       | 10 < E ≤ 999               |               |            |               |          |
-|            |               | longest_ep_NTx40     |                     |               |            |               |          |
-|Cowpea       | Total Precip  | optimal              | 500 – 1500         |               |            |               |          |
-|            |               | moderate   | 400 – 500           |               |            |               | low      |
-|            |               | moderate    | 1500 – 2800         |               |            |               | high     |
-|            |               | severe     | 300 - 400           |               |            |               | low      |
-|            |               | severe     | 2800 - 4100         |               |            |               | high     |
-|            |               | extreme   | None – 300          |               |            |               | low      |
-|            |               | extreme     | 4100 – None         |               |            |               | high     |
-|            | TAVG          | optimal              | 25 – 35             |               |            |               |          |
-|            |               | moderate   | 20 – 25             |               |            |               | low      |
-|            |               | moderate    | 35 – 37.5           |               |            |               | high     |
-|            |               | severe    | 15 – 20             |               |            |               | low      |
-|            |               | severe      | 37.5 – 40           |               |            |               | high     |
-|            |               | extreme    | None – 15           |               |            |               | low      |
-|            |               | extreme     | 40 – None           |               |            |               | high     |
-|            | NTx35         | moderate      | 7 < M ≤ 14                 |               |            |               |          |
-|            |               | severe         | 14 < S ≤ 21                |               |            |               |          |
-|            |               | extreme       | 21 < E ≤ 999               |               |            |               |          |
-|            |               | longest_ep_NTx35     |                            |               |            |               |          |
-|            | NTx38         | moderate       | 7 < M ≤ 14                 |               |            |               |          |
-|            |               | severe        | 14 < S ≤ 21                |               |            |               |          |
-|            |               | extreme        | 21 < E ≤ 999               |               |            |               |          |
-|            |               | longest_ep_NTx38     |                            |               |            |               |          |
-|            | NTx40         | moderate       | 1 < M ≤ 5                  |               |            |               |          |
-|            |               | severe         | 5 < S ≤ 10                 |               |            |               |          |
-|            |               | extreme        | 10 < E ≤ 999               |               |            |               |          |
-|            |               | longest_ep_NTx40     |                     |               |            |               |          |
-|Pigeon peas | Total Precip  | optimal              | 600 – 1500          |               |            |               |          |
-|            |               | moderate   | 500 – 600           |               |            |               | low      |
-|            |               | moderate    | 1500 – 2750         |               |            |               | high     |
-|            |               | severe     | 400 - 500           |               |            |               | low      |
-|            |               | severe      | 2750 - 4000         |               |            |               | high     |
-|            |               | extreme    | None – 400          |               |            |               | low      |
-|            |               | extreme     | 4000 – None         |               |            |               | high     |
-|            | TAVG          | optimal              | 18 – 38             |               |            |               |          |
-|            |               | moderate  | 14 – 18             |               |            |               | low      |
-|            |               | moderate    | 38 – 41.5           |               |            |               | high     |
-|            |               | severe     | 10 – 14             |               |            |               | low      |
-|            |               | severe     | 41.5 – 45           |               |            |               | high     |
-|            |               | extreme    | None – 10           |               |            |               | low      |
-|            |               | extreme     | 45 – None           |               |            |               | high     |
-|            | NTx38         | moderate       | 7 < M ≤ 14                 |               |            |               |          |
-|            |               | severe         | 14 < S ≤ 21                |               |            |               |          |
-|            |               | extreme        | 21 < E ≤ 999               |               |            |               |          |
-|            |               | longest_ep_NTx38     |                            |               |            |               |          |
-|            | NTx40         | moderate       | 1 < M ≤ 5                  |               |            |               |          |
-|            |               | severe        | 5 < S ≤ 10                 |               |            |               |          |
-|            |               | extreme        | 10 < E ≤ 999               |               |            |               |          |
-|            |               | longest_ep_NTx40     |                            |               |            |               |          |
-|            | NTx42         | moderate       | 7 < M ≤ 14                 |               |            |               |          |
-|            |               | severe         | 14 < S ≤ 21                |               |            |               |          |
-|            |               | extreme       | 21 < E ≤ 999               |               |            |               |          |
-|            |               | longest_ep_NTx42     |                            |               |            |               |          |
-|            | NTx45         | moderate       | 1 < M ≤ 5                  |               |            |               |          |
-|            |               | severe         | 5 < S ≤ 10                 |               |            |               |          |
-|            |               | extreme        | 10 < E ≤ 999               |               |            |               |          |
-|            |               | longest_ep_NTx45     |                     |               |            |               |          |
-|Sesame seeds| Total Precip  | optimal              | 500 – 1000          |               |            |               |          |
-|            |               | moderate   | 400 – 500           |               |            |               | low      |
-|            |               | moderate    | 1000 – 1250         |               |            |               | high     |
-|            |               | severe     | 300 - 400           |               |            |               | low      |
-|            |               | severe      | 1250 - 1500         |               |            |               | high     |
-|            |               | extreme    | None – 300          |               |            |               | low      |
-|            |               | extreme     | 1500 – None         |               |            |               | high     |
-|            | TAVG          | optimal              | 20 – 30             |               |            |               |          |
-|            |               | moderate   | 15 – 20             |               |            |               | low      |
-|            |               | moderate    | 30 – 35             |               |            |               | high     |
-|            |               | severe    | 10 – 15             |               |            |               | low      |
-|            |               | severe      | 35 – 40             |               |            |               | high     |
-|            |               | extreme    | None – 10           |               |            |               | low      |
-|            |               | extreme    | 40 – None           |               |            |               | high     |
-|            | NTx30         | moderate       | 7 < M ≤ 14                 |               |            |               |          |
-|            |               | severe         | 14 < S ≤ 21                |               |            |               |          |
-|            |               | extreme        | 21 < E ≤ 999               |               |            |               |          |
-|            |               | longest_ep_NTx30     |                            |               |            |               |          |
-|            | NTx35         | moderate       | 7 < M ≤ 14                 |               |            |               |          |
-|            |               | severe        | 14 < S ≤ 21                |               |            |               |          |
-|            |               | extreme        | 21 < E ≤ 999               |               |            |               |          |
-|            |               | longest_ep_NTx35     |                            |               |            |               |          |
-|            | NTx40         | moderate       | 1 < M ≤ 5                  |               |            |               |          |
-|            |               | severe         | 5 < S ≤ 10                 |               |            |               |          |
-|            |               | extreme        | 10 < E ≤ 999               |               |            |               |          |
-|            |               | longest_ep_NTx40     |                         |               |            |               |          |
-| Generic    | NDWL0         | moderate      |  2 < M ≤ 5              |               |            |               |          |
-|            |               | severe        |  5 < S ≤ 8              |               |            |               |          |
-|            |               | extreme       |  8 < E ≤ 999            |               |            |               |          |
-| Generic    | NDWS          | moderate_stress      | 15 < M ≤ 20             |               |            |               |          |
-|            |               | severe_stress        | 20 < S ≤ 25             |               |            |               |          |
-|            |               | extreme_stress       | 25 < E ≤ 999            |               |            |               |          |
-| Generic    | TAI           | moderate_stress      | 40 < M ≤ 60             |               |            |               |          |
-|            |               | severe_stress        | 60 < S ≤ 80             |               |            |               |          |
-|            |               | extreme_stress       | 80 < E ≤ 999            |               |            |               |          |
-| Generic    | THI_max       | moderate_stress      | 72 < M ≤ 78             |               |            |               |          |
-|            |               | severe_stress        | 78 < S ≤ 89             |               |            |               |          |
-|            |               | extreme_stress       | 89 < E ≤ 999            |               |            |               |          |
-| Generic    | THI_mean       | moderate_stress      | 72 < M ≤ 78            |               |            |               |          |
-|            |               | severe_stress        | 78 < S ≤ 89             |               |            |               |          |
-|            |               | extreme_stress       | 89 < E ≤ 999             |               |            |               |          |
-| Generic    | NDD           | moderate_stress      | 15 < M ≤  20             |               |            |               |          |
-|            |               | severe_stress        | 20 < S ≤ 25              |               |            |               |          |
-|            |               | extreme_stress       | 25 < E ≤ 999             |               |            |               |          |
+| Beans      | Total Precip  | optimal              | 500 – 2000          |               |   ≤         |               |          |
+|            |               | moderate             | 400 – 500           |               |   ≤         |               | low         |
+|            |               | severe               | 300 - 400           |               |   ≤         |               | low         |
+|            |               | extreme              | None – 300          |               |   ≤         |               | low         |
+|            |               | moderate             | 2000 – 3150         |               |   ≤         |               | high        |
+|            |               | severe               | 3150 - 4300         |               |   ≤         |               | high        |
+|            |               | extreme              | 4300 – None         |               |   ≤         |               | high        |
+|            | TAVG          | optimal              | 16 – 32             |               |   ≤          |               |             |
+|            |               | moderate             | 11.5 – 16           |               |   ≤         |               | low         |
+|            |               | severe               | 7 – 11.5            |               |   ≤         |               | low         |
+|            |               | extreme              | None – 7            |               |   ≤          |               | low         |
+|            |               | moderate             | 25 – 28.5           |               |   ≤         |               | high        |
+|            |               | severe               | 28.5 – 32           |               |   ≤         |               | high        |
+|            |               | extreme              | 32 – None           |               |   ≤         |               | high        |
+|            | NTx25         | moderate             | 7 < M ≤ 14          |               |   ≤         |               |          |
+|            |               | severe               | 14 < S ≤ 21         |               |   ≤         |               |          |
+|            |               | extreme              | 21 < E ≤ 999        |               |    ≤        |               |          |
+|            | longest_ep_NTx25              |      |                     |               |            |               |          |
+|            | NTx29         | moderate             | 7 < M ≤ 14          |               |   ≤         |               |          |
+|            |               | severe               | 14 < S ≤ 21         |               |   ≤         |               |          |
+|            |               | extreme              | 21 < E ≤ 999        |               |   ≤         |               |          |
+|            | longest_ep_NTx29               |     |                     |               |            |               |          |
+|            | NTx32         | moderate             | 1 < M ≤ 5           |               |   ≤         |               |          |
+|            |               | severe               | 5 < S ≤ 10          |               |   ≤         |               |          |
+|            |               | extreme              | 10 < E ≤ 999        |               |   ≤         |               |          |
+|            | longest_ep_NTx32              |      |                     |               |            |               |          |
+|            | NTx35         | moderate             | 7 < M ≤ 14          |               |   ≤         |               |          |
+|            |               | severe               | 14 < S ≤ 21         |               |   ≤         |               |          |
+|            |               | extreme              | 21 < E ≤ 999        |               |   ≤         |               |          |
+|            | longest_ep_NTx35              |      |                     |               |            |               |          |
+|            | NTx40         | moderate             | 7 < M ≤ 14          |               |   ≤         |               |          |
+|            |               | severe               | 14 < S ≤ 21         |               |   ≤         |               |          |
+|            |               | extreme              | 21 < E ≤ 999        |               |   ≤         |               |          |
+|            | longest_ep_NTx40              |      |                     |               |            |               |          |
+| Maize      | Total Precip  | optimal              | 600 – 1200          |               |    ≤        |               |          |
+|            |               | moderate  | 500 – 600           |               |    ≤        |               | low      |
+|            |               | severe    | 400 – 500           |               |     ≤       |               | low      |
+|            |               | extreme   | None – 400          |               |     ≤       |               | low      |
+|            |               | moderate   | 1200 – 1500         |               |    ≤        |               | high     |
+|            |               | severe     | 1500 – 1800         |               |    ≤        |               | high     |
+|            |               | extreme    | 1800 – None         |               |     ≤       |               | high     |
+|            | TAVG          | optimal    | 18 – 32             |               |     ≤       |               |          |
+|            |               | moderate  | 16 – 18             |               |      ≤      |               | low      |
+|            |               | severe    | 14 – 16             |               |      ≤      |               | low      |
+|            |               | extreme   | None – 14           |               |      ≤      |               | low      |
+|            |               | moderate   | 32 – 36             |               |     ≤       |               | high     |
+|            |               | severe     | 36 – 40             |               |     ≤       |               | high     |
+|            |               | extreme    | 40 – None           |               |     ≤       |               | high     |
+|            | NTx33         | moderate      | 7 < M ≤ 14          |               |   ≤         |               |          |
+|            |               | severe        | 14 < S ≤ 21         |               |   ≤         |               |          |
+|            |               | extreme       | 21 < E ≤ 999        |               |   ≤         |               |          |
+|            | longest_ep_NTx33              |     |                      |               |            |               |          |
+|            | NTx35         | moderate      | 7 < M ≤ 14          |               |    ≤        |               |          |
+|            |               | severe        | 14 < S ≤ 21         |               |    ≤        |               |          |
+|            |               | extreme       | 21 < E ≤ 999        |               |    ≤        |               |          |
+|            | longest_ep_NTx35              |      |                     |               |            |               |          |
+|            | NTx40         | moderate     | 7 < M ≤ 14           |               |    ≤        |               |          |
+|            |               | severe        | 14 < S ≤ 21         |               |    ≤        |               |          |
+|            |               | extreme       | 21 < E ≤ 999        |               |    ≤        |               |          |
+|            | longest_ep_NTx40              |      |                     |               |            |               |          |
+|            | NTx47         | moderate    | 1 < M ≤ 5             |               |    ≤        |               |          |
+|            |               | severe        | 5 < S ≤ 10          |               |    ≤        |               |          |
+|            |               | extreme       | 10 < E ≤ 999        |               |    ≤        |               |          |
+|            |  longest_ep_NTx47             |      |                     |               |            |               |          |
+| Pearl- millet | Total Precip  | optimal           | 400 – 900           |               |       ≤     |               |          |
+|            |               | moderate  | 300 – 400           |               |    ≤        |               | low      |
+|            |               | severe    | 200 – 300           |               |     ≤       |               | low      |
+|            |               | extreme  | None – 200          |               |     ≤       |               | low      |
+|            |               | moderate   | 900 – 1300          |               |   ≤         |               | high     |
+|            |               | severe     | 1300 – 1700         |               |   ≤         |               | high     |
+|            |               | extreme    | 1700 – None         |               |   ≤         |               | high    |
+|            | TAVG          | optimal              | 25 – 35             |               |      ≤      |               |          |
+|            |               | moderate  | 18.5 – 25           |               |     ≤       |               | low      |
+|            |               | severe    | 12 – 18.5           |               |    ≤        |               | low      |
+|            |               | extreme  | None – 12           |               |     ≤       |               | low      |
+|            |               | moderate  | 35 – 37.5           |               |    ≤        |               | high     |
+|            |               | severe    | 37.5 – 40           |               |     ≤       |               | high     |
+|            |               | extreme    | 40 – None           |               |    ≤        |               | high     |
+|            | NTx35         | moderate      | 7 < M ≤ 14          |               |   ≤        |               |          |
+|            |               | severe        | 14 < S ≤ 21         |               |   ≤         |               |          |
+|            |               | extreme       | 21 < E ≤ 999        |               |   ≤         |               |          |
+|            | longest_ep_NTx35              |     |                      |               |            |               |          |
+|            | NTx38         | moderate      | 7 < M ≤ 14          |               |   ≤         |               |          |
+|            |               | severe        | 14 < S ≤ 21         |               |   ≤         |               |          |
+|            |               | extreme       | 21 < E ≤ 999        |               |   ≤         |               |          |
+|            | longest_ep_NTx38              |      |                     |               |            |               |          |
+|            | NTx40         | moderate      | 1 < M ≤ 5           |               |  ≤          |               |          |
+|            |               | severe        | 5 < S ≤ 10          |               |  ≤          |               |          |
+|            |               | extreme       | 10 < E ≤ 999        |               |  ≤          |               |          |
+|            | longest_ep_NTx40              |      |                     |               |            |               |          |
+| Groundnuts | Total Precip  | optimal              | 600 – 1500          |               |       ≤     |               |          |
+|            |               | moderate  | 500 – 600           |               |    ≤        |               | low      |
+|            |               | severe    | 400 – 500           |               |    ≤        |               | low      |
+|            |               | extreme   | None – 400          |               |    ≤        |               | low      |
+|            |               | moderate   | 1500 – 2750         |               |    ≤        |               | high     |
+|            |               | severe     | 2750 – 4000         |               |   ≤         |               | high     |
+|            |               | extreme    | 4000 – None         |               |   ≤         |               | high     |
+|            | TAVG          | optimal              | 22 – 32             |               |     ≤       |               |          |
+|            |               | moderate  | 16 – 22             |               |    ≤        |               | low      |
+|            |               | severe    | 10 – 16             |               |    ≤        |               | low      |
+|            |               | extreme   | None – 10           |               |     ≤       |               | low      |
+|            |               | moderate   | 32 – 38.5           |               |    ≤        |               | high     |
+|            |               | severe     | 38.5 – 45           |               |    ≤        |               | high     |
+|            |               | extreme    | 45 – None           |               |    ≤        |               | high     |
+|            | NTx32         | moderate     | 7 < M ≤ 14          |               |   ≤         |               |          |
+|            |               | severe       | 14 < S ≤ 21         |               |   ≤         |               |          |
+|            |               | extreme       | 21 < E ≤ 999        |              |   ≤         |               |          |
+|            | longest_ep_NTx32              |      |                     |               |            |               |          |
+|            | NTx35         | moderate       | 7 < M ≤ 14          |               |   ≤         |               |          |
+|            |               | severe         | 14 < S ≤ 21         |               |   ≤         |               |          |
+|            |               | extreme       | 21 < E ≤ 999         |               |   ≤         |               |          |
+|            | longest_ep_NTx35              |      |                     |               |            |               |          |
+|            | NTx39         | moderate       | 7 < M ≤ 14          |               |   ≤         |               |          |
+|            |               | severe         | 14 < S ≤ 21         |               |   ≤         |               |          |
+|            |               | extreme        | 21 < E ≤ 999        |               |   ≤         |               |          |
+|            | longest_ep_NTx39              |      |                     |               |            |               |          |
+|            | NTx40         | moderate       | 7 < M ≤ 14          |               |   ≤         |               |          |
+|            |               | severe         | 14 < S ≤ 21         |               |   ≤         |               |          |
+|            |               | extreme        | 21 < E ≤ 999        |               |   ≤         |               |          |
+|            | longest_ep_NTx40              |      |                     |               |            |               |          |
+|            | NTx45         | moderate       | 1 < M ≤ 5           |               |    ≤        |               |          |
+|            |               | severe         | 5 < S ≤ 10          |               |    ≤        |               |          |
+|            |               | extreme        | 10 < E ≤ 999        |               |    ≤        |               |          |
+|            | longest_ep_NTx45              |      |                     |               |            |               |          |
+| Sorghum    | Total Precip  | optimal              | 500 – 1000          |               |       ≤     |               |          |
+|            |               | moderate   | 400 – 500           |               |    ≤        |               | low      |
+|            |               | severe     | 300 – 400           |               |    ≤        |               | low      |
+|            |               | extreme    | None – 300          |               |     ≤       |               | low      |
+|            |               | moderate    | 1000 – 2000         |               |    ≤        |               | high     |
+|            |               | severe      | 2000 – 3000         |               |    ≤        |               | high     |
+|            |               | extreme     | 3000 – None         |               |    ≤        |               | high     |
+|            | TAVG          | optimal              | 22 – 35             |               |      ≤      |               |          |
+|            |               | moderate   | 15 – 22             |               |      ≤      |               | low      |
+|            |               | severe     | 8 – 15              |               |     ≤       |               | low      |
+|            |               | extreme    | None – 8            |               |      ≤      |               | low      |
+|            |               | moderate   | 35 – 37.5           |               |      ≤      |               | high     |
+|            |               | severe     | 37.5 – 40           |               |     ≤       |               | high     |
+|            |               | extreme     | 40 – None           |               |     ≤       |               | high     |
+|            | NTx35         | moderate       | 7 < M ≤ 14          |               |    ≤        |               |          |
+|            |               | severe         | 14 < S ≤ 21         |               |    ≤        |               |          |
+|            |               | extreme        | 21 < E ≤ 999        |               |    ≤        |               |          |
+|            | longest_ep_NTx35              |      |                     |               |            |               |          |
+|            | NTx38         | moderate       | 7 < M ≤ 14          |               |   ≤         |               |          |
+|            |               | severe         | 14 < S ≤ 21         |               |   ≤         |               |          |
+|            |               | extreme        | 21 < E ≤ 999        |               |   ≤         |               |          |
+|            | longest_ep_NTx38              |      |                     |               |            |               |          |
+|            | NTx40         | moderate        | 1 < M ≤ 5           |               |   ≤         |               |          |
+|            |               | severe         | 5 < S ≤ 10          |               |    ≤        |               |          |
+|            |               | extreme        | 10 < E ≤ 999        |               |    ≤        |               |          |
+|            | longest_ep_NTx40              |      |                     |               |            |               |          |
+| Cassava    | Total Precip  | optimal              | 1000 – 1500         |               |    ≤        |               |          |
+|            |               | moderate   | 750 – 1000          |               |    ≤        |               | low      |
+|            |               | severe     | 500 – 750           |               |    ≤        |               | low      |
+|            |               | extreme    | None – 500          |               |    ≤        |               | low      |
+|            |               | moderate    | 1500– 3250          |               |    ≤        |               | high     |
+|            |               | severe      | 3250 – 5000         |               |   ≤         |               | high     |
+|            |               | extreme     | 5000 – None         |               |   ≤         |               | high     |
+|            | TAVG          | optimal              | 20 – 29             |               |     ≤       |               |          |
+|            |               | moderate   | 15 – 20             |               |     ≤       |               | low      |
+|            |               | severe     | 10 – 15             |               |     ≤       |               | low      |
+|            |               | extreme    | None – 10           |               |     ≤       |               | low      |
+|            |               | moderate    | 29 – 32             |               |    ≤        |               | high     |
+|            |               | severe      | 32 – 35             |               |    ≤        |               | high     |
+|            |               | extreme     | 35 – None           |               |     ≤       |               | high     |
+|            | NTx29         | moderate       | 7 < M ≤ 14          |               |   ≤         |               |          |
+|            |               | severe         | 14 < S ≤ 21         |               |   ≤         |               |          |
+|            |               | extreme        | 21 < E ≤ 999        |               |   ≤         |               |          |
+|            | longest_ep_NTx29              |      |                     |               |            |               |          |
+|            | NTx32         | moderate       | 7 < M ≤ 14          |               |  ≤          |               |          |
+|            |               | severe         | 14 < S ≤ 21         |               |  ≤          |               |          |
+|            |               | extreme       | 21 < E ≤ 999        |               |   ≤          |               |          |
+|            | longest_ep_NTx32              |      |                     |               |            |               |          |
+|            | NTx35         | moderate       | 1 < M ≤ 5           |               |   ≤         |               |          |
+|            |               | severe         | 5 < S ≤ 10          |               |   ≤         |               |          |
+|            |               | extreme        | 10 < E ≤ 999        |               |   ≤          |               |          |
+|            | longest_ep_NTx35              |      |                     |               |            |               |          |
+|            | NTx40         | moderate       | 7 < M ≤ 14          |               |     ≤       |               |          |
+|            |               | severe        | 14 < S ≤ 21          |               |     ≤       |               |          |
+|            |               | extreme        | 21 < E ≤ 999        |               |     ≤       |               |          |
+|            | longest_ep_NTx40              |      |                     |               |            |               |          |
+| Rice       | Total Precip  | optimal              | 1500 – 2000         |               |     ≤       |               |          |
+|            |               | moderate   | 1250 – 1500        |               |    ≤        |               | low      |
+|            |               | severe    | 1000 – 1250         |               |    ≤        |               | low      |
+|            |               | extreme   | None – 1000         |               |    ≤        |               | low      |
+|            |               | moderate    | 2000 – 3000       |               |    ≤        |               | high     |
+|            |               | severe    | 3000 – 4000         |               |    ≤        |               | high     |
+|            |               | extreme    | 4000 – None        |               |    ≤        |               | high     |
+|            | TAVG          | optimal              | 20 – 30             |               |     ≤       |               |          |
+|            |               | moderate   | 15 – 20             |               |      ≤      |               | low      |
+|            |               | severe     | 10 – 15             |               |      ≤      |               | low      |
+|            |               | extreme    | None – 10           |               |      ≤      |               | low      |
+|            |               | moderate    | 30 – 33             |               |     ≤       |               | high     |
+|            |               | severe      | 33 – 36             |               |     ≤       |               | high     |
+|            |               | extreme     | 36 – None           |               |     ≤       |               | high     |
+|            | NTx30         | moderate       | 7 < M ≤ 14                 |               |   ≤         |               |          |
+|            |               | severe         | 14 < S ≤ 21                |               |   ≤         |               |          |
+|            |               | extreme        | 21 < E ≤ 999               |               |   ≤        |               |          |
+|            | longest_ep_NTx30              |      |                            |               |            |               |          |
+|            | NTx35         | moderate      | 7 < M ≤ 14                 |               |     ≤       |               |          |
+|            |               | severe        | 14 < S ≤ 21                |               |     ≤       |               |          |
+|            |               | extreme        | 21 < E ≤ 999               |              |     ≤       |               |          |
+|            | longest_ep_NTx35              |      |                            |               |            |               |          |
+|            | NTx36         | moderate       | 7 < M ≤ 14                 |               |    ≤        |               |          |
+|            |               | severe        | 14 < S ≤ 21                 |               |    ≤        |               |          |
+|            |               | extreme        | 21 < E ≤ 999               |               |    ≤        |               |          |
+|            | longest_ep_NTx36              |      |                            |               |            |               |          |
+|            | NTx40         | moderate      | 7 < M ≤ 14                 |               |     ≤       |               |          |
+|            |               | severe       | 14 < S ≤ 21                 |               |     ≤       |               |          |
+|            |               | extreme        | 21 < E ≤ 999              |               |     ≤       |               |          |
+|            | longest_ep_NTx40              |      |                     |               |            |               |          |
+| Yams      | Total Precip   | optimal              | 1000 – 1500         |               |     ≤       |               |          |
+|            |               | moderate   | 900 – 1000          |               |    ≤        |               | low      |
+|            |               | severe     | 800 - 900           |               |    ≤        |               | low      |
+|            |               | extreme    | None – 800          |               |    ≤        |               | low      |
+|            |               | moderate    | 1500 – 2250         |               |   ≤         |               | high     |
+|            |               | severe     | 2250 - 3000          |               |    ≤        |               | high     |
+|            |               | extreme     | 3000 – None         |               |    ≤        |               | high     |
+|            | TAVG          | optimal              | 25 – 32             |               |     ≤       |               |          |
+|            |               | moderate   | 20 – 25             |               |    ≤        |               | low      |
+|            |               | severe     | 15 – 20             |               |    ≤        |               | low      |
+|            |               | extreme    | None – 15           |               |    ≤        |               | low      |
+|            |               | moderate   | 32 – 35              |               |    ≤        |               | high     |
+|            |               | severe      | 35 – 38             |               |     ≤       |               | high     |
+|            |               | extreme     | 38 – None           |               |     ≤       |               | high     |
+|            | NTx32         | moderate       | 7 < M ≤ 14                 |               |   ≤         |               |          |
+|            |               | severe         | 14 < S ≤ 21                |               |   ≤         |               |          |
+|            |               | extreme        | 21 < E ≤ 999               |               |   ≤         |               |          |
+|            | longest_ep_NTx32              |      |                            |               |            |               |          |
+|            | NTx35         | moderate       | 7 < M ≤ 14                 |              |    ≤         |               |          |
+|            |               | severe        | 14 < S ≤ 21                |               |    ≤        |               |          |
+|            |               | extreme       | 21 < E ≤ 999               |               |    ≤        |               |          |
+|            | longest_ep_NTx35              |      |                           |               |            |               |          |
+|            | NTx38         | moderate       | 1 < M ≤ 5                 |               |    ≤        |               |          |
+|            |               | severe         | 5 < S ≤ 10                |               |    ≤        |               |          |
+|            |               | extreme        | 10 < E ≤ 999              |               |    ≤        |               |          |
+|            | longest_ep_NTx38              |      |                           |               |            |               |          |
+|            | NTx40         | moderate       | 1 < M ≤ 5                 |               |     ≤       |               |          |
+|            |               | severe         | 5 < S ≤ 10                |               |     ≤       |               |          |
+|            |               | extreme        | 10 < E ≤ 999              |               |     ≤        |               |          |
+|            | longest_ep_NTx40              |      |                     |               |            |               |          |
+|Sweet potato| Total Precip  | optimal              | 750 – 2000          |               |      ≤      |               |          |
+|            |               | moderate   | 550 – 750           |               |     ≤       |               | low     |
+|            |               | severe     | 350 - 550           |               |     ≤       |               | low     |
+|            |               | extreme    | None – 350          |               |      ≤      |               | low     |
+|            |               | moderate    | 2000 – 3500         |               |     ≤       |               | high    |
+|            |               | severe      | 3500 - 5000         |               |     ≤       |               | high    |
+|            |               | extreme     | 5000 – None         |               |     ≤       |               | high    |
+|            | TAVG          | optimal              | 18 – 28             |               |     ≤       |               |          |
+|            |               | moderate  | 14 – 18              |               |    ≤        |               | low      |
+|            |               | severe     | 10 – 14             |               |    ≤        |               | low      |
+|            |               | extreme    | None – 10           |               |    ≤        |               | low      |
+|            |               | moderate   | 28 – 33             |               |     ≤       |               | high     |
+|            |               | severe     | 33 – 38             |               |    ≤        |               | high     |
+|            |               | extreme     | 38 – None          |               |     ≤       |               | high     |
+|            | NTx28         | moderate       | 7 < M ≤ 14                 |               |   ≤          |               |          |
+|            |               | severe         | 14 < S ≤ 21                |               |   ≤         |               |          |
+|            |               | extreme        | 21 < E ≤ 999               |               |   ≤         |               |          |
+|            | longest_ep_NTx28              |      |                            |               |            |               |          |
+|            | NTx33         | moderate       | 7 < M ≤ 14                 |               |    ≤         |               |          |
+|            |               | severe         | 14 < S ≤ 21                |               |    ≤        |               |          |
+|            |               | extreme        | 21 < E ≤ 999               |               |    ≤        |               |          |
+|            | longest_ep_NTx33              |      |                            |               |            |               |          |
+|            | NTx35         | moderate       | 7 < M ≤ 14                 |               |    ≤        |               |          |
+|            |               | severe         | 14 < S ≤ 21                |               |    ≤        |               |          |
+|            |               | extreme        | 21 < E ≤ 999               |               |    ≤        |               |          |
+|            | longest_ep_NTx35              |      |                           |               |            |               |          |
+|            | NTx38         | moderate       | 1 < M ≤ 5                 |               |     ≤       |               |          |
+|            |               | severe         | 5 < S ≤ 10                |               |     ≤       |               |          |
+|            |               | extreme        | 10 < E ≤ 999              |               |     ≤       |               |          |
+|            | longest_ep_NTx38              |      |                           |               |            |               |          |
+|            | NTx40         | moderate       | 1 < M ≤ 5                 |               |    ≤        |               |          |
+|            |               | severe         | 5 < S ≤ 10                |               |    ≤        |               |          |
+|            |               | extreme        | 10 < E ≤ 999              |               |    ≤       |               |          |
+|            | longest_ep_NTx40              |      |                     |               |            |               |          |
+|Wheat       | Total Precip  | optimal              | 750 – 900           |               |     ≤       |               |          |
+|            |               | moderate   | 525 – 750           |               |    ≤        |               | low      |
+|            |               | severe     | 300 - 525           |               |     ≤       |               | low      |
+|            |               | extreme    | None – 300          |               |     ≤       |               | low      |
+|            |               | moderate   | 900 – 1250           |               |    ≤        |               | high     |
+|            |               | severe      | 1250 - 1600         |               |    ≤        |               | high     |
+|            |               | extreme     | 1600 – None         |               |     ≤       |               | high     |
+|            | TAVG          | optimal              | 15 – 23             |               |     ≤       |               |          |
+|            |               | moderate  | 10 – 15              |               |     ≤       |               | low      |
+|            |               | severe     | 5 – 10              |               |     ≤       |               | low      |
+|            |               | extreme    | None – 5            |               |     ≤       |               | low      |
+|            |               | moderate    | 23 – 25             |               |    ≤        |               | high     |
+|            |               | severe      | 25 – 27             |               |     ≤       |               | high     |
+|            |               | extreme     | 27 – None           |               |      ≤      |               | high     |
+|            | NTx23         | moderate       | 7 < M ≤ 14                 |               |     ≤       |               |          |
+|            |               | severe         | 14 < S ≤ 21                |               |     ≤       |               |          |
+|            |               | extreme        | 21 < E ≤ 999               |               |     ≤      |               |          |
+|            | longest_ep_NTx23              |      |                            |               |            |               |          |
+|            | NTx25         | moderate      | 7 < M ≤ 14                 |               |     ≤       |               |          |
+|            |               | severe        | 14 < S ≤ 21                |               |     ≤       |               |          |
+|            |               | extreme        | 21 < E ≤ 999               |              |     ≤        |               |          |
+|            | longest_ep_NTx25              |      |                            |               |            |               |          |
+|            | NTx27         | moderate       | 1 < M ≤ 5                  |               |     ≤       |               |          |
+|            |               | severe         | 5 < S ≤ 10                 |               |     ≤       |               |          |
+|            |               | extreme        | 10 < E ≤ 999               |               |     ≤       |               |          |
+|            | longest_ep_NTx27              |      |                            |               |            |               |          |
+|            | NTx35         | moderate       | 7 < M ≤ 14                 |               |     ≤       |               |          |
+|            |               | severe         | 14 < S ≤ 21                |               |     ≤       |               |          |
+|            |               | extreme        | 21 < E ≤ 999               |               |     ≤       |               |          |
+|            | longest_ep_NTx35              |      |                            |               |            |               |          |
+|            | NTx40         | moderate       | 1 < M ≤ 5                 |               |      ≤      |               |          |
+|            |               | severe        | 5 < S ≤ 10                 |               |      ≤      |               |          |
+|            |               | extreme       | 10 < E ≤ 999               |               |      ≤      |               |          |
+|            | longest_ep_NTx40              |      |                     |               |            |               |          |
+|Cowpea       | Total Precip  | optimal              | 500 – 1500         |               |     ≤       |               |          |
+|            |               | moderate   | 400 – 500           |               |    ≤        |               | low      |
+|            |               | severe     | 300 - 400           |               |    ≤        |               | low      |
+|            |               | extreme   | None – 300           |               |    ≤        |               | low      |
+|            |               | moderate    | 1500 – 2800         |               |    ≤        |               | high     |
+|            |               | severe     | 2800 - 4100          |               |    ≤        |               | high     |
+|            |               | extreme     | 4100 – None         |               |    ≤        |               | high     |
+|            | TAVG          | optimal              | 25 – 35             |               |    ≤        |               |          |
+|            |               | moderate   | 20 – 25             |               |     ≤       |               | low      |
+|            |               | severe    | 15 – 20              |               |     ≤       |               | low      |
+|            |               | extreme    | None – 15           |               |     ≤       |               | low      |
+|            |               | moderate    | 35 – 37.5           |               |     ≤       |               | high     |
+|            |               | severe      | 37.5 – 40           |               |     ≤       |               | high     |
+|            |               | extreme     | 40 – None           |               |     ≤       |               | high     |
+|            | NTx35         | moderate      | 7 < M ≤ 14                 |               |    ≤        |               |          |
+|            |               | severe         | 14 < S ≤ 21               |               |    ≤        |               |          |
+|            |               | extreme       | 21 < E ≤ 999               |               |    ≤        |               |          |
+|            | longest_ep_NTx35              |      |                            |               |            |               |          |
+|            | NTx38         | moderate       | 7 < M ≤ 14                 |               |    ≤        |               |          |
+|            |               | severe        | 14 < S ≤ 21                 |               |    ≤        |               |          |
+|            |               | extreme        | 21 < E ≤ 999               |               |    ≤        |               |          |
+|            | longest_ep_NTx38              |      |                            |               |            |               |          |
+|            | NTx40         | moderate       | 1 < M ≤ 5                  |               |    ≤        |               |          |
+|            |               | severe         | 5 < S ≤ 10                 |               |    ≤        |               |          |
+|            |               | extreme        | 10 < E ≤ 999               |               |    ≤        |               |          |
+|            | longest_ep_NTx40              |      |                     |               |            |               |          |
+|Pigeon peas | Total Precip  | optimal              | 600 – 1500          |               |     ≤       |               |          |
+|            |               | moderate   | 500 – 600           |               |     ≤       |               | low      |
+|            |               | severe     | 400 - 500           |               |    ≤        |               | low      |
+|            |               | extreme    | None – 400          |               |     ≤       |               | low      |
+|            |               | moderate    | 1500 – 2750         |               |     ≤       |               | high     |
+|            |               | severe      | 2750 - 4000         |               |     ≤       |               | high     |
+|            |               | extreme     | 4000 – None         |               |     ≤       |               | high     |
+|            | TAVG          | optimal              | 18 – 38             |               |     ≤       |               |          |
+|            |               | moderate  | 14 – 18              |               |      ≤      |               | low      |
+|            |               | severe     | 10 – 14             |               |      ≤      |               | low      |
+|            |               | extreme    | None – 10           |               |      ≤      |               | low      |
+|            |               | moderate    | 38 – 41.5           |               |     ≤       |               | high     |
+|            |               | severe     | 41.5 – 45            |               |     ≤       |               | high     |
+|            |               | extreme     | 45 – None           |               |     ≤       |               | high     |
+|            | NTx38         | moderate       | 7 < M ≤ 14                 |               |    ≤        |               |          |
+|            |               | severe         | 14 < S ≤ 21                |               |    ≤        |               |          |
+|            |               | extreme        | 21 < E ≤ 999               |               |    ≤        |               |          |
+|            | longest_ep_NTx38              |      |                            |               |            |               |          |
+|            | NTx40         | moderate       | 1 < M ≤ 5                  |               |    ≤        |               |          |
+|            |               | severe        | 5 < S ≤ 10                  |               |    ≤       |               |          |
+|            |               | extreme        | 10 < E ≤ 999               |               |    ≤        |               |          |
+|            | longest_ep_NTx40              |      |                            |               |            |               |          |
+|            | NTx42         | moderate       | 7 < M ≤ 14                 |               |      ≤      |               |          |
+|            |               | severe         | 14 < S ≤ 21                |               |      ≤      |               |          |
+|            |               | extreme       | 21 < E ≤ 999                |               |      ≤      |               |          |
+|            | longest_ep_NTx42              |      |                            |               |            |               |          |
+|            | NTx45         | moderate       | 1 < M ≤ 5                  |               |     ≤       |               |          |
+|            |               | severe         | 5 < S ≤ 10                 |               |     ≤       |               |          |
+|            |               | extreme        | 10 < E ≤ 999               |               |     ≤       |               |          |
+|            | longest_ep_NTx45              |      |                     |               |            |               |          |
+|Sesame seeds| Total Precip  | optimal              | 500 – 1000          |               |      ≤      |               |          |
+|            |               | moderate   | 400 – 500           |               |    ≤        |               | low      |
+|            |               | severe     | 300 - 400           |               |    ≤        |               | low      |
+|            |               | extreme    | None – 300          |               |    ≤        |               | low      |
+|            |               | moderate    | 1000 – 1250         |               |   ≤         |               | high     |
+|            |               | severe      | 1250 - 1500         |               |    ≤        |               | high     |
+|            |               | extreme     | 1500 – None         |               |    ≤        |               | high     |
+|            | TAVG          | optimal              | 20 – 30             |               |    ≤        |               |          |
+|            |               | moderate   | 15 – 20             |               |     ≤       |               | low      |
+|            |               | severe    | 10 – 15              |               |     ≤       |               | low      |
+|            |               | extreme    | None – 10           |               |     ≤       |               | low      |
+|            |               | moderate    | 30 – 35             |               |     ≤       |               | high     |
+|            |               | severe      | 35 – 40             |               |     ≤       |               | high     |
+|            |               | extreme    | 40 – None            |               |     ≤       |               | high     |
+|            | NTx30         | moderate       | 7 < M ≤ 14                 |               |     ≤       |               |          |
+|            |               | severe         | 14 < S ≤ 21                |               |     ≤       |               |          |
+|            |               | extreme        | 21 < E ≤ 999               |               |     ≤       |               |          |
+|            | longest_ep_NTx30              |      |                            |               |            |               |          |
+|            | NTx35         | moderate       | 7 < M ≤ 14                 |               |     ≤       |               |          |
+|            |               | severe        | 14 < S ≤ 21                 |               |     ≤       |               |          |
+|            |               | extreme        | 21 < E ≤ 999               |               |     ≤       |               |          |
+|            | longest_ep_NTx35              |      |                            |               |            |               |          |
+|            | NTx40         | moderate       | 1 < M ≤ 5                  |               |     ≤       |               |          |
+|            |               | severe         | 5 < S ≤ 10                 |               |     ≤       |               |          |
+|            |               | extreme        | 10 < E ≤ 999               |               |     ≤       |               |          |
+|            | longest_ep_NTx40              |      |                         |               |            |               |          |
+| Generic    | NDWL0         | moderate      |  2 < M ≤ 5              |               |     ≤       |               |          |
+|            |               | severe        |  5 < S ≤ 8              |               |     ≤       |               |          |
+|            |               | extreme       |  8 < E ≤ 999            |               |     ≤       |               |          |
+| Generic    | NDWS          | moderate       | 15 < M ≤ 20             |               |    ≤        |               |          |
+|            |               | severe         | 20 < S ≤ 25             |               |    ≤        |               |          |
+|            |               | extreme        | 25 < E ≤ 999            |               |    ≤        |               |          |
+| Generic    | TAI           | moderate       | 40 < M ≤ 60             |               |    ≤        |               |          |
+|            |               | severe         | 60 < S ≤ 80             |               |    ≤        |               |          |
+|            |               | extreme        | 80 < E ≤ 999            |               |    ≤        |               |          |
+| Generic    | THI_max       | moderate       | 72 < M ≤ 78             |               |    ≤        |               |          |
+|            |               | severe         | 78 < S ≤ 89             |               |    ≤        |               |          |
+|            |               | extreme        | 89 < E ≤ 999            |               |    ≤        |               |          |
+| Generic    | THI_mean       | moderate       | 72 < M ≤ 78            |               |    ≤        |               |          |
+|            |               | severe         | 78 < S ≤ 89             |               |    ≤        |               |          |
+|            |               | extreme        | 89 < E ≤ 999             |               |   ≤         |               |          |
+| Generic    | NDD           | moderate       | 15 < M ≤  20             |               |   ≤         |               |          |
+|            |               | severe         | 20 < S ≤ 25              |               |   ≤         |               |          |
+|            |               | extreme        | 25 < E ≤ 999             |               |   ≤         |               |          |
 |            |               |                      |                          |               |            |               |          |
 | **Livestock**| **Variable**    | **Stress Category**    | **Range (min, max)**  |
-|Cattle-tropical| Total Precip  | moderate_stress_low  | 400 – 500           |               |            |               | low      |
-|               |               | moderate_stress_up   | 1200 – 1600         |               |            |               | high     |
-|               |               | severe_stress_low    | 300 - 400           |               |            |               | low      |
-|               |               | severe_stress_up     | 1600 - 1800         |               |            |               | high     |
-|               |               | extreme_stress_low   | None – 300          |               |            |               | low      |
-|               |               | extreme_stress_up    | 1800 – None         |               |            |               | high     |
-|               | NDWL0       | moderate_stress      |  2 < M ≤ 5         |               |            |               |          |
-|               |             | severe_stress        |  5 < S ≤ 8         |               |            |               |          |
-|               |             | extreme_stress       |  8 < E ≤ 999       |               |            |               |          |
-|               | NDWS        | moderate_stress      |  15 < M ≤ 20       |               |            |               |          |
-|               |             | severe_stress        |  20 < S ≤ 25       |               |            |               |          |
-|               |             | extreme_stress       |  25 < E ≤ 999      |               |            |               |          |
-|            | TAI         | moderate_stress      | 40 < M ≤ 60                   |               |            |               |          |
-|            |               | severe_stress        | 60 < S ≤ 80                 |               |            |               |          |
-|            |               | extreme_stress       | 80 < E ≤ 999                |               |            |               |          |
-|            | THI_mean      | moderate_stress      | 74 < M ≤ 82                 |               |            |               |          |
-|            |               | severe_stress        | 82 < S ≤ 94                 |               |            |               |          |
-|            |               | extreme_stress       | 94 < E ≤ 999                |               |            |               |          |
-|            | THI_max       | moderate_stress      | 74 < M ≤ 82                 |               |            |               |          |
-|            |               | severe_stress        | 82 < S ≤ 94                 |               |            |               |          |
-|            |               | extreme_stress       | 94 < E ≤ 999                |               |            |               |          |
-|Cattle-highland| Total Precip  | moderate_stress_low  | 400 – 500           |               |            |               | low      |
-|               |               | moderate_stress_up   | 1200 – 1600         |               |            |               | high     |
-|               |               | severe_stress_low    | 300 - 400           |               |            |               | low      |
-|               |               | severe_stress_up     | 1600 - 1800         |               |            |               | high     |
-|               |               | extreme_stress_low   | None – 300          |               |            |               | low      |
-|               |               | extreme_stress_up    | 1800 – None         |               |            |               | high     |
-|               | NDWL0       | moderate_stress      |  2 < M ≤ 5         |               |            |               |          |
-|               |             | severe_stress        |  5 < S ≤ 8         |               |            |               |          |
-|               |             | extreme_stress       |  8 < E ≤ 999       |               |            |               |          |
-|               | NDWS        | moderate_stress      |  15 < M ≤ 20       |               |            |               |          |
-|               |             | severe_stress        |  20 < S ≤ 25       |               |            |               |          |
-|               |             | extreme_stress       |  25 < E ≤ 999      |               |            |               |          |
-|            | TAI         | moderate_stress      | 40 < M ≤ 60                   |               |            |               |          |
-|            |               | severe_stress        | 60 < S ≤ 80                 |               |            |               |          |
-|            |               | extreme_stress       | 80 < E ≤ 999                |               |            |               |          |
-|            | THI_mean      | moderate_stress      | 72 < M ≤ 79                 |               |            |               |          |
-|            |               | severe_stress        | 79 < S ≤ 89                 |               |            |               |          |
-|            |               | extreme_stress       | 89 < E ≤ 999                |               |            |               |          |
-|            | THI_max       | moderate_stress      | 72 < M ≤ 79                 |               |            |               |          |
-|            |               | severe_stress        | 79 < S ≤ 89                 |               |            |               |          |
-|            |               | extreme_stress       | 89 < E ≤ 999                |               |            |               |          |
-|Goats-tropical| Total Precip  | moderate_stress_low  | 400 – 500            |               |            |               | low      |
-|               |               | moderate_stress_up   | 1200 – 1600         |               |            |               | high     |
-|               |               | severe_stress_low    | 300 - 400           |               |            |               | low      |
-|               |               | severe_stress_up     | 1600 - 1800         |               |            |               | high     |
-|               |               | extreme_stress_low   | None – 300          |               |            |               | low      |
-|               |               | extreme_stress_up    | 1800 – None         |               |            |               | high     |
-|               | NDWL0       | moderate_stress      |  2 < M ≤ 5         |               |            |               |          |
-|               |             | severe_stress        |  5 < S ≤ 8         |               |            |               |          |
-|               |             | extreme_stress       |  8 < E ≤ 999       |               |            |               |          |
-|               | NDWS        | moderate_stress      |  15 < M ≤ 20       |               |            |               |          |
-|               |             | severe_stress        |  20 < S ≤ 25       |               |            |               |          |
-|               |             | extreme_stress       |  25 < E ≤ 999      |               |            |               |          |
-|            | TAI         | moderate_stress      | 40 < M ≤ 60                   |               |            |               |          |
-|            |               | severe_stress        | 60 < S ≤ 80                 |               |            |               |          |
-|            |               | extreme_stress       | 80 < E ≤ 999                |               |            |               |          |
-|            | THI_mean      | moderate_stress      | 74 < M ≤ 82                 |               |            |               |          |
-|            |               | severe_stress        | 82 < S ≤ 94                 |               |            |               |          |
-|            |               | extreme_stress       | 94 < E ≤ 999                |               |            |               |          |
-|            | THI_max       | moderate_stress      | 74 < M ≤ 82                 |               |            |               |          |
-|            |               | severe_stress        | 82 < S ≤ 94                 |               |            |               |          |
-|            |               | extreme_stress       | 94 < E ≤ 999                |               |            |               |          |
-|Goats-highland| Total Precip  | moderate_stress_low  | 400 – 500            |               |            |               | low      |
-|               |               | moderate_stress_up   | 1200 – 1600         |               |            |               | high     |
-|               |               | severe_stress_low    | 300 - 400           |               |            |               | low      |
-|               |               | severe_stress_up     | 1600 - 1800         |               |            |               | high     |
-|               |               | extreme_stress_low   | None – 300          |               |            |               | low      |
-|               |               | extreme_stress_up    | 1800 – None         |               |            |               | high     |
-|               | NDWL0       | moderate_stress      |  2 < M ≤ 5         |               |            |               |          |
-|               |             | severe_stress        |  5 < S ≤ 8         |               |            |               |          |
-|               |             | extreme_stress       |  8 < E ≤ 999       |               |            |               |          |
-|               | NDWS        | moderate_stress      |  15 < M ≤ 20       |               |            |               |          |
-|               |             | severe_stress        |  20 < S ≤ 25       |               |            |               |          |
-|               |             | extreme_stress       |  25 < E ≤ 999      |               |            |               |          |
-|            | TAI         | moderate_stress      | 40 < M ≤ 60                   |               |            |               |          |
-|            |               | severe_stress        | 60 < S ≤ 80                 |               |            |               |          |
-|            |               | extreme_stress       | 80 < E ≤ 999                |               |            |               |          |
-|            | THI_mean      | moderate_stress      | 72 < M ≤ 79                 |               |            |               |          |
-|            |               | severe_stress        | 79 < S ≤ 89                 |               |            |               |          |
-|            |               | extreme_stress       | 89 < E ≤ 999                |               |            |               |          |
-|            | THI_max       | moderate_stress      | 72 < M ≤ 79                 |               |            |               |          |
-|            |               | severe_stress        | 79 < S ≤ 89                 |               |            |               |          |
-|            |               | extreme_stress       | 89 < E ≤ 999                |               |            |               |          |
-|Sheep-tropical| Total Precip  | moderate_stress_low  | 400 – 500            |               |            |               | low      |
-|               |               | moderate_stress_up   | 1200 – 1600         |               |            |               | high     |
-|               |               | severe_stress_low    | 300 - 400           |               |            |               | low      |
-|               |               | severe_stress_up     | 1600 - 1800         |               |            |               | high     |
-|               |               | extreme_stress_low   | None – 300          |               |            |               | low      |
-|               |               | extreme_stress_up    | 1800 – None         |               |            |               | high     |
-|               | NDWL0       | moderate_stress      |  2 < M ≤ 5         |               |            |               |          |
-|               |             | severe_stress        |  5 < S ≤ 8         |               |            |               |          |
-|               |             | extreme_stress       |  8 < E ≤ 999       |               |            |               |          |
-|               | NDWS        | moderate_stress      |  15 < M ≤ 20       |               |            |               |          |
-|               |             | severe_stress        |  20 < S ≤ 25       |               |            |               |          |
-|               |             | extreme_stress       |  25 < E ≤ 999      |               |            |               |          |
-|            | TAI         | moderate_stress      | 40 < M ≤ 60                   |               |            |               |          |
-|            |               | severe_stress        | 60 < S ≤ 80                 |               |            |               |          |
-|            |               | extreme_stress       | 80 < E ≤ 999                |               |            |               |          |
-|            | THI_mean      | moderate_stress      | 74 < M ≤ 81                 |               |            |               |          |
-|            |               | severe_stress        | 81 < S ≤ 93                 |               |            |               |          |
-|            |               | extreme_stress       | 93 < E ≤ 999                |               |            |               |          |
-|            | THI_max      | moderate_stress      | 74 < M ≤ 81                  |               |            |               |          |
-|            |               | severe_stress        | 81 < S ≤ 93                 |               |            |               |          |
-|            |               | extreme_stress       | 93 < E ≤ 999                |               |            |               |          |
-|Sheep-highland| Total Precip  | moderate_stress_low  | 400 – 500            |               |            |               | low      |
-|               |               | moderate_stress_up   | 1200 – 1600         |               |            |               | high     |
-|               |               | severe_stress_low    | 300 - 400           |               |            |               | low      |
-|               |               | severe_stress_up     | 1600 - 1800         |               |            |               | high     |
-|               |               | extreme_stress_low   | None – 300          |               |            |               | low      |
-|               |               | extreme_stress_up    | 1800 – None         |               |            |               | high     |
-|               | NDWL0       | moderate_stress      |  2 < M ≤ 5         |               |            |               |          |
-|               |             | severe_stress        |  5 < S ≤ 8         |               |            |               |          |
-|               |             | extreme_stress       |  8 < E ≤ 999       |               |            |               |          |
-|               | NDWS        | moderate_stress      |  15 < M ≤ 20       |               |            |               |          |
-|               |             | severe_stress        |  20 < S ≤ 25       |               |            |               |          |
-|               |             | extreme_stress       |  25 < E ≤ 999      |               |            |               |          |
-|            | TAI         | moderate_stress      | 40 < M ≤ 60                   |               |            |               |          |
-|            |               | severe_stress        | 60 < S ≤ 80                 |               |            |               |          |
-|            |               | extreme_stress       | 80 < E ≤ 999                |               |            |               |          |
-|            | THI_mean      | moderate_stress      | 72 < M ≤ 78                 |               |            |               |          |
-|            |               | severe_stress        | 78 < S ≤ 86                 |               |            |               |          |
-|            |               | extreme_stress       | 86 < E ≤ 999                |               |            |               |          |
-|            | THI_max       | moderate_stress      | 72 < M ≤ 78                 |               |            |               |          |
-|            |               | severe_stress        | 78 < S ≤ 86                 |               |            |               |          |
-|            |               | extreme_stress       | 86 < E ≤ 999                |               |            |               |          |
-|Pigs-tropical| Total Precip  | moderate_stress_low  | 400 – 500             |               |            |               | low      |
-|               |               | moderate_stress_up   | 1200 – 1600         |               |            |               | high     |
-|               |               | severe_stress_low    | 300 - 400           |               |            |               | low      |
-|               |               | severe_stress_up     | 1600 - 1800         |               |            |               | high     |
-|               |               | extreme_stress_low   | None – 300          |               |            |               | low      |
-|               |               | extreme_stress_up    | 1800 – None         |               |            |               | high     |
-|               | NDWL0       | moderate_stress      |  2 < M ≤ 5           |               |            |               |          |
-|                 |             | severe_stress        |  5 < S ≤ 8         |               |            |               |          |
-|                 |             | extreme_stress       |  8 < E ≤ 999       |               |            |               |          |
-|               | NDWS        | moderate_stress      |  15 < M ≤ 20       |               |            |               |          |
-|               |             | severe_stress        |  20 < S ≤ 25       |               |            |               |          |
-|               |             | extreme_stress       |  25 < E ≤ 999      |               |            |               |          |
-|            | TAI         | moderate_stress      | 40 < M ≤ 60                   |               |            |               |          |
-|            |               | severe_stress        | 60 < S ≤ 80                 |               |            |               |          |
-|            |               | extreme_stress       | 80 < E ≤ 999                |               |            |               |          |
-|            | THI_mean      | moderate_stress      | 75 < M ≤ 79                 |               |            |               |          |
-|            |               | severe_stress        | 79 < S ≤ 92                 |               |            |               |          |
-|            |               | extreme_stress       | 92 < E ≤ 999                |               |            |               |          |
-|            | THI_max       | moderate_stress      | 75 < M ≤ 79                 |               |            |               |          |
-|            |               | severe_stress        | 79 < S ≤ 92                 |               |            |               |          |
-|            |               | extreme_stress       | 92 < E ≤ 999                |               |            |               |          |
-|Pigs-highland| Total Precip  | moderate_stress_low  | 400 – 500             |               |            |               | low      |
-|               |               | moderate_stress_up   | 1200 – 1600         |               |            |               | high     |
-|               |               | severe_stress_low    | 300 - 400           |               |            |               | low      |
-|               |               | severe_stress_up     | 1600 - 1800         |               |            |               | high     |
-|               |               | extreme_stress_low   | None – 300          |               |            |               | low      |
-|               |               | extreme_stress_up    | 1800 – None         |               |            |               | high     |
-|               | NDWL0         | moderate_stress      |  2 < M ≤ 5          |               |            |               |          |
-|                 |             | severe_stress        |  5 < S ≤ 8          |               |            |               |          |
-|                 |             | extreme_stress       |  8 < E ≤ 999        |               |            |               |          |
-|            | TAI         | moderate_stress      | 40 < M ≤ 60                   |               |            |               |          |
-|            |               | severe_stress        | 60 < S ≤ 80                 |               |            |               |          |
-|            |               | extreme_stress       | 80 < E ≤ 999                |               |            |               |          |
-|            | THI_mean      | moderate_stress      | 75 < M ≤ 79                 |               |            |               |          |
-|            |               | severe_stress        | 79 < S ≤ 89                 |               |            |               |          |
-|            |               | extreme_stress       | 89 < E ≤ 999                |               |            |               |          |
-|            | THI_max      | moderate_stress      | 75 < M ≤ 79                  |               |            |               |          |
-|            |               | severe_stress        | 79 < S ≤ 89                 |               |            |               |          |
-|            |               | extreme_stress       | 89 < E ≤ 999                |               |            |               |          |
-|Poultry-tropical| Total Precip  | moderate_stress_low  | 400 – 500          |               |            |               | low      |
-|               |               | moderate_stress_up   | 1200 – 1600         |               |            |               | high     |
-|               |               | severe_stress_low    | 300 - 400           |               |            |               | low      |
-|               |               | severe_stress_up     | 1600 - 1800         |               |            |               | high     |
-|               |               | extreme_stress_low   | None – 300          |               |            |               | low      |
-|               |               | extreme_stress_up    | 1800 – None         |               |            |               | high     |
-|               | NDWL0       | moderate_stress      |  2 < M ≤ 5         |               |            |               |          |
-|               |             | severe_stress        |  5 < S ≤ 8         |               |            |               |          |
-|               |             | extreme_stress       |  8 < E ≤ 999       |               |            |               |          |
-|               | NDWS        | moderate_stress      |  15 < M ≤ 20       |               |            |               |          |
-|               |             | severe_stress        |  20 < S ≤ 25       |               |            |               |          |
-|               |             | extreme_stress       |  25 < E ≤ 999      |               |            |               |          |
-|            | TAI         | moderate_stress      | 40 < M ≤ 60                   |               |            |               |          |
-|            |               | severe_stress        | 60 < S ≤ 80                 |               |            |               |          |
-|            |               | extreme_stress       | 80 < E ≤ 999                |               |            |               |          |
-|            | THI_mean      | moderate_stress      | 74 < M ≤ 79                 |               |            |               |          |
-|            |               | severe_stress        | 79 < S ≤ 92                 |               |            |               |          |
-|            |               | extreme_stress       | 92 < E ≤ 999                |               |            |               |          |
-|            | THI_max      | moderate_stress      | 74 < M ≤ 79                  |               |            |               |          |
-|            |               | severe_stress        | 79 < S ≤ 92                 |               |            |               |          |
-|            |               | extreme_stress       | 92 < E ≤ 999                |               |            |               |          |
-|Poultry-highland| Total Precip  | moderate_stress_low  | 400 – 500          |               |            |               | low      |
-|               |               | moderate_stress_up   | 1200 – 1600         |               |            |               | high     |
-|               |               | severe_stress_low    | 300 - 400           |               |            |               | low      |
-|               |               | severe_stress_up     | 1600 - 1800         |               |            |               | high     |
-|               |               | extreme_stress_low   | None – 300          |               |            |               | low      |
-|               |               | extreme_stress_up    | 1800 – None         |               |            |               | high     |
-|               | NDWL0       | moderate_stress      |  2 < M ≤ 5         |               |            |               |          |
-|               |             | severe_stress        |  5 < S ≤ 8         |               |            |               |          |
-|               |             | extreme_stress       |  8 < E ≤ 999       |               |            |               |          |
-|               | NDWS        | moderate_stress      |  15 < M ≤ 20       |               |            |               |          |
-|               |             | severe_stress        |  20 < S ≤ 25       |               |            |               |          |
-|               |             | extreme_stress       |  25 < E ≤ 999      |               |            |               |          |
-|            | TAI           | moderate_stress      | 40 < M ≤ 60                   |               |            |               |          |
-|            |               | severe_stress        | 60 < S ≤ 80                 |               |            |               |          |
-|            |               | extreme_stress       | 80 < E ≤ 999                |               |            |               |          |
-|            | THI_mean      | moderate_stress      | 71 < M ≤ 76                 |               |            |               |          |
-|            |               | severe_stress        | 76 < S ≤ 79                 |               |            |               |          |
-|            |               | extreme_stress       | 79 < E ≤ 999                |               |            |               |          |
-|            | THI_max       | moderate_stress      | 71 < M ≤ 76                 |               |            |               |          |
-|            |               | severe_stress        | 76 < S ≤ 79                 |               |            |               |          |
-|            |               | extreme_stress       | 79 < E ≤ 999                |               |            |               |          |
+|Cattle-tropical| Total Precip  | moderate   | 400 – 500           |               |    ≤        |               | low      |
+|               |               | severe     | 300 - 400           |               |    ≤        |               | low      |
+|               |               | extreme    | None – 300          |               |    ≤        |               | low      |
+|               |               | moderate    | 1200 – 1600         |               |   ≤         |               | high     |
+|               |               | severe      | 1600 - 1800         |               |   ≤         |               | high     |
+|               |               | extreme     | 1800 – None         |               |   ≤         |               | high     |
+|               | NDWL0       | moderate       |  2 < M ≤ 5         |               |     ≤       |               |          |
+|               |             | severe         |  5 < S ≤ 8         |               |     ≤       |               |          |
+|               |             | extreme        |  8 < E ≤ 999       |               |     ≤       |               |          |
+|               | NDWS        | moderate       |  15 < M ≤ 20       |               |     ≤       |               |          |
+|               |             | severe         |  20 < S ≤ 25       |               |     ≤       |               |          |
+|               |             | extreme        |  25 < E ≤ 999      |               |     ≤       |               |          |
+|            | TAI         | moderate       | 40 < M ≤ 60                   |               |   ≤         |               |          |
+|            |               | severe         | 60 < S ≤ 80                 |               |   ≤         |               |          |
+|            |               | extreme        | 80 < E ≤ 999                |               |   ≤         |               |          |
+|            | THI_mean      | moderate       | 74 < M ≤ 82                 |               |   ≤         |               |          |
+|            |               | severe         | 82 < S ≤ 94                 |               |   ≤         |               |          |
+|            |               | extreme        | 94 < E ≤ 999                |               |   ≤         |               |          |
+|            | THI_max       | moderate       | 74 < M ≤ 82                 |               |   ≤         |               |          |
+|            |               | severe         | 82 < S ≤ 94                 |               |   ≤         |               |          |
+|            |               | extreme        | 94 < E ≤ 999                |               |   ≤         |               |          |
+|Cattle-highland| Total Precip  | moderate   | 400 – 500           |               |    ≤        |               | low      |
+|               |               | severe     | 300 - 400           |               |    ≤        |               | low      |
+|               |               | extreme    | None – 300          |               |    ≤        |               | low      |
+|               |               | moderate    | 1200 – 1600         |               |   ≤         |               | high     |
+|               |               | severe      | 1600 - 1800         |               |   ≤         |               | high     |
+|               |               | extreme     | 1800 – None         |               |   ≤         |               | high     |
+|               | NDWL0       | moderate       |  2 < M ≤ 5         |               |   ≤         |               |          |
+|               |             | severe         |  5 < S ≤ 8         |               |   ≤         |               |          |
+|               |             | extreme        |  8 < E ≤ 999       |               |   ≤         |               |          |
+|               | NDWS        | moderate       |  15 < M ≤ 20       |               |   ≤         |               |          |
+|               |             | severe         |  20 < S ≤ 25       |               |   ≤         |               |          |
+|               |             | extreme        |  25 < E ≤ 999      |               |   ≤         |               |          |
+|            | TAI         | moderate       | 40 < M ≤ 60                   |               |    ≤        |               |          |
+|            |               | severe         | 60 < S ≤ 80                 |               |    ≤        |               |          |
+|            |               | extreme        | 80 < E ≤ 999                |               |    ≤        |               |          |
+|            | THI_mean      | moderate       | 72 < M ≤ 79                 |               |    ≤        |               |          |
+|            |               | severe         | 79 < S ≤ 89                 |               |    ≤        |               |          |
+|            |               | extreme        | 89 < E ≤ 999                |               |    ≤        |               |          |
+|            | THI_max       | moderate       | 72 < M ≤ 79                 |               |    ≤        |               |          |
+|            |               | severe         | 79 < S ≤ 89                 |               |    ≤        |               |          |
+|            |               | extreme        | 89 < E ≤ 999                |               |    ≤        |               |          |
+|Goats-tropical| Total Precip  | moderate   | 400 – 500            |               |     ≤       |               | low      |
+|               |               | severe     | 300 - 400           |               |     ≤       |               | low      |
+|               |               | extreme    | None – 300          |               |     ≤       |               | low      |
+|               |               | moderate    | 1200 – 1600         |               |    ≤        |               | high     |
+|               |               | severe      | 1600 - 1800         |               |    ≤        |               | high     |
+|               |               | extreme     | 1800 – None         |               |    ≤        |               | high     |
+|               | NDWL0       | moderate       |  2 < M ≤ 5         |               |    ≤        |               |          |
+|               |             | severe         |  5 < S ≤ 8         |               |    ≤        |               |          |
+|               |             | extreme        |  8 < E ≤ 999       |               |    ≤        |               |          |
+|               | NDWS        | moderate       |  15 < M ≤ 20       |               |    ≤        |               |          |
+|               |             | severe         |  20 < S ≤ 25       |               |    ≤        |               |          |
+|               |             | extreme        |  25 < E ≤ 999      |               |    ≤        |               |          |
+|            | TAI         | moderate       | 40 < M ≤ 60                   |               |     ≤       |               |          |
+|            |               | severe         | 60 < S ≤ 80                 |               |     ≤       |               |          |
+|            |               | extreme        | 80 < E ≤ 999                |               |     ≤       |               |          |
+|            | THI_mean      | moderate       | 74 < M ≤ 82                 |               |     ≤       |               |          |
+|            |               | severe         | 82 < S ≤ 94                 |               |     ≤       |               |          |
+|            |               | extreme        | 94 < E ≤ 999                |               |     ≤       |               |          |
+|            | THI_max       | moderate       | 74 < M ≤ 82                 |               |     ≤       |               |          |
+|            |               | severe         | 82 < S ≤ 94                 |               |     ≤       |               |          |
+|            |               | extreme        | 94 < E ≤ 999                |               |     ≤       |               |          |
+|Goats-highland| Total Precip  | moderate   | 400 – 500            |               |     ≤       |               | low      |
+|               |               | severe    | 300 - 400            |               |     ≤       |               | low      |
+|               |               | extreme    | None – 300          |               |     ≤       |               | low      |
+|               |               | moderate  | 1200 – 1600           |               |    ≤        |               | high     |
+|               |               | severe      | 1600 - 1800         |               |    ≤        |               | high     |
+|               |               | extreme     | 1800 – None         |               |    ≤        |               | high     |
+|               | NDWL0       | moderate       |  2 < M ≤ 5         |               |    ≤        |               |          |
+|               |             | severe         |  5 < S ≤ 8         |               |    ≤        |               |          |
+|               |             | extreme        |  8 < E ≤ 999       |               |    ≤        |               |          |
+|               | NDWS        | moderate       |  15 < M ≤ 20       |               |    ≤        |               |          |
+|               |             | severe         |  20 < S ≤ 25       |               |    ≤        |               |          |
+|               |             | extreme        |  25 < E ≤ 999      |               |    ≤        |               |          |
+|            | TAI         | moderate       | 40 < M ≤ 60                   |               |    ≤        |               |          |
+|            |               | severe         | 60 < S ≤ 80                 |               |    ≤        |               |          |
+|            |               | extreme        | 80 < E ≤ 999                |               |    ≤        |               |          |
+|            | THI_mean      | moderate       | 72 < M ≤ 79                 |               |    ≤        |               |          |
+|            |               | severe         | 79 < S ≤ 89                 |               |    ≤        |               |          |
+|            |               | extreme        | 89 < E ≤ 999                |               |    ≤        |               |          |
+|            | THI_max       | moderate       | 72 < M ≤ 79                 |               |    ≤        |               |          |
+|            |               | severe         | 79 < S ≤ 89                 |               |    ≤        |               |          |
+|            |               | extreme        | 89 < E ≤ 999                |               |    ≤        |               |          |
+|Sheep-tropical| Total Precip  | moderate   | 400 – 500            |               |    ≤        |               | low      |
+|               |               | severe     | 300 - 400           |               |    ≤        |               | low      |
+|               |               | extreme    | None – 300          |               |    ≤        |               | low      |
+|               |               | moderate    | 1200 – 1600         |               |   ≤        |               | high     |
+|               |               | severe      | 1600 - 1800         |               |   ≤         |               | high     |
+|               |               | extreme     | 1800 – None         |               |   ≤         |               | high     |
+|               | NDWL0       | moderate       |  2 < M ≤ 5         |               |     ≤       |               |          |
+|               |             | severe         |  5 < S ≤ 8         |               |     ≤       |               |          |
+|               |             | extreme        |  8 < E ≤ 999       |               |     ≤       |               |          |
+|               | NDWS        | moderate       |  15 < M ≤ 20       |               |     ≤       |               |          |
+|               |             | severe         |  20 < S ≤ 25       |               |     ≤       |               |          |
+|               |             | extreme        |  25 < E ≤ 999      |               |     ≤       |               |          |
+|            | TAI         | moderate       | 40 < M ≤ 60                   |               |    ≤        |               |          |
+|            |               | severe         | 60 < S ≤ 80                 |               |    ≤        |               |          |
+|            |               | extreme        | 80 < E ≤ 999                |               |    ≤        |               |          |
+|            | THI_mean      | moderate       | 74 < M ≤ 81                 |               |    ≤        |               |          |
+|            |               | severe         | 81 < S ≤ 93                 |               |    ≤        |               |          |
+|            |               | extreme        | 93 < E ≤ 999                |               |    ≤        |               |          |
+|            | THI_max      | moderate       | 74 < M ≤ 81                  |               |    ≤        |               |          |
+|            |               | severe         | 81 < S ≤ 93                 |               |    ≤        |               |          |
+|            |               | extreme        | 93 < E ≤ 999                |               |    ≤        |               |          |
+|Sheep-highland| Total Precip  | moderate   | 400 – 500            |               |    ≤        |               | low      |
+|               |               | severe     | 300 - 400           |               |     ≤       |               | low      |
+|               |               | extreme    | None – 300          |               |     ≤       |               | low      |
+|               |               | moderate    | 1200 – 1600         |               |   ≤         |               | high     |
+|               |               | severe      | 1600 - 1800         |               |            |               | high     |
+|               |               | extreme     | 1800 – None         |               |            |               | high     |
+|               | NDWL0       | moderate       |  2 < M ≤ 5         |               |      ≤      |               |          |
+|               |             | severe         |  5 < S ≤ 8         |               |      ≤      |               |          |
+|               |             | extreme        |  8 < E ≤ 999       |               |      ≤      |               |          |
+|               | NDWS        | moderate       |  15 < M ≤ 20       |               |      ≤      |               |          |
+|               |             | severe         |  20 < S ≤ 25       |               |      ≤      |               |          |
+|               |             | extreme        |  25 < E ≤ 999      |               |      ≤      |               |          |
+|            | TAI         | moderate       | 40 < M ≤ 60                   |               |   ≤         |               |          |
+|            |               | severe         | 60 < S ≤ 80                 |               |   ≤         |               |          |
+|            |               | extreme        | 80 < E ≤ 999                |               |   ≤         |               |          |
+|            | THI_mean      | moderate       | 72 < M ≤ 78                 |               |   ≤         |               |          |
+|            |               | severe         | 78 < S ≤ 86                 |               |   ≤         |               |          |
+|            |               | extreme        | 86 < E ≤ 999                |               |   ≤         |               |          |
+|            | THI_max       | moderate       | 72 < M ≤ 78                 |               |   ≤         |               |          |
+|            |               | severe         | 78 < S ≤ 86                 |               |   ≤         |               |          |
+|            |               | extreme        | 86 < E ≤ 999                |               |   ≤         |               |          |
+|Pigs-tropical| Total Precip  | moderate   | 400 – 500             |               |    ≤        |               | low      |
+|               |               | severe     | 300 - 400           |               |    ≤        |               | low      |
+|               |               | extreme    | None – 300          |               |    ≤        |               | low      |
+|               |               | moderate    | 1200 – 1600         |               |    ≤        |               | high     |
+|               |               | severe      | 1600 - 1800         |               |    ≤        |               | high     |
+|               |               | extreme     | 1800 – None         |               |    ≤        |               | high     |
+|               | NDWL0       | moderate       |  2 < M ≤ 5           |               |     ≤       |               |          |
+|                 |             | severe         |  5 < S ≤ 8         |               |     ≤       |               |          |
+|                 |             | extreme        |  8 < E ≤ 999       |               |     ≤       |               |          |
+|               | NDWS        | moderate       |  15 < M ≤ 20       |               |     ≤       |               |          |
+|               |             | severe         |  20 < S ≤ 25       |               |     ≤       |               |          |
+|               |             | extreme        |  25 < E ≤ 999      |               |     ≤       |               |          |
+|            | TAI         | moderate       | 40 < M ≤ 60                   |               |   ≤         |               |          |
+|            |               | severe         | 60 < S ≤ 80                 |               |   ≤         |               |          |
+|            |               | extreme        | 80 < E ≤ 999                |               |   ≤        |               |          |
+|            | THI_mean      | moderate       | 75 < M ≤ 79                 |               |   ≤         |               |          |
+|            |               | severe         | 79 < S ≤ 92                 |               |   ≤         |               |          |
+|            |               | extreme        | 92 < E ≤ 999                |               |   ≤         |               |          |
+|            | THI_max       | moderate       | 75 < M ≤ 79                 |               |   ≤         |               |          |
+|            |               | severe         | 79 < S ≤ 92                 |               |   ≤         |               |          |
+|            |               | extreme        | 92 < E ≤ 999                |               |   ≤         |               |          |
+|Pigs-highland| Total Precip  | moderate   | 400 – 500             |               |   ≤         |               | low      |
+|               |               | severe     | 300 - 400           |               |   ≤         |               | low      |
+|               |               | extreme    | None – 300          |               |   ≤         |               | low      |
+|               |               | moderate    | 1200 – 1600         |               |   ≤         |               | high     |
+|               |               | severe      | 1600 - 1800         |               |   ≤         |               | high     |
+|               |               | extreme     | 1800 – None         |               |   ≤         |               | high     |
+|               | NDWL0         | moderate       |  2 < M ≤ 5          |               |    ≤        |               |          |
+|                 |             | severe         |  5 < S ≤ 8          |               |    ≤        |               |          |
+|                 |             | extreme        |  8 < E ≤ 999        |               |    ≤        |               |          |
+|            | TAI         | moderate       | 40 < M ≤ 60                   |               |   ≤         |               |          |
+|            |               | severe         | 60 < S ≤ 80                 |               |   ≤         |               |          |
+|            |               | extreme        | 80 < E ≤ 999                |               |   ≤         |               |          |
+|            | THI_mean      | moderate       | 75 < M ≤ 79                 |               |   ≤         |               |          |
+|            |               | severe         | 79 < S ≤ 89                 |               |   ≤         |               |          |
+|            |               | extreme        | 89 < E ≤ 999                |               |   ≤         |               |          |
+|            | THI_max      | moderate       | 75 < M ≤ 79                  |               |   ≤         |               |          |
+|            |               | severe         | 79 < S ≤ 89                 |               |   ≤         |               |          |
+|            |               | extreme        | 89 < E ≤ 999                |               |   ≤         |               |          |
+|Poultry-tropical| Total Precip  | moderate   | 400 – 500          |               |      ≤      |               | low      |
+|               |               | severe     | 300 - 400           |               |      ≤      |               | low      |
+|               |               | extreme    | None – 300          |               |      ≤      |               | low      |
+|               |               | moderate    | 1200 – 1600         |               |     ≤       |               | high     |
+|               |               | severe      | 1600 - 1800         |               |     ≤       |               | high     |
+|               |               | extreme     | 1800 – None         |               |    ≤        |               | high     |
+|               | NDWL0       | moderate       |  2 < M ≤ 5         |               |    ≤        |               |          |
+|               |             | severe         |  5 < S ≤ 8         |               |    ≤        |               |          |
+|               |             | extreme       |  8 < E ≤ 999        |               |    ≤        |               |          |
+|               | NDWS        | moderate       |  15 < M ≤ 20       |               |    ≤        |               |          |
+|               |             | severe         |  20 < S ≤ 25       |               |    ≤        |               |          |
+|               |             | extreme        |  25 < E ≤ 999      |               |    ≤        |               |          |
+|            | TAI         | moderate       | 40 < M ≤ 60                   |               |    ≤        |               |          |
+|            |               | severe         | 60 < S ≤ 80                 |               |    ≤        |               |          |
+|            |               | extreme        | 80 < E ≤ 999                |               |    ≤        |               |          |
+|            | THI_mean      | moderate       | 74 < M ≤ 79                 |               |    ≤        |               |          |
+|            |               | severe         | 79 < S ≤ 92                 |               |    ≤        |               |          |
+|            |               | extreme        | 92 < E ≤ 999                |               |    ≤        |               |          |
+|            | THI_max      | moderate       | 74 < M ≤ 79                  |               |    ≤        |               |          |
+|            |               | severe         | 79 < S ≤ 92                 |               |    ≤        |               |          |
+|            |               | extreme        | 92 < E ≤ 999                |               |    ≤        |               |          |
+|Poultry-highland| Total Precip  | moderate   | 400 – 500          |               |     ≤       |               | low      |
+|               |               | severe     | 300 - 400           |               |     ≤       |               | low      |
+|               |               | extreme    | None – 300          |               |     ≤       |               | low      |
+|               |               | moderate    | 1200 – 1600         |               |    ≤        |               | high     |
+|               |               | severe      | 1600 - 1800         |               |    ≤        |               | high     |
+|               |               | extreme     | 1800 – None         |               |    ≤        |               | high     |
+|               | NDWL0       | moderate       |  2 < M ≤ 5         |               |     ≤       |               |          |
+|               |             | severe         |  5 < S ≤ 8         |               |     ≤       |               |          |
+|               |             | extreme        |  8 < E ≤ 999       |               |     ≤       |               |          |
+|               | NDWS        | moderate       |  15 < M ≤ 20       |               |     ≤       |               |          |
+|               |             | severe         |  20 < S ≤ 25       |               |     ≤       |               |          |
+|               |             | extreme        |  25 < E ≤ 999      |               |     ≤       |               |          |
+|            | TAI           | moderate       | 40 < M ≤ 60                 |               |     ≤       |               |          |
+|            |               | severe         | 60 < S ≤ 80                 |               |     ≤       |               |          |
+|            |               | extreme        | 80 < E ≤ 999                |               |     ≤       |               |          |
+|            | THI_mean      | moderate       | 71 < M ≤ 76                 |               |     ≤       |               |          |
+|            |               | severe         | 76 < S ≤ 79                 |               |     ≤       |               |          |
+|            |               | extreme        | 79 < E ≤ 999                |               |     ≤       |               |          |
+|            | THI_max       | moderate       | 71 < M ≤ 76                 |               |     ≤       |               |          |
+|            |               | severe         | 76 < S ≤ 79                 |               |     ≤       |               |          |
+|            |               | extreme        | 79 < E ≤ 999                |               |     ≤       |               |          |
 
 
 ## Reference:

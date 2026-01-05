@@ -621,25 +621,25 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 |            |               | moderate             | 25 – 28.5           |               |   ≤         |               | high        |
 |            |               | severe               | 28.5 – 32           |               |   ≤         |               | high        |
 |            |               | extreme              | 32 – None           |               |   ≤         |               | high        |
-|            | NTx25         | moderate             | 7 < M ≤ 14          |               |   ≤         |               |          |
-|            |               | severe               | 14 < S ≤ 21         |               |   ≤         |               |          |
-|            |               | extreme              | 21 < E ≤ 999        |               |    ≤        |               |          |
+|            | NTx25         | moderate             | >          |     7          |   ≤         |     14          |          |
+|            |               | severe               | >          |     14          |   ≤         |     21          |          |
+|            |               | extreme              | >          |     21          |    ≤        |   9999         |          |
 |            | longest_ep_NTx25              |      |                     |               |            |               |          |
-|            | NTx29         | moderate             | 7 < M ≤ 14          |               |   ≤         |               |          |
-|            |               | severe               | 14 < S ≤ 21         |               |   ≤         |               |          |
-|            |               | extreme              | 21 < E ≤ 999        |               |   ≤         |               |          |
+|            | NTx29         | moderate             | >          |    7           |   ≤         |   14            |          |
+|            |               | severe               | >          |   14            |   ≤         |   21            |          |
+|            |               | extreme              | >          |   21            |   ≤         |   9999           |          |
 |            | longest_ep_NTx29               |     |                     |               |            |               |          |
-|            | NTx32         | moderate             | 1 < M ≤ 5           |               |   ≤         |               |          |
-|            |               | severe               | 5 < S ≤ 10          |               |   ≤         |               |          |
-|            |               | extreme              | 10 < E ≤ 999        |               |   ≤         |               |          |
+|            | NTx32         | moderate             | >          |     1          |   ≤         |   5           |          |
+|            |               | severe               | >          |     5          |   ≤         |   10          |          |
+|            |               | extreme              | >          |      10         |   ≤         |   9999         |          |
 |            | longest_ep_NTx32              |      |                     |               |            |               |          |
-|            | NTx35         | moderate             | 7 < M ≤ 14          |               |   ≤         |               |          |
-|            |               | severe               | 14 < S ≤ 21         |               |   ≤         |               |          |
-|            |               | extreme              | 21 < E ≤ 999        |               |   ≤         |               |          |
+|            | NTx35         | moderate             | >          |     7          |   ≤         |   14          |          |
+|            |               | severe               | >          |     14          |   ≤         |   21            |          |
+|            |               | extreme              | >          |      21         |   ≤         |   9999           |          |
 |            | longest_ep_NTx35              |      |                     |               |            |               |          |
-|            | NTx40         | moderate             | 7 < M ≤ 14          |               |   ≤         |               |          |
-|            |               | severe               | 14 < S ≤ 21         |               |   ≤         |               |          |
-|            |               | extreme              | 21 < E ≤ 999        |               |   ≤         |               |          |
+|            | NTx40         | moderate             | >          |      7         |   ≤         |  14             |          |
+|            |               | severe               | >          |      14         |   ≤         |  21             |          |
+|            |               | extreme              | >          |      21         |   ≤         |  9999             |          |
 |            | longest_ep_NTx40              |      |                     |               |            |               |          |
 | Maize      | Total Precip  | optimal              | 600 – 1200          |               |    ≤        |               |          |
 |            |               | moderate  | 500 – 600           |               |    ≤        |               | low      |
@@ -655,21 +655,21 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 |            |               | moderate   | 32 – 36             |               |     ≤       |               | high     |
 |            |               | severe     | 36 – 40             |               |     ≤       |               | high     |
 |            |               | extreme    | 40 – None           |               |     ≤       |               | high     |
-|            | NTx33         | moderate      | 7 < M ≤ 14          |               |   ≤         |               |          |
-|            |               | severe        | 14 < S ≤ 21         |               |   ≤         |               |          |
-|            |               | extreme       | 21 < E ≤ 999        |               |   ≤         |               |          |
+|            | NTx33         | moderate      | >           |       7        |   ≤         |    14         |          |
+|            |               | severe        | >          |       14        |   ≤         |    21         |          |
+|            |               | extreme       | >          |       21        |   ≤         |    9999        |          |
 |            | longest_ep_NTx33              |     |                      |               |            |               |          |
-|            | NTx35         | moderate      | 7 < M ≤ 14          |               |    ≤        |               |          |
-|            |               | severe        | 14 < S ≤ 21         |               |    ≤        |               |          |
-|            |               | extreme       | 21 < E ≤ 999        |               |    ≤        |               |          |
+|            | NTx35         | moderate      | >             |     7          |    ≤        |   14          |          |
+|            |               | severe        | >            |     14          |    ≤        |   21          |          |
+|            |               | extreme       | >            |     21          |    ≤        |   9999         |          |
 |            | longest_ep_NTx35              |      |                     |               |            |               |          |
-|            | NTx40         | moderate     | 7 < M ≤ 14           |               |    ≤        |               |          |
-|            |               | severe        | 14 < S ≤ 21         |               |    ≤        |               |          |
-|            |               | extreme       | 21 < E ≤ 999        |               |    ≤        |               |          |
+|            | NTx40         | moderate      | >           |       7        |    ≤        |    14         |          |
+|            |               | severe        | >          |       14        |    ≤        |    21         |          |
+|            |               | extreme       | >          |       21        |    ≤        |    9999        |          |
 |            | longest_ep_NTx40              |      |                     |               |            |               |          |
-|            | NTx47         | moderate    | 1 < M ≤ 5             |               |    ≤        |               |          |
-|            |               | severe        | 5 < S ≤ 10          |               |    ≤        |               |          |
-|            |               | extreme       | 10 < E ≤ 999        |               |    ≤        |               |          |
+|            | NTx47         | moderate      | >           |        1       |    ≤        |    5           |          |
+|            |               | severe        | >           |        5       |    ≤        |   10            |          |
+|            |               | extreme       | >          |        10       |    ≤        |   9999            |          |
 |            |  longest_ep_NTx47             |      |                     |               |            |               |          |
 | Pearl- millet | Total Precip  | optimal           | 400 – 900           |               |       ≤     |               |          |
 |            |               | moderate  | 300 – 400           |               |    ≤        |               | low      |
@@ -685,17 +685,17 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 |            |               | moderate  | 35 – 37.5           |               |    ≤        |               | high     |
 |            |               | severe    | 37.5 – 40           |               |     ≤       |               | high     |
 |            |               | extreme    | 40 – None           |               |    ≤        |               | high     |
-|            | NTx35         | moderate      | 7 < M ≤ 14          |               |   ≤        |               |          |
-|            |               | severe        | 14 < S ≤ 21         |               |   ≤         |               |          |
-|            |               | extreme       | 21 < E ≤ 999        |               |   ≤         |               |          |
+|            | NTx35         | moderate      | >           |       7        |   ≤        |     14          |          |
+|            |               | severe        | >          |       14        |   ≤         |   21            |          |
+|            |               | extreme       | >          |       21        |   ≤         |    9999           |          |
 |            | longest_ep_NTx35              |     |                      |               |            |               |          |
-|            | NTx38         | moderate      | 7 < M ≤ 14          |               |   ≤         |               |          |
-|            |               | severe        | 14 < S ≤ 21         |               |   ≤         |               |          |
-|            |               | extreme       | 21 < E ≤ 999        |               |   ≤         |               |          |
+|            | NTx38         | moderate      | >           |       7        |   ≤         |    14           |          |
+|            |               | severe        | >          |      14         |   ≤         |    21           |          |
+|            |               | extreme       | >          |      21         |   ≤         |    9999           |          |
 |            | longest_ep_NTx38              |      |                     |               |            |               |          |
-|            | NTx40         | moderate      | 1 < M ≤ 5           |               |  ≤          |               |          |
-|            |               | severe        | 5 < S ≤ 10          |               |  ≤          |               |          |
-|            |               | extreme       | 10 < E ≤ 999        |               |  ≤          |               |          |
+|            | NTx40         | moderate      | >            |       1        |  ≤          |   5            |          |
+|            |               | severe        | >            |       5        |  ≤          |   10            |          |
+|            |               | extreme       | >           |       10        |  ≤          |   9999            |          |
 |            | longest_ep_NTx40              |      |                     |               |            |               |          |
 | Groundnuts | Total Precip  | optimal              | 600 – 1500          |               |       ≤     |               |          |
 |            |               | moderate  | 500 – 600           |               |    ≤        |               | low      |
@@ -711,25 +711,25 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 |            |               | moderate   | 32 – 38.5           |               |    ≤        |               | high     |
 |            |               | severe     | 38.5 – 45           |               |    ≤        |               | high     |
 |            |               | extreme    | 45 – None           |               |    ≤        |               | high     |
-|            | NTx32         | moderate     | 7 < M ≤ 14          |               |   ≤         |               |          |
-|            |               | severe       | 14 < S ≤ 21         |               |   ≤         |               |          |
-|            |               | extreme       | 21 < E ≤ 999        |              |   ≤         |               |          |
+|            | NTx32         | moderate     | >           |      7         |   ≤         |     14          |          |
+|            |               | severe       | >          |     14          |   ≤         |     21          |          |
+|            |               | extreme       | >         |     21         |   ≤         |     9999          |          |
 |            | longest_ep_NTx32              |      |                     |               |            |               |          |
-|            | NTx35         | moderate       | 7 < M ≤ 14          |               |   ≤         |               |          |
-|            |               | severe         | 14 < S ≤ 21         |               |   ≤         |               |          |
-|            |               | extreme       | 21 < E ≤ 999         |               |   ≤         |               |          |
+|            | NTx35         | moderate       | >           |     7          |   ≤         |     14          |          |
+|            |               | severe         | >          |     14          |   ≤         |     21          |          |
+|            |               | extreme       | >          |      21         |   ≤         |     9999          |          |
 |            | longest_ep_NTx35              |      |                     |               |            |               |          |
-|            | NTx39         | moderate       | 7 < M ≤ 14          |               |   ≤         |               |          |
-|            |               | severe         | 14 < S ≤ 21         |               |   ≤         |               |          |
-|            |               | extreme        | 21 < E ≤ 999        |               |   ≤         |               |          |
+|            | NTx39         | moderate       | >           |      7         |   ≤         |    14           |          |
+|            |               | severe         | >          |      14         |   ≤         |    21           |          |
+|            |               | extreme        | >          |      21         |   ≤         |    9999           |          |
 |            | longest_ep_NTx39              |      |                     |               |            |               |          |
-|            | NTx40         | moderate       | 7 < M ≤ 14          |               |   ≤         |               |          |
-|            |               | severe         | 14 < S ≤ 21         |               |   ≤         |               |          |
-|            |               | extreme        | 21 < E ≤ 999        |               |   ≤         |               |          |
+|            | NTx40         | moderate       | >           |       7        |   ≤         |     14          |          |
+|            |               | severe         | >          |       14        |   ≤         |     21          |          |
+|            |               | extreme        | >          |       21        |   ≤         |     9999          |          |
 |            | longest_ep_NTx40              |      |                     |               |            |               |          |
-|            | NTx45         | moderate       | 1 < M ≤ 5           |               |    ≤        |               |          |
-|            |               | severe         | 5 < S ≤ 10          |               |    ≤        |               |          |
-|            |               | extreme        | 10 < E ≤ 999        |               |    ≤        |               |          |
+|            | NTx45         | moderate       | >          |       1        |    ≤        |     5          |          |
+|            |               | severe         | >          |       5        |    ≤        |     10          |          |
+|            |               | extreme        | >         |       10        |    ≤        |     9999          |          |
 |            | longest_ep_NTx45              |      |                     |               |            |               |          |
 | Sorghum    | Total Precip  | optimal              | 500 – 1000          |               |       ≤     |               |          |
 |            |               | moderate   | 400 – 500           |               |    ≤        |               | low      |
@@ -745,17 +745,17 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 |            |               | moderate   | 35 – 37.5           |               |      ≤      |               | high     |
 |            |               | severe     | 37.5 – 40           |               |     ≤       |               | high     |
 |            |               | extreme     | 40 – None           |               |     ≤       |               | high     |
-|            | NTx35         | moderate       | 7 < M ≤ 14          |               |    ≤        |               |          |
-|            |               | severe         | 14 < S ≤ 21         |               |    ≤        |               |          |
-|            |               | extreme        | 21 < E ≤ 999        |               |    ≤        |               |          |
+|            | NTx35         | moderate       | >           |      7        |    ≤        |      14         |          |
+|            |               | severe         | >          |      14       |    ≤        |      21         |          |
+|            |               | extreme        | >          |      21       |    ≤        |      9999         |          |
 |            | longest_ep_NTx35              |      |                     |               |            |               |          |
-|            | NTx38         | moderate       | 7 < M ≤ 14          |               |   ≤         |               |          |
-|            |               | severe         | 14 < S ≤ 21         |               |   ≤         |               |          |
-|            |               | extreme        | 21 < E ≤ 999        |               |   ≤         |               |          |
+|            | NTx38         | moderate       | >         |       7        |   ≤         |    14           |          |
+|            |               | severe         | >         |       14        |   ≤         |    21          |          |
+|            |               | extreme        | >         |       21        |   ≤         |    9999           |          |
 |            | longest_ep_NTx38              |      |                     |               |            |               |          |
-|            | NTx40         | moderate        | 1 < M ≤ 5           |               |   ≤         |               |          |
-|            |               | severe         | 5 < S ≤ 10          |               |    ≤        |               |          |
-|            |               | extreme        | 10 < E ≤ 999        |               |    ≤        |               |          |
+|            | NTx40         | moderate       | >            |       1        |   ≤         |     5          |          |
+|            |               | severe         | >            |       5        |    ≤        |      10         |          |
+|            |               | extreme        | >           |       10        |    ≤        |      9999         |          |
 |            | longest_ep_NTx40              |      |                     |               |            |               |          |
 | Cassava    | Total Precip  | optimal              | 1000 – 1500         |               |    ≤        |               |          |
 |            |               | moderate   | 750 – 1000          |               |    ≤        |               | low      |
@@ -771,21 +771,21 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 |            |               | moderate    | 29 – 32             |               |    ≤        |               | high     |
 |            |               | severe      | 32 – 35             |               |    ≤        |               | high     |
 |            |               | extreme     | 35 – None           |               |     ≤       |               | high     |
-|            | NTx29         | moderate       | 7 < M ≤ 14          |               |   ≤         |               |          |
-|            |               | severe         | 14 < S ≤ 21         |               |   ≤         |               |          |
-|            |               | extreme        | 21 < E ≤ 999        |               |   ≤         |               |          |
+|            | NTx29         | moderate       | >          |      7         |   ≤         |     14          |          |
+|            |               | severe         | >        |      14         |   ≤         |     21          |          |
+|            |               | extreme        | >        |      21         |   ≤         |     9999          |          |
 |            | longest_ep_NTx29              |      |                     |               |            |               |          |
-|            | NTx32         | moderate       | 7 < M ≤ 14          |               |  ≤          |               |          |
-|            |               | severe         | 14 < S ≤ 21         |               |  ≤          |               |          |
-|            |               | extreme       | 21 < E ≤ 999        |               |   ≤          |               |          |
+|            | NTx32         | moderate       | >          |       7        |  ≤          |     14          |          |
+|            |               | severe         | >         |       14        |  ≤          |     21          |          |
+|            |               | extreme       | >          |       21        |   ≤          |     9999          |          |
 |            | longest_ep_NTx32              |      |                     |               |            |               |          |
-|            | NTx35         | moderate       | 1 < M ≤ 5           |               |   ≤         |               |          |
-|            |               | severe         | 5 < S ≤ 10          |               |   ≤         |               |          |
-|            |               | extreme        | 10 < E ≤ 999        |               |   ≤          |               |          |
+|            | NTx35         | moderate       | >           |       1        |   ≤         |     5          |          |
+|            |               | severe         | >           |       5        |   ≤         |     10          |          |
+|            |               | extreme        | >          |      10         |   ≤          |    9999           |          |
 |            | longest_ep_NTx35              |      |                     |               |            |               |          |
-|            | NTx40         | moderate       | 7 < M ≤ 14          |               |     ≤       |               |          |
-|            |               | severe        | 14 < S ≤ 21          |               |     ≤       |               |          |
-|            |               | extreme        | 21 < E ≤ 999        |               |     ≤       |               |          |
+|            | NTx40         | moderate       | >          |       7        |     ≤       |     14          |          |
+|            |               | severe        | >          |       14        |     ≤       |     21          |          |
+|            |               | extreme        | >         |       21        |     ≤       |    9999           |          |
 |            | longest_ep_NTx40              |      |                     |               |            |               |          |
 | Rice       | Total Precip  | optimal              | 1500 – 2000         |               |     ≤       |               |          |
 |            |               | moderate   | 1250 – 1500        |               |    ≤        |               | low      |
@@ -801,21 +801,21 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 |            |               | moderate    | 30 – 33             |               |     ≤       |               | high     |
 |            |               | severe      | 33 – 36             |               |     ≤       |               | high     |
 |            |               | extreme     | 36 – None           |               |     ≤       |               | high     |
-|            | NTx30         | moderate       | 7 < M ≤ 14                 |               |   ≤         |               |          |
-|            |               | severe         | 14 < S ≤ 21                |               |   ≤         |               |          |
-|            |               | extreme        | 21 < E ≤ 999               |               |   ≤        |               |          |
+|            | NTx30         | moderate       | >                  |       7        |   ≤         |    14           |          |
+|            |               | severe         | >                 |       14        |   ≤         |    21          |          |
+|            |               | extreme        | >                 |       21        |   ≤        |     9999          |          |
 |            | longest_ep_NTx30              |      |                            |               |            |               |          |
-|            | NTx35         | moderate      | 7 < M ≤ 14                 |               |     ≤       |               |          |
-|            |               | severe        | 14 < S ≤ 21                |               |     ≤       |               |          |
-|            |               | extreme        | 21 < E ≤ 999               |              |     ≤       |               |          |
+|            | NTx35         | moderate      | >                    |       7        |     ≤       |   14            |          |
+|            |               | severe        | >                   |      14         |     ≤       |   21            |          |
+|            |               | extreme        | >                  |      21        |     ≤       |   9999            |          |
 |            | longest_ep_NTx35              |      |                            |               |            |               |          |
-|            | NTx36         | moderate       | 7 < M ≤ 14                 |               |    ≤        |               |          |
-|            |               | severe        | 14 < S ≤ 21                 |               |    ≤        |               |          |
-|            |               | extreme        | 21 < E ≤ 999               |               |    ≤        |               |          |
+|            | NTx36         | moderate       | >                  |       7        |    ≤        |     14          |          |
+|            |               | severe        | >                  |       14        |    ≤        |     21          |          |
+|            |               | extreme        | >                 |       21        |    ≤        |     9999         |          |
 |            | longest_ep_NTx36              |      |                            |               |            |               |          |
-|            | NTx40         | moderate      | 7 < M ≤ 14                 |               |     ≤       |               |          |
-|            |               | severe       | 14 < S ≤ 21                 |               |     ≤       |               |          |
-|            |               | extreme        | 21 < E ≤ 999              |               |     ≤       |               |          |
+|            | NTx40         | moderate      | >                  |        7       |     ≤       |     14          |          |
+|            |               | severe       | >                  |        14       |     ≤       |     21          |          |
+|            |               | extreme        | >                |        21       |     ≤       |     9999          |          |
 |            | longest_ep_NTx40              |      |                     |               |            |               |          |
 | Yams      | Total Precip   | optimal              | 1000 – 1500         |               |     ≤       |               |          |
 |            |               | moderate   | 900 – 1000          |               |    ≤        |               | low      |
@@ -831,21 +831,21 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 |            |               | moderate   | 32 – 35              |               |    ≤        |               | high     |
 |            |               | severe      | 35 – 38             |               |     ≤       |               | high     |
 |            |               | extreme     | 38 – None           |               |     ≤       |               | high     |
-|            | NTx32         | moderate       | 7 < M ≤ 14                 |               |   ≤         |               |          |
-|            |               | severe         | 14 < S ≤ 21                |               |   ≤         |               |          |
-|            |               | extreme        | 21 < E ≤ 999               |               |   ≤         |               |          |
+|            | NTx32         | moderate       | >                 |     7          |   ≤         |      14         |          |
+|            |               | severe         | >                |     14          |   ≤         |      21         |          |
+|            |               | extreme        | >                |      21         |   ≤         |      9999         |          |
 |            | longest_ep_NTx32              |      |                            |               |            |               |          |
-|            | NTx35         | moderate       | 7 < M ≤ 14                 |              |    ≤         |               |          |
-|            |               | severe        | 14 < S ≤ 21                |               |    ≤        |               |          |
-|            |               | extreme       | 21 < E ≤ 999               |               |    ≤        |               |          |
+|            | NTx35         | moderate       | >                   |     7         |    ≤         |     14          |          |
+|            |               | severe        | >                   |     14          |    ≤        |      21         |          |
+|            |               | extreme       | >                   |     21          |    ≤        |      9999         |          |
 |            | longest_ep_NTx35              |      |                           |               |            |               |          |
-|            | NTx38         | moderate       | 1 < M ≤ 5                 |               |    ≤        |               |          |
-|            |               | severe         | 5 < S ≤ 10                |               |    ≤        |               |          |
-|            |               | extreme        | 10 < E ≤ 999              |               |    ≤        |               |          |
+|            | NTx38         | moderate       | >                 |      1         |    ≤        |     5          |          |
+|            |               | severe         | >                 |     5          |    ≤        |     10          |          |
+|            |               | extreme        | >                |     10          |    ≤        |     9999          |          |
 |            | longest_ep_NTx38              |      |                           |               |            |               |          |
-|            | NTx40         | moderate       | 1 < M ≤ 5                 |               |     ≤       |               |          |
-|            |               | severe         | 5 < S ≤ 10                |               |     ≤       |               |          |
-|            |               | extreme        | 10 < E ≤ 999              |               |     ≤        |               |          |
+|            | NTx40         | moderate       | >                  |      1         |     ≤       |     5          |          |
+|            |               | severe         | >                  |      5         |     ≤       |     15          |          |
+|            |               | extreme        | >                 |      10         |     ≤        |    9999           |          |
 |            | longest_ep_NTx40              |      |                     |               |            |               |          |
 |Sweet potato| Total Precip  | optimal              | 750 – 2000          |               |      ≤      |               |          |
 |            |               | moderate   | 550 – 750           |               |     ≤       |               | low     |
@@ -861,25 +861,25 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 |            |               | moderate   | 28 – 33             |               |     ≤       |               | high     |
 |            |               | severe     | 33 – 38             |               |    ≤        |               | high     |
 |            |               | extreme     | 38 – None          |               |     ≤       |               | high     |
-|            | NTx28         | moderate       | 7 < M ≤ 14                 |               |   ≤          |               |          |
-|            |               | severe         | 14 < S ≤ 21                |               |   ≤         |               |          |
-|            |               | extreme        | 21 < E ≤ 999               |               |   ≤         |               |          |
+|            | NTx28         | moderate       | >                  |       7        |   ≤          |     14          |          |
+|            |               | severe         | >                 |       14        |   ≤         |      21         |          |
+|            |               | extreme        | >                 |       21        |   ≤         |      9999         |          |
 |            | longest_ep_NTx28              |      |                            |               |            |               |          |
-|            | NTx33         | moderate       | 7 < M ≤ 14                 |               |    ≤         |               |          |
-|            |               | severe         | 14 < S ≤ 21                |               |    ≤        |               |          |
-|            |               | extreme        | 21 < E ≤ 999               |               |    ≤        |               |          |
+|            | NTx33         | moderate       | >                    |      7         |    ≤        |     14           |          |
+|            |               | severe         | >                   |      14         |    ≤        |     21           |          |
+|            |               | extreme        | >                   |      21         |    ≤        |     9999          |          |
 |            | longest_ep_NTx33              |      |                            |               |            |               |          |
-|            | NTx35         | moderate       | 7 < M ≤ 14                 |               |    ≤        |               |          |
-|            |               | severe         | 14 < S ≤ 21                |               |    ≤        |               |          |
-|            |               | extreme        | 21 < E ≤ 999               |               |    ≤        |               |          |
+|            | NTx35         | moderate       | >                  |        7       |    ≤        |     14          |          |
+|            |               | severe         | >                 |       14        |    ≤        |     21          |          |
+|            |               | extreme        | >                 |       21        |    ≤        |     9999          |          |
 |            | longest_ep_NTx35              |      |                           |               |            |               |          |
-|            | NTx38         | moderate       | 1 < M ≤ 5                 |               |     ≤       |               |          |
-|            |               | severe         | 5 < S ≤ 10                |               |     ≤       |               |          |
-|            |               | extreme        | 10 < E ≤ 999              |               |     ≤       |               |          |
+|            | NTx38         | moderate       | >                 |        1       |     ≤       |     5          |          |
+|            |               | severe         | >                 |        5       |     ≤       |     10          |          |
+|            |               | extreme        | >                |        10       |     ≤       |     9999          |          |
 |            | longest_ep_NTx38              |      |                           |               |            |               |          |
-|            | NTx40         | moderate       | 1 < M ≤ 5                 |               |    ≤        |               |          |
-|            |               | severe         | 5 < S ≤ 10                |               |    ≤        |               |          |
-|            |               | extreme        | 10 < E ≤ 999              |               |    ≤       |               |          |
+|            | NTx40         | moderate       | >                   |     1          |    ≤        |      5         |          |
+|            |               | severe         | >                   |     5          |    ≤        |      10         |          |
+|            |               | extreme        | >                  |     10          |    ≤       |       9999        |          |
 |            | longest_ep_NTx40              |      |                     |               |            |               |          |
 |Wheat       | Total Precip  | optimal              | 750 – 900           |               |     ≤       |               |          |
 |            |               | moderate   | 525 – 750           |               |    ≤        |               | low      |
@@ -895,25 +895,25 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 |            |               | moderate    | 23 – 25             |               |    ≤        |               | high     |
 |            |               | severe      | 25 – 27             |               |     ≤       |               | high     |
 |            |               | extreme     | 27 – None           |               |      ≤      |               | high     |
-|            | NTx23         | moderate       | 7 < M ≤ 14                 |               |     ≤       |               |          |
-|            |               | severe         | 14 < S ≤ 21                |               |     ≤       |               |          |
-|            |               | extreme        | 21 < E ≤ 999               |               |     ≤      |               |          |
+|            | NTx23         | moderate       | >                  |      7         |     ≤       |      14         |          |
+|            |               | severe         | >                 |      14         |     ≤       |       21        |          |
+|            |               | extreme        | >                 |      21         |     ≤      |        9999       |          |
 |            | longest_ep_NTx23              |      |                            |               |            |               |          |
-|            | NTx25         | moderate      | 7 < M ≤ 14                 |               |     ≤       |               |          |
-|            |               | severe        | 14 < S ≤ 21                |               |     ≤       |               |          |
-|            |               | extreme        | 21 < E ≤ 999               |              |     ≤        |               |          |
+|            | NTx25         | moderate      | >                    |      7         |     ≤       |      14         |          |
+|            |               | severe        | >                   |      14         |     ≤       |      21         |          |
+|            |               | extreme        | >                  |      21        |     ≤        |     9999          |          |
 |            | longest_ep_NTx25              |      |                            |               |            |               |          |
-|            | NTx27         | moderate       | 1 < M ≤ 5                  |               |     ≤       |               |          |
-|            |               | severe         | 5 < S ≤ 10                 |               |     ≤       |               |          |
-|            |               | extreme        | 10 < E ≤ 999               |               |     ≤       |               |          |
+|            | NTx27         | moderate       | >                  |       1        |     ≤       |     5          |          |
+|            |               | severe         | >                  |       5        |     ≤       |     10          |          |
+|            |               | extreme        | >                 |       10        |     ≤       |     9999          |          |
 |            | longest_ep_NTx27              |      |                            |               |            |               |          |
-|            | NTx35         | moderate       | 7 < M ≤ 14                 |               |     ≤       |               |          |
-|            |               | severe         | 14 < S ≤ 21                |               |     ≤       |               |          |
-|            |               | extreme        | 21 < E ≤ 999               |               |     ≤       |               |          |
+|            | NTx35         | moderate       | >                  |       7        |     ≤       |    14           |          |
+|            |               | severe         | >                 |       14        |     ≤       |    21           |          |
+|            |               | extreme        | >                 |       21        |     ≤       |    9999           |          |
 |            | longest_ep_NTx35              |      |                            |               |            |               |          |
-|            | NTx40         | moderate       | 1 < M ≤ 5                 |               |      ≤      |               |          |
-|            |               | severe        | 5 < S ≤ 10                 |               |      ≤      |               |          |
-|            |               | extreme       | 10 < E ≤ 999               |               |      ≤      |               |          |
+|            | NTx40         | moderate       | >                  |      1         |      ≤      |     5          |          |
+|            |               | severe        | >                   |     5          |      ≤      |     10          |          |
+|            |               | extreme       | >                  |     10          |      ≤      |     9999          |          |
 |            | longest_ep_NTx40              |      |                     |               |            |               |          |
 |Cowpea       | Total Precip  | optimal              | 500 – 1500         |               |     ≤       |               |          |
 |            |               | moderate   | 400 – 500           |               |    ≤        |               | low      |
@@ -929,17 +929,17 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 |            |               | moderate    | 35 – 37.5           |               |     ≤       |               | high     |
 |            |               | severe      | 37.5 – 40           |               |     ≤       |               | high     |
 |            |               | extreme     | 40 – None           |               |     ≤       |               | high     |
-|            | NTx35         | moderate      | 7 < M ≤ 14                 |               |    ≤        |               |          |
-|            |               | severe         | 14 < S ≤ 21               |               |    ≤        |               |          |
-|            |               | extreme       | 21 < E ≤ 999               |               |    ≤        |               |          |
+|            | NTx35         | moderate      | >                    |       7        |    ≤        |       14        |          |
+|            |               | severe         | >                  |       14        |    ≤        |       21        |          |
+|            |               | extreme       | >                   |       21        |    ≤        |       999        |          |
 |            | longest_ep_NTx35              |      |                            |               |            |               |          |
-|            | NTx38         | moderate       | 7 < M ≤ 14                 |               |    ≤        |               |          |
-|            |               | severe        | 14 < S ≤ 21                 |               |    ≤        |               |          |
-|            |               | extreme        | 21 < E ≤ 999               |               |    ≤        |               |          |
+|            | NTx38         | moderate       | >                  |       7        |    ≤        |     14          |          |
+|            |               | severe         | >                  |       14        |    ≤        |     21          |          |
+|            |               | extreme        | >                 |       21        |    ≤        |     9999          |          |
 |            | longest_ep_NTx38              |      |                            |               |            |               |          |
-|            | NTx40         | moderate       | 1 < M ≤ 5                  |               |    ≤        |               |          |
-|            |               | severe         | 5 < S ≤ 10                 |               |    ≤        |               |          |
-|            |               | extreme        | 10 < E ≤ 999               |               |    ≤        |               |          |
+|            | NTx40         | moderate       | >                   |      1         |    ≤        |    5           |          |
+|            |               | severe         | >                   |      5         |    ≤        |    10          |          |
+|            |               | extreme        | >                  |      10         |    ≤        |    9999         |          |
 |            | longest_ep_NTx40              |      |                     |               |            |               |          |
 |Pigeon peas | Total Precip  | optimal              | 600 – 1500          |               |     ≤       |               |          |
 |            |               | moderate   | 500 – 600           |               |     ≤       |               | low      |
@@ -955,21 +955,21 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 |            |               | moderate    | 38 – 41.5           |               |     ≤       |               | high     |
 |            |               | severe     | 41.5 – 45            |               |     ≤       |               | high     |
 |            |               | extreme     | 45 – None           |               |     ≤       |               | high     |
-|            | NTx38         | moderate       | 7 < M ≤ 14                 |               |    ≤        |               |          |
-|            |               | severe         | 14 < S ≤ 21                |               |    ≤        |               |          |
-|            |               | extreme        | 21 < E ≤ 999               |               |    ≤        |               |          |
+|            | NTx38         | moderate       | >                    |      7         |    ≤        |      14         |          |
+|            |               | severe         | >                   |      14         |    ≤        |      21         |          |
+|            |               | extreme        | >                   |      21         |    ≤        |      9999         |          |
 |            | longest_ep_NTx38              |      |                            |               |            |               |          |
-|            | NTx40         | moderate       | 1 < M ≤ 5                  |               |    ≤        |               |          |
-|            |               | severe        | 5 < S ≤ 10                  |               |    ≤       |               |          |
-|            |               | extreme        | 10 < E ≤ 999               |               |    ≤        |               |          |
+|            | NTx40         | moderate       | >                    |      1         |    ≤        |       5        |          |
+|            |               | severe         | >                    |      5         |    ≤       |        10       |          |
+|            |               | extreme        | >                    |      10         |    ≤        |       9999        |          |
 |            | longest_ep_NTx40              |      |                            |               |            |               |          |
-|            | NTx42         | moderate       | 7 < M ≤ 14                 |               |      ≤      |               |          |
-|            |               | severe         | 14 < S ≤ 21                |               |      ≤      |               |          |
-|            |               | extreme       | 21 < E ≤ 999                |               |      ≤      |               |          |
+|            | NTx42         | moderate       | >                    |      7         |      ≤      |      14         |          |
+|            |               | severe         | >                   |      14         |      ≤      |      21         |          |
+|            |               | extreme       | >                    |      21         |      ≤      |      9999         |          |
 |            | longest_ep_NTx42              |      |                            |               |            |               |          |
-|            | NTx45         | moderate       | 1 < M ≤ 5                  |               |     ≤       |               |          |
-|            |               | severe         | 5 < S ≤ 10                 |               |     ≤       |               |          |
-|            |               | extreme        | 10 < E ≤ 999               |               |     ≤       |               |          |
+|            | NTx45         | moderate       | >                   |      1         |     ≤       |     5          |          |
+|            |               | severe         | >                   |      5         |     ≤       |     10          |          |
+|            |               | extreme        | >                   |      10         |     ≤       |     9999          |          |
 |            | longest_ep_NTx45              |      |                     |               |            |               |          |
 |Sesame seeds| Total Precip  | optimal              | 500 – 1000          |               |      ≤      |               |          |
 |            |               | moderate   | 400 – 500           |               |    ≤        |               | low      |
@@ -985,36 +985,36 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 |            |               | moderate    | 30 – 35             |               |     ≤       |               | high     |
 |            |               | severe      | 35 – 40             |               |     ≤       |               | high     |
 |            |               | extreme    | 40 – None            |               |     ≤       |               | high     |
-|            | NTx30         | moderate       | 7 < M ≤ 14                 |               |     ≤       |               |          |
-|            |               | severe         | 14 < S ≤ 21                |               |     ≤       |               |          |
-|            |               | extreme        | 21 < E ≤ 999               |               |     ≤       |               |          |
+|            | NTx30         | moderate       | >                 |       7        |     ≤       |      14         |          |
+|            |               | severe         | >                 |       14        |     ≤       |      21         |          |
+|            |               | extreme        | >                 |       21        |     ≤       |      9999         |          |
 |            | longest_ep_NTx30              |      |                            |               |            |               |          |
-|            | NTx35         | moderate       | 7 < M ≤ 14                 |               |     ≤       |               |          |
-|            |               | severe        | 14 < S ≤ 21                 |               |     ≤       |               |          |
-|            |               | extreme        | 21 < E ≤ 999               |               |     ≤       |               |          |
+|            | NTx35         | moderate       | >                    |      7         |     ≤       |      14         |          |
+|            |               | severe        | >                    |      14         |     ≤       |      21         |          |
+|            |               | extreme        | >                   |      21         |     ≤       |      9999         |          |
 |            | longest_ep_NTx35              |      |                            |               |            |               |          |
-|            | NTx40         | moderate       | 1 < M ≤ 5                  |               |     ≤       |               |          |
-|            |               | severe         | 5 < S ≤ 10                 |               |     ≤       |               |          |
-|            |               | extreme        | 10 < E ≤ 999               |               |     ≤       |               |          |
+|            | NTx40         | moderate       | >                 |       1        |     ≤       |       5        |          |
+|            |               | severe         | >                 |       5        |     ≤       |       10        |          |
+|            |               | extreme        | >                 |       10        |     ≤       |       9999        |          |
 |            | longest_ep_NTx40              |      |                         |               |            |               |          |
-| Generic    | NDWL0         | moderate      |  2 < M ≤ 5              |               |     ≤       |               |          |
-|            |               | severe        |  5 < S ≤ 8              |               |     ≤       |               |          |
-|            |               | extreme       |  8 < E ≤ 999            |               |     ≤       |               |          |
-| Generic    | NDWS          | moderate       | 15 < M ≤ 20             |               |    ≤        |               |          |
-|            |               | severe         | 20 < S ≤ 25             |               |    ≤        |               |          |
-|            |               | extreme        | 25 < E ≤ 999            |               |    ≤        |               |          |
-| Generic    | TAI           | moderate       | 40 < M ≤ 60             |               |    ≤        |               |          |
-|            |               | severe         | 60 < S ≤ 80             |               |    ≤        |               |          |
-|            |               | extreme        | 80 < E ≤ 999            |               |    ≤        |               |          |
-| Generic    | THI_max       | moderate       | 72 < M ≤ 78             |               |    ≤        |               |          |
-|            |               | severe         | 78 < S ≤ 89             |               |    ≤        |               |          |
-|            |               | extreme        | 89 < E ≤ 999            |               |    ≤        |               |          |
-| Generic    | THI_mean       | moderate       | 72 < M ≤ 78            |               |    ≤        |               |          |
-|            |               | severe         | 78 < S ≤ 89             |               |    ≤        |               |          |
-|            |               | extreme        | 89 < E ≤ 999             |               |   ≤         |               |          |
-| Generic    | NDD           | moderate       | 15 < M ≤  20             |               |   ≤         |               |          |
-|            |               | severe         | 20 < S ≤ 25              |               |   ≤         |               |          |
-|            |               | extreme        | 25 < E ≤ 999             |               |   ≤         |               |          |
+| Generic    | NDWL0         | moderate      |  >               |        2       |     ≤       |      5         |          |
+|            |               | severe        |  >               |        5       |     ≤       |      8         |          |
+|            |               | extreme       |  >               |        8       |     ≤       |      9999         |          |
+| Generic    | NDWS          | moderate       | >              |        15       |    ≤        |      20         |          |
+|            |               | severe         | >              |         20      |    ≤        |      25         |          |
+|            |               | extreme        | >              |         25      |    ≤        |      9999         |          |
+| Generic    | TAI           | moderate       | >              |         40      |    ≤        |    60           |          |
+|            |               | severe         | >              |         60      |    ≤        |    80           |          |
+|            |               | extreme        | >              |         80      |    ≤        |    9999           |          |
+| Generic    | THI_max       | moderate       | >              |         72      |    ≤        |    78           |          |
+|            |               | severe         | >              |         78      |    ≤        |    89           |          |
+|            |               | extreme        | >              |         89      |    ≤        |    9999           |          |
+| Generic    | THI_mean       | moderate      | >              |         72      |    ≤        |    78           |          |
+|            |               | severe         | >              |         78      |    ≤        |    89           |          |
+|            |               | extreme        | >              |         89      |   ≤         |   9999            |          |
+| Generic    | NDD           | moderate       | >              |         15      |   ≤         |   20            |          |
+|            |               | severe         | >              |         20      |   ≤         |   25            |          |
+|            |               | extreme        | >              |         25      |   ≤         |   9999            |          |
 |            |               |                      |                          |               |            |               |          |
 | **Livestock**| **Variable**    | **Stress Category**    | **Range (min, max)**  |
 |Cattle-tropical| Total Precip  | moderate   | 400 – 500           |               |    ≤        |               | low      |
@@ -1023,207 +1023,207 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 |               |               | moderate    | 1200 – 1600         |               |   ≤         |               | high     |
 |               |               | severe      | 1600 - 1800         |               |   ≤         |               | high     |
 |               |               | extreme     | 1800 – None         |               |   ≤         |               | high     |
-|               | NDWL0       | moderate       |  2 < M ≤ 5         |               |     ≤       |               |          |
-|               |             | severe         |  5 < S ≤ 8         |               |     ≤       |               |          |
-|               |             | extreme        |  8 < E ≤ 999       |               |     ≤       |               |          |
-|               | NDWS        | moderate       |  15 < M ≤ 20       |               |     ≤       |               |          |
-|               |             | severe         |  20 < S ≤ 25       |               |     ≤       |               |          |
-|               |             | extreme        |  25 < E ≤ 999      |               |     ≤       |               |          |
-|            | TAI         | moderate       | 40 < M ≤ 60                   |               |   ≤         |               |          |
-|            |               | severe         | 60 < S ≤ 80                 |               |   ≤         |               |          |
-|            |               | extreme        | 80 < E ≤ 999                |               |   ≤         |               |          |
-|            | THI_mean      | moderate       | 74 < M ≤ 82                 |               |   ≤         |               |          |
-|            |               | severe         | 82 < S ≤ 94                 |               |   ≤         |               |          |
-|            |               | extreme        | 94 < E ≤ 999                |               |   ≤         |               |          |
-|            | THI_max       | moderate       | 74 < M ≤ 82                 |               |   ≤         |               |          |
-|            |               | severe         | 82 < S ≤ 94                 |               |   ≤         |               |          |
-|            |               | extreme        | 94 < E ≤ 999                |               |   ≤         |               |          |
+|               | NDWL0       | moderate       |  >        |      2         |     ≤       |     5          |          |
+|               |             | severe         |  >        |      5         |     ≤       |     8          |          |
+|               |             | extreme        |  >        |      8         |     ≤       |     9999          |          |
+|               | NDWS        | moderate       |  >       |      15         |     ≤       |     20          |          |
+|               |             | severe         |  >       |      20         |     ≤       |     25          |          |
+|               |             | extreme        |  >       |      25         |     ≤       |     9999          |          |
+|            | TAI           | moderate       | >                  |     40          |   ≤         |     60          |          |
+|            |               | severe         | >                  |     60          |   ≤         |     80          |          |
+|            |               | extreme        | >                  |     80          |   ≤         |     9999          |          |
+|            | THI_mean      | moderate       | >                  |     74          |   ≤         |     82          |          |
+|            |               | severe         | >                  |     82          |   ≤         |     94          |          |
+|            |               | extreme        | >                  |     94          |   ≤         |     9999         |          |
+|            | THI_max       | moderate       | >                  |     74          |   ≤         |     82         |          |
+|            |               | severe         | >                  |     82          |   ≤         |     94         |          |
+|            |               | extreme        | >                  |     94          |   ≤         |     9999         |          |
 |Cattle-highland| Total Precip  | moderate   | 400 – 500           |               |    ≤        |               | low      |
 |               |               | severe     | 300 - 400           |               |    ≤        |               | low      |
 |               |               | extreme    | None – 300          |               |    ≤        |               | low      |
 |               |               | moderate    | 1200 – 1600         |               |   ≤         |               | high     |
 |               |               | severe      | 1600 - 1800         |               |   ≤         |               | high     |
 |               |               | extreme     | 1800 – None         |               |   ≤         |               | high     |
-|               | NDWL0       | moderate       |  2 < M ≤ 5         |               |   ≤         |               |          |
-|               |             | severe         |  5 < S ≤ 8         |               |   ≤         |               |          |
-|               |             | extreme        |  8 < E ≤ 999       |               |   ≤         |               |          |
-|               | NDWS        | moderate       |  15 < M ≤ 20       |               |   ≤         |               |          |
-|               |             | severe         |  20 < S ≤ 25       |               |   ≤         |               |          |
-|               |             | extreme        |  25 < E ≤ 999      |               |   ≤         |               |          |
-|            | TAI         | moderate       | 40 < M ≤ 60                   |               |    ≤        |               |          |
-|            |               | severe         | 60 < S ≤ 80                 |               |    ≤        |               |          |
-|            |               | extreme        | 80 < E ≤ 999                |               |    ≤        |               |          |
-|            | THI_mean      | moderate       | 72 < M ≤ 79                 |               |    ≤        |               |          |
-|            |               | severe         | 79 < S ≤ 89                 |               |    ≤        |               |          |
-|            |               | extreme        | 89 < E ≤ 999                |               |    ≤        |               |          |
-|            | THI_max       | moderate       | 72 < M ≤ 79                 |               |    ≤        |               |          |
-|            |               | severe         | 79 < S ≤ 89                 |               |    ≤        |               |          |
-|            |               | extreme        | 89 < E ≤ 999                |               |    ≤        |               |          |
+|               | NDWL0       | moderate       |  >          |      2         |   ≤         |      5         |          |
+|               |             | severe         |  >          |      5         |   ≤         |      8         |          |
+|               |             | extreme        |  >          |      8         |   ≤         |      9999         |          |
+|               | NDWS        | moderate       |  >         |      15         |   ≤         |      20         |          |
+|               |             | severe         |  >         |      20         |   ≤         |      25         |          |
+|               |             | extreme        |  >         |      25         |   ≤         |      9999         |          |
+|            | TAI         | moderate         | >                  |      40         |    ≤        |      60         |          |
+|            |               | severe         | >                  |      60         |    ≤        |      80         |          |
+|            |               | extreme        | >                  |      80         |    ≤        |      9999         |          |
+|            | THI_mean      | moderate       | >                  |      72         |    ≤        |      79        |          |
+|            |               | severe         | >                  |      79         |    ≤        |      89         |          |
+|            |               | extreme        | >                  |      89         |    ≤        |      9999         |          |
+|            | THI_max       | moderate       | >                  |      72         |    ≤        |      79         |          |
+|            |               | severe         | >                  |      79         |    ≤        |      89         |          |
+|            |               | extreme        | >                  |      89         |    ≤        |      9999         |          |
 |Goats-tropical| Total Precip  | moderate   | 400 – 500            |               |     ≤       |               | low      |
 |               |               | severe     | 300 - 400           |               |     ≤       |               | low      |
 |               |               | extreme    | None – 300          |               |     ≤       |               | low      |
 |               |               | moderate    | 1200 – 1600         |               |    ≤        |               | high     |
 |               |               | severe      | 1600 - 1800         |               |    ≤        |               | high     |
 |               |               | extreme     | 1800 – None         |               |    ≤        |               | high     |
-|               | NDWL0       | moderate       |  2 < M ≤ 5         |               |    ≤        |               |          |
-|               |             | severe         |  5 < S ≤ 8         |               |    ≤        |               |          |
-|               |             | extreme        |  8 < E ≤ 999       |               |    ≤        |               |          |
-|               | NDWS        | moderate       |  15 < M ≤ 20       |               |    ≤        |               |          |
-|               |             | severe         |  20 < S ≤ 25       |               |    ≤        |               |          |
-|               |             | extreme        |  25 < E ≤ 999      |               |    ≤        |               |          |
-|            | TAI         | moderate       | 40 < M ≤ 60                   |               |     ≤       |               |          |
-|            |               | severe         | 60 < S ≤ 80                 |               |     ≤       |               |          |
-|            |               | extreme        | 80 < E ≤ 999                |               |     ≤       |               |          |
-|            | THI_mean      | moderate       | 74 < M ≤ 82                 |               |     ≤       |               |          |
-|            |               | severe         | 82 < S ≤ 94                 |               |     ≤       |               |          |
-|            |               | extreme        | 94 < E ≤ 999                |               |     ≤       |               |          |
-|            | THI_max       | moderate       | 74 < M ≤ 82                 |               |     ≤       |               |          |
-|            |               | severe         | 82 < S ≤ 94                 |               |     ≤       |               |          |
-|            |               | extreme        | 94 < E ≤ 999                |               |     ≤       |               |          |
+|               | NDWL0       | moderate       |  >          |       2        |    ≤        |     5          |          |
+|               |             | severe         |  >          |       5        |    ≤        |     8          |          |
+|               |             | extreme        |  >          |       8        |    ≤        |     9999          |          |
+|               | NDWS        | moderate       |  >         |       15        |    ≤        |     20          |          |
+|               |             | severe         |  >         |       20        |    ≤        |     25          |          |
+|               |             | extreme        |  >         |       25        |    ≤        |     9999          |          |
+|            | TAI           | moderate       | >                  |     40          |     ≤       |     60          |          |
+|            |               | severe         | >                  |     60          |     ≤       |     80          |          |
+|            |               | extreme        | >                  |     80          |     ≤       |     9999          |          |
+|            | THI_mean      | moderate       | >                  |     74          |     ≤       |     82          |          |
+|            |               | severe         | >                  |     82          |     ≤       |     94          |          |
+|            |               | extreme        | >                  |     94          |     ≤       |     9999          |          |
+|            | THI_max       | moderate       | >                  |     74          |     ≤       |     82          |          |
+|            |               | severe         | >                  |     82          |     ≤       |     94          |          |
+|            |               | extreme        | >                  |     94          |     ≤       |     9999          |          |
 |Goats-highland| Total Precip  | moderate   | 400 – 500            |               |     ≤       |               | low      |
 |               |               | severe    | 300 - 400            |               |     ≤       |               | low      |
 |               |               | extreme    | None – 300          |               |     ≤       |               | low      |
 |               |               | moderate  | 1200 – 1600           |               |    ≤        |               | high     |
 |               |               | severe      | 1600 - 1800         |               |    ≤        |               | high     |
 |               |               | extreme     | 1800 – None         |               |    ≤        |               | high     |
-|               | NDWL0       | moderate       |  2 < M ≤ 5         |               |    ≤        |               |          |
-|               |             | severe         |  5 < S ≤ 8         |               |    ≤        |               |          |
-|               |             | extreme        |  8 < E ≤ 999       |               |    ≤        |               |          |
-|               | NDWS        | moderate       |  15 < M ≤ 20       |               |    ≤        |               |          |
-|               |             | severe         |  20 < S ≤ 25       |               |    ≤        |               |          |
-|               |             | extreme        |  25 < E ≤ 999      |               |    ≤        |               |          |
-|            | TAI         | moderate       | 40 < M ≤ 60                   |               |    ≤        |               |          |
-|            |               | severe         | 60 < S ≤ 80                 |               |    ≤        |               |          |
-|            |               | extreme        | 80 < E ≤ 999                |               |    ≤        |               |          |
-|            | THI_mean      | moderate       | 72 < M ≤ 79                 |               |    ≤        |               |          |
-|            |               | severe         | 79 < S ≤ 89                 |               |    ≤        |               |          |
-|            |               | extreme        | 89 < E ≤ 999                |               |    ≤        |               |          |
-|            | THI_max       | moderate       | 72 < M ≤ 79                 |               |    ≤        |               |          |
-|            |               | severe         | 79 < S ≤ 89                 |               |    ≤        |               |          |
-|            |               | extreme        | 89 < E ≤ 999                |               |    ≤        |               |          |
+|               | NDWL0       | moderate       |  >          |      2         |    ≤        |    5           |          |
+|               |             | severe         |  >          |      5         |    ≤        |    8           |          |
+|               |             | extreme        |  >          |      8         |    ≤        |    9999           |          |
+|               | NDWS        | moderate       |  >         |      15         |    ≤        |    20           |          |
+|               |             | severe         |  >         |      20         |    ≤        |    25           |          |
+|               |             | extreme        |  >         |      25         |    ≤        |    9999           |          |
+|            | TAI           | moderate       | >                  |       40        |    ≤        |      60         |          |
+|            |               | severe         | >                  |       60        |    ≤        |      80         |          |
+|            |               | extreme        | >                  |       80        |    ≤        |      9999         |          |
+|            | THI_mean      | moderate       | >                  |       72        |    ≤        |      79         |          |
+|            |               | severe         | >                  |       79        |    ≤        |      89         |          |
+|            |               | extreme        | >                  |       89        |    ≤        |      9999         |          |
+|            | THI_max       | moderate       | >                  |       72        |    ≤        |      79         |          |
+|            |               | severe         | >                  |       79        |    ≤        |      89         |          |
+|            |               | extreme        | >                  |       89        |    ≤        |      9999         |          |
 |Sheep-tropical| Total Precip  | moderate   | 400 – 500            |               |    ≤        |               | low      |
 |               |               | severe     | 300 - 400           |               |    ≤        |               | low      |
 |               |               | extreme    | None – 300          |               |    ≤        |               | low      |
 |               |               | moderate    | 1200 – 1600         |               |   ≤        |               | high     |
 |               |               | severe      | 1600 - 1800         |               |   ≤         |               | high     |
 |               |               | extreme     | 1800 – None         |               |   ≤         |               | high     |
-|               | NDWL0       | moderate       |  2 < M ≤ 5         |               |     ≤       |               |          |
-|               |             | severe         |  5 < S ≤ 8         |               |     ≤       |               |          |
-|               |             | extreme        |  8 < E ≤ 999       |               |     ≤       |               |          |
-|               | NDWS        | moderate       |  15 < M ≤ 20       |               |     ≤       |               |          |
-|               |             | severe         |  20 < S ≤ 25       |               |     ≤       |               |          |
-|               |             | extreme        |  25 < E ≤ 999      |               |     ≤       |               |          |
-|            | TAI         | moderate       | 40 < M ≤ 60                   |               |    ≤        |               |          |
-|            |               | severe         | 60 < S ≤ 80                 |               |    ≤        |               |          |
-|            |               | extreme        | 80 < E ≤ 999                |               |    ≤        |               |          |
-|            | THI_mean      | moderate       | 74 < M ≤ 81                 |               |    ≤        |               |          |
-|            |               | severe         | 81 < S ≤ 93                 |               |    ≤        |               |          |
-|            |               | extreme        | 93 < E ≤ 999                |               |    ≤        |               |          |
-|            | THI_max      | moderate       | 74 < M ≤ 81                  |               |    ≤        |               |          |
-|            |               | severe         | 81 < S ≤ 93                 |               |    ≤        |               |          |
-|            |               | extreme        | 93 < E ≤ 999                |               |    ≤        |               |          |
+|               | NDWL0       | moderate       |  >           |       2        |     ≤       |       5        |          |
+|               |             | severe         |  >           |       5        |     ≤       |       8        |          |
+|               |             | extreme        |  >           |       8        |     ≤       |       9999        |          |
+|               | NDWS        | moderate       |  >          |       15        |     ≤       |       20        |          |
+|               |             | severe         |  >          |       20        |     ≤       |       25        |          |
+|               |             | extreme        |  >          |       25        |     ≤       |       9999        |          |
+|            | TAI           | moderate       | >                    |      40         |    ≤        |     60          |          |
+|            |               | severe         | >                    |      60         |    ≤        |     80          |          |
+|            |               | extreme        | >                    |      80         |    ≤        |     9999          |          |
+|            | THI_mean      | moderate       | >                    |      74         |    ≤        |     81          |          |
+|            |               | severe         | >                    |      81         |    ≤        |     93          |          |
+|            |               | extreme        | >                    |      93         |    ≤        |     9999        |          |
+|            | THI_max       | moderate       | >                    |      74         |    ≤        |     81          |          |
+|            |               | severe         | >                    |      81         |    ≤        |     93          |          |
+|            |               | extreme        | >                    |      93         |    ≤        |     9999          |          |
 |Sheep-highland| Total Precip  | moderate   | 400 – 500            |               |    ≤        |               | low      |
 |               |               | severe     | 300 - 400           |               |     ≤       |               | low      |
 |               |               | extreme    | None – 300          |               |     ≤       |               | low      |
 |               |               | moderate    | 1200 – 1600         |               |   ≤         |               | high     |
 |               |               | severe      | 1600 - 1800         |               |            |               | high     |
 |               |               | extreme     | 1800 – None         |               |            |               | high     |
-|               | NDWL0       | moderate       |  2 < M ≤ 5         |               |      ≤      |               |          |
-|               |             | severe         |  5 < S ≤ 8         |               |      ≤      |               |          |
-|               |             | extreme        |  8 < E ≤ 999       |               |      ≤      |               |          |
-|               | NDWS        | moderate       |  15 < M ≤ 20       |               |      ≤      |               |          |
-|               |             | severe         |  20 < S ≤ 25       |               |      ≤      |               |          |
-|               |             | extreme        |  25 < E ≤ 999      |               |      ≤      |               |          |
-|            | TAI         | moderate       | 40 < M ≤ 60                   |               |   ≤         |               |          |
-|            |               | severe         | 60 < S ≤ 80                 |               |   ≤         |               |          |
-|            |               | extreme        | 80 < E ≤ 999                |               |   ≤         |               |          |
-|            | THI_mean      | moderate       | 72 < M ≤ 78                 |               |   ≤         |               |          |
-|            |               | severe         | 78 < S ≤ 86                 |               |   ≤         |               |          |
-|            |               | extreme        | 86 < E ≤ 999                |               |   ≤         |               |          |
-|            | THI_max       | moderate       | 72 < M ≤ 78                 |               |   ≤         |               |          |
-|            |               | severe         | 78 < S ≤ 86                 |               |   ≤         |               |          |
-|            |               | extreme        | 86 < E ≤ 999                |               |   ≤         |               |          |
+|               | NDWL0       | moderate       |  >          |     2          |      ≤      |      5         |          |
+|               |             | severe         |  >          |     5          |      ≤      |      8         |          |
+|               |             | extreme        |  >          |     8          |      ≤      |      9999         |          |
+|               | NDWS        | moderate       |  >         |     15          |      ≤      |      20         |          |
+|               |             | severe         |  >         |     20          |      ≤      |      25         |          |
+|               |             | extreme        |  >         |     25          |      ≤      |      9999         |          |
+|            | TAI           | moderate       | >                  |      40         |   ≤         |      60         |          |
+|            |               | severe         | >                  |      60         |   ≤         |      80         |          |
+|            |               | extreme        | >                  |      80         |   ≤         |      9999         |          |
+|            | THI_mean      | moderate       | >                  |      72         |   ≤         |      78         |          |
+|            |               | severe         | >                  |      78         |   ≤         |      86         |          |
+|            |               | extreme        | >                  |      86         |   ≤         |      9999         |          |
+|            | THI_max       | moderate       | >                  |      72         |   ≤         |      78         |          |
+|            |               | severe         | >                  |      78         |   ≤         |      86         |          |
+|            |               | extreme        | >                  |      86         |   ≤         |      9999         |          |
 |Pigs-tropical| Total Precip  | moderate   | 400 – 500             |               |    ≤        |               | low      |
 |               |               | severe     | 300 - 400           |               |    ≤        |               | low      |
 |               |               | extreme    | None – 300          |               |    ≤        |               | low      |
 |               |               | moderate    | 1200 – 1600         |               |    ≤        |               | high     |
 |               |               | severe      | 1600 - 1800         |               |    ≤        |               | high     |
 |               |               | extreme     | 1800 – None         |               |    ≤        |               | high     |
-|               | NDWL0       | moderate       |  2 < M ≤ 5           |               |     ≤       |               |          |
-|                 |             | severe         |  5 < S ≤ 8         |               |     ≤       |               |          |
-|                 |             | extreme        |  8 < E ≤ 999       |               |     ≤       |               |          |
-|               | NDWS        | moderate       |  15 < M ≤ 20       |               |     ≤       |               |          |
-|               |             | severe         |  20 < S ≤ 25       |               |     ≤       |               |          |
-|               |             | extreme        |  25 < E ≤ 999      |               |     ≤       |               |          |
-|            | TAI         | moderate       | 40 < M ≤ 60                   |               |   ≤         |               |          |
-|            |               | severe         | 60 < S ≤ 80                 |               |   ≤         |               |          |
-|            |               | extreme        | 80 < E ≤ 999                |               |   ≤        |               |          |
-|            | THI_mean      | moderate       | 75 < M ≤ 79                 |               |   ≤         |               |          |
-|            |               | severe         | 79 < S ≤ 92                 |               |   ≤         |               |          |
-|            |               | extreme        | 92 < E ≤ 999                |               |   ≤         |               |          |
-|            | THI_max       | moderate       | 75 < M ≤ 79                 |               |   ≤         |               |          |
-|            |               | severe         | 79 < S ≤ 92                 |               |   ≤         |               |          |
-|            |               | extreme        | 92 < E ≤ 999                |               |   ≤         |               |          |
+|               | NDWL0         | moderate       |  >           |      2         |     ≤       |     5          |          |
+|                 |             | severe         |  >           |      5         |     ≤       |     8          |          |
+|                 |             | extreme        |  >           |      8         |     ≤       |     9999          |          |
+|               | NDWS        | moderate       |  >         |         15      |     ≤       |       20        |          |
+|               |             | severe         |  >         |         20      |     ≤       |       25        |          |
+|               |             | extreme        |  >         |         25      |     ≤       |       9999        |          |
+|            | TAI           | moderate       | >                  |     40          |   ≤         |       60        |          |
+|            |               | severe         | >                  |     60          |   ≤         |       80        |          |
+|            |               | extreme        | >                  |     80          |   ≤         |       9999       |          |
+|            | THI_mean      | moderate       | >                  |     75          |   ≤         |       79        |          |
+|            |               | severe         | >                  |     79          |   ≤         |       92        |          |
+|            |               | extreme        | >                  |     92          |   ≤         |       9999        |          |
+|            | THI_max       | moderate       | >                  |     75          |   ≤         |       79        |          |
+|            |               | severe         | >                  |     79          |   ≤         |       92        |          |
+|            |               | extreme        | >                  |     92          |   ≤         |       9999        |          |
 |Pigs-highland| Total Precip  | moderate   | 400 – 500             |               |   ≤         |               | low      |
 |               |               | severe     | 300 - 400           |               |   ≤         |               | low      |
 |               |               | extreme    | None – 300          |               |   ≤         |               | low      |
 |               |               | moderate    | 1200 – 1600         |               |   ≤         |               | high     |
 |               |               | severe      | 1600 - 1800         |               |   ≤         |               | high     |
 |               |               | extreme     | 1800 – None         |               |   ≤         |               | high     |
-|               | NDWL0         | moderate       |  2 < M ≤ 5          |               |    ≤        |               |          |
-|                 |             | severe         |  5 < S ≤ 8          |               |    ≤        |               |          |
-|                 |             | extreme        |  8 < E ≤ 999        |               |    ≤        |               |          |
-|            | TAI         | moderate       | 40 < M ≤ 60                   |               |   ≤         |               |          |
-|            |               | severe         | 60 < S ≤ 80                 |               |   ≤         |               |          |
-|            |               | extreme        | 80 < E ≤ 999                |               |   ≤         |               |          |
-|            | THI_mean      | moderate       | 75 < M ≤ 79                 |               |   ≤         |               |          |
-|            |               | severe         | 79 < S ≤ 89                 |               |   ≤         |               |          |
-|            |               | extreme        | 89 < E ≤ 999                |               |   ≤         |               |          |
-|            | THI_max      | moderate       | 75 < M ≤ 79                  |               |   ≤         |               |          |
-|            |               | severe         | 79 < S ≤ 89                 |               |   ≤         |               |          |
-|            |               | extreme        | 89 < E ≤ 999                |               |   ≤         |               |          |
+|               | NDWL0         | moderate       |  >           |       2        |    ≤        |       5        |          |
+|                 |             | severe         |  >           |       5        |    ≤        |       8        |          |
+|                 |             | extreme        |  >           |       8        |    ≤        |       9999        |          |
+|            | TAI           | moderate       | >                  |       40        |   ≤         |    60           |          |
+|            |               | severe         | >                 |       60        |   ≤         |    80           |          |
+|            |               | extreme        | >                 |       80        |   ≤         |    9999           |          |
+|            | THI_mean      | moderate       | >                 |       75        |   ≤         |    79           |          |
+|            |               | severe         | >                  |       79        |   ≤         |    89           |          |
+|            |               | extreme        | >                  |       89        |   ≤         |    9999           |          |
+|            | THI_max       | moderate       | >                  |       75        |   ≤         |    79           |          |
+|            |               | severe         | >                  |       79        |   ≤         |    89           |          |
+|            |               | extreme        | >                  |       89        |   ≤         |    9999           |          |
 |Poultry-tropical| Total Precip  | moderate   | 400 – 500          |               |      ≤      |               | low      |
 |               |               | severe     | 300 - 400           |               |      ≤      |               | low      |
 |               |               | extreme    | None – 300          |               |      ≤      |               | low      |
 |               |               | moderate    | 1200 – 1600         |               |     ≤       |               | high     |
 |               |               | severe      | 1600 - 1800         |               |     ≤       |               | high     |
 |               |               | extreme     | 1800 – None         |               |    ≤        |               | high     |
-|               | NDWL0       | moderate       |  2 < M ≤ 5         |               |    ≤        |               |          |
-|               |             | severe         |  5 < S ≤ 8         |               |    ≤        |               |          |
-|               |             | extreme       |  8 < E ≤ 999        |               |    ≤        |               |          |
-|               | NDWS        | moderate       |  15 < M ≤ 20       |               |    ≤        |               |          |
-|               |             | severe         |  20 < S ≤ 25       |               |    ≤        |               |          |
-|               |             | extreme        |  25 < E ≤ 999      |               |    ≤        |               |          |
-|            | TAI         | moderate       | 40 < M ≤ 60                   |               |    ≤        |               |          |
-|            |               | severe         | 60 < S ≤ 80                 |               |    ≤        |               |          |
-|            |               | extreme        | 80 < E ≤ 999                |               |    ≤        |               |          |
-|            | THI_mean      | moderate       | 74 < M ≤ 79                 |               |    ≤        |               |          |
-|            |               | severe         | 79 < S ≤ 92                 |               |    ≤        |               |          |
-|            |               | extreme        | 92 < E ≤ 999                |               |    ≤        |               |          |
-|            | THI_max      | moderate       | 74 < M ≤ 79                  |               |    ≤        |               |          |
-|            |               | severe         | 79 < S ≤ 92                 |               |    ≤        |               |          |
-|            |               | extreme        | 92 < E ≤ 999                |               |    ≤        |               |          |
+|               | NDWL0       | moderate       |  >          |        2       |    ≤        |     5          |          |
+|               |             | severe         |  >         |        5       |    ≤        |     8          |          |
+|               |             | extreme        |  >          |        8       |    ≤        |     9999          |          |
+|               | NDWS        | moderate       |  >         |        15       |    ≤        |     20          |          |
+|               |             | severe         |  >         |        20       |    ≤        |     25          |          |
+|               |             | extreme        |  >         |        25       |    ≤        |     9999          |          |
+|            | TAI           | moderate       | >                  |      40         |    ≤        |      60         |          |
+|            |               | severe         | >                  |      60         |    ≤        |      80         |          |
+|            |               | extreme        | >                  |      80         |    ≤        |      9999         |          |
+|            | THI_mean      | moderate       | >                  |      74         |    ≤        |      79         |          |
+|            |               | severe         | >                  |      79         |    ≤        |      92         |          |
+|            |               | extreme        | >                  |      92         |    ≤        |      9999         |          |
+|            | THI_max      | moderate       | >                   |      74         |    ≤        |      79         |          |
+|            |               | severe         | >                  |      79         |    ≤        |      92         |          |
+|            |               | extreme        | >                  |      92         |    ≤        |      9999         |          |
 |Poultry-highland| Total Precip  | moderate   | 400 – 500          |               |     ≤       |               | low      |
 |               |               | severe     | 300 - 400           |               |     ≤       |               | low      |
 |               |               | extreme    | None – 300          |               |     ≤       |               | low      |
 |               |               | moderate    | 1200 – 1600         |               |    ≤        |               | high     |
 |               |               | severe      | 1600 - 1800         |               |    ≤        |               | high     |
 |               |               | extreme     | 1800 – None         |               |    ≤        |               | high     |
-|               | NDWL0       | moderate       |  2 < M ≤ 5         |               |     ≤       |               |          |
-|               |             | severe         |  5 < S ≤ 8         |               |     ≤       |               |          |
-|               |             | extreme        |  8 < E ≤ 999       |               |     ≤       |               |          |
-|               | NDWS        | moderate       |  15 < M ≤ 20       |               |     ≤       |               |          |
-|               |             | severe         |  20 < S ≤ 25       |               |     ≤       |               |          |
-|               |             | extreme        |  25 < E ≤ 999      |               |     ≤       |               |          |
-|            | TAI           | moderate       | 40 < M ≤ 60                 |               |     ≤       |               |          |
-|            |               | severe         | 60 < S ≤ 80                 |               |     ≤       |               |          |
-|            |               | extreme        | 80 < E ≤ 999                |               |     ≤       |               |          |
-|            | THI_mean      | moderate       | 71 < M ≤ 76                 |               |     ≤       |               |          |
-|            |               | severe         | 76 < S ≤ 79                 |               |     ≤       |               |          |
-|            |               | extreme        | 79 < E ≤ 999                |               |     ≤       |               |          |
-|            | THI_max       | moderate       | 71 < M ≤ 76                 |               |     ≤       |               |          |
-|            |               | severe         | 76 < S ≤ 79                 |               |     ≤       |               |          |
-|            |               | extreme        | 79 < E ≤ 999                |               |     ≤       |               |          |
+|               | NDWL0       | moderate       |  >          |        2       |     ≤       |      5         |          |
+|               |             | severe         |  >          |        5       |     ≤       |      8         |          |
+|               |             | extreme        |  >          |        8       |     ≤       |      9999         |          |
+|               | NDWS        | moderate       |  >         |        15       |     ≤       |      20         |          |
+|               |             | severe         |  >         |        20       |     ≤       |      25         |          |
+|               |             | extreme        |  >         |        25       |     ≤       |      9999         |          |
+|            | TAI           | moderate       | >                  |     40          |     ≤       |      60         |          |
+|            |               | severe         | >                  |     60          |     ≤       |      80         |          |
+|            |               | extreme        | >                  |     80          |     ≤       |      9999         |          |
+|            | THI_mean      | moderate       | >                  |     71          |     ≤       |      76         |          |
+|            |               | severe         | >                  |     76          |     ≤       |      79         |          |
+|            |               | extreme        | >                  |     79          |     ≤       |      9999         |          |
+|            | THI_max       | moderate       | >                  |     71          |     ≤       |      76         |          |
+|            |               | severe         | >                  |     76          |     ≤       |      79         |          |
+|            |               | extreme        | >                  |     79          |     ≤       |      9999         |          |
 
 
 ## Reference:

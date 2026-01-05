@@ -608,19 +608,19 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 | Crop       | Variable      | Stress Category       | Direction1         | Threshold_low  | Direction2 | Threshold_high | Boundary |
 |------------|---------------|----------------------|---------------------|----------------|------------|----------------|----------|
 | Beans      | Total Precip  | optimal              | 500 – 2000          |               |   ≤         |               |          |
-|            |               | moderate             | 400 – 500           |               |   ≤         |               | low         |
-|            |               | severe               | 300 - 400           |               |   ≤         |               | low         |
-|            |               | extreme              | None – 300          |               |   ≤         |               | low         |
-|            |               | moderate             | 2000 – 3150         |               |   ≤         |               | high        |
-|            |               | severe               | 3150 - 4300         |               |   ≤         |               | high        |
-|            |               | extreme              | 4300 – None         |               |   ≤         |               | high        |
+|            |               | moderate             | >           |    400           |   ≤         |   500            | low         |
+|            |               | severe               | >           |    300           |   ≤         |   400            | low         |
+|            |               | extreme              | >           |    -9999           |   ≤         | 300            | low         |
+|            |               | moderate             | >           |    2000           |   ≤         |  3150           | high        |
+|            |               | severe               | >           |    3150           |   ≤         |  4300           | high        |
+|            |               | extreme              | >           |    4300           |   ≤         |  9999             | high        |
 |            | TAVG          | optimal              | 16 – 32             |               |   ≤          |               |             |
-|            |               | moderate             | 11.5 – 16           |               |   ≤         |               | low         |
-|            |               | severe               | 7 – 11.5            |               |   ≤         |               | low         |
-|            |               | extreme              | None – 7            |               |   ≤          |               | low         |
-|            |               | moderate             | 25 – 28.5           |               |   ≤         |               | high        |
-|            |               | severe               | 28.5 – 32           |               |   ≤         |               | high        |
-|            |               | extreme              | 32 – None           |               |   ≤         |               | high        |
+|            |               | moderate             | >           |    11.5           |   ≤         |  16             | low         |
+|            |               | severe               | >           |    7           |   ≤         |   11.5            | low         |
+|            |               | extreme              | >            |    -9999           |   ≤          |    7           | low         |
+|            |               | moderate             | >           |    25           |   ≤         |   28.5            | high        |
+|            |               | severe               | >           |    28.5           |   ≤         |  32             | high        |
+|            |               | extreme              | >           |    32           |   ≤         |    9999           | high        |
 |            | NTx25         | moderate             | >          |     7          |   ≤         |     14          |          |
 |            |               | severe               | >          |     14          |   ≤         |     21          |          |
 |            |               | extreme              | >          |     21          |    ≤        |   9999         |          |
@@ -642,19 +642,19 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 |            |               | extreme              | >          |      21         |   ≤         |  9999             |          |
 |            | longest_ep_NTx40              |      |                     |               |            |               |          |
 | Maize      | Total Precip  | optimal              | 600 – 1200          |               |    ≤        |               |          |
-|            |               | moderate  | 500 – 600           |               |    ≤        |               | low      |
-|            |               | severe    | 400 – 500           |               |     ≤       |               | low      |
-|            |               | extreme   | None – 400          |               |     ≤       |               | low      |
-|            |               | moderate   | 1200 – 1500         |               |    ≤        |               | high     |
-|            |               | severe     | 1500 – 1800         |               |    ≤        |               | high     |
-|            |               | extreme    | 1800 – None         |               |     ≤       |               | high     |
+|            |               | moderate  | >           |     500          |    ≤        |    600           | low      |
+|            |               | severe    | >           |     400          |     ≤       |    500           | low      |
+|            |               | extreme   | >          |    -9999           |     ≤       |  400             | low      |
+|            |               | moderate   | >         |   1200            |    ≤        |  1500             | high     |
+|            |               | severe     | >         |   1500            |    ≤        |  1800             | high     |
+|            |               | extreme    | >         |   1800            |     ≤       |  9999             | high     |
 |            | TAVG          | optimal    | 18 – 32             |               |     ≤       |               |          |
-|            |               | moderate  | 16 – 18             |               |      ≤      |               | low      |
-|            |               | severe    | 14 – 16             |               |      ≤      |               | low      |
-|            |               | extreme   | None – 14           |               |      ≤      |               | low      |
-|            |               | moderate   | 32 – 36             |               |     ≤       |               | high     |
-|            |               | severe     | 36 – 40             |               |     ≤       |               | high     |
-|            |               | extreme    | 40 – None           |               |     ≤       |               | high     |
+|            |               | moderate  | >             |    16           |      ≤      |     18          | low      |
+|            |               | severe    | >             |    14           |      ≤      |     16          | low      |
+|            |               | extreme   | >           |    -9999           |      ≤      |  14             | low      |
+|            |               | moderate   | >             |   32            |     ≤       |    36           | high     |
+|            |               | severe     | >             |   36            |     ≤       |    40           | high     |
+|            |               | extreme    | >           |   40            |     ≤       |    9999           | high     |
 |            | NTx33         | moderate      | >           |       7        |   ≤         |    14         |          |
 |            |               | severe        | >          |       14        |   ≤         |    21         |          |
 |            |               | extreme       | >          |       21        |   ≤         |    9999        |          |
@@ -672,19 +672,19 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 |            |               | extreme       | >          |        10       |    ≤        |   9999            |          |
 |            |  longest_ep_NTx47             |      |                     |               |            |               |          |
 | Pearl- millet | Total Precip  | optimal           | 400 – 900           |               |       ≤     |               |          |
-|            |               | moderate  | 300 – 400           |               |    ≤        |               | low      |
-|            |               | severe    | 200 – 300           |               |     ≤       |               | low      |
-|            |               | extreme  | None – 200          |               |     ≤       |               | low      |
-|            |               | moderate   | 900 – 1300          |               |   ≤         |               | high     |
-|            |               | severe     | 1300 – 1700         |               |   ≤         |               | high     |
-|            |               | extreme    | 1700 – None         |               |   ≤         |               | high    |
+|            |               | moderate  | >           |      300         |    ≤        |      400         | low      |
+|            |               | severe    | >           |      200         |     ≤       |      300         | low      |
+|            |               | extreme  | >          |      -9999         |     ≤       |     200          | low      |
+|            |               | moderate   | >          |     900          |   ≤         |     1300          | high     |
+|            |               | severe     | >         |     1300          |   ≤         |    1700           | high     |
+|            |               | extreme    | >         |     1700          |   ≤         |    9999           | high    |
 |            | TAVG          | optimal              | 25 – 35             |               |      ≤      |               |          |
-|            |               | moderate  | 18.5 – 25           |               |     ≤       |               | low      |
-|            |               | severe    | 12 – 18.5           |               |    ≤        |               | low      |
-|            |               | extreme  | None – 12           |               |     ≤       |               | low      |
-|            |               | moderate  | 35 – 37.5           |               |    ≤        |               | high     |
-|            |               | severe    | 37.5 – 40           |               |     ≤       |               | high     |
-|            |               | extreme    | 40 – None           |               |    ≤        |               | high     |
+|            |               | moderate  | >           |     18.5          |     ≤       |     25          | low      |
+|            |               | severe    | >           |     12          |    ≤        |      18.5         | low      |
+|            |               | extreme  | >           |      -9999         |     ≤       |    12           | low      |
+|            |               | moderate  | >           |     35          |    ≤        |      37.5         | high     |
+|            |               | severe    | >           |     37.5          |     ≤       |    40           | high     |
+|            |               | extreme    | >           |    40           |    ≤        |     9999          | high     |
 |            | NTx35         | moderate      | >           |       7        |   ≤        |     14          |          |
 |            |               | severe        | >          |       14        |   ≤         |   21            |          |
 |            |               | extreme       | >          |       21        |   ≤         |    9999           |          |

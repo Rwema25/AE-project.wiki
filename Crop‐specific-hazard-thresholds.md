@@ -622,23 +622,18 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 |            | NTx25         | moderate             | >          |     7          |   ≤         |     14          |          |
 |            |               | severe               | >          |     14          |   ≤         |     21          |          |
 |            |               | extreme              | >          |     21          |    ≤        |   9999         |          |
-|            | longest_ep_NTx25              |      |                     |               |            |               |          |
 |            | NTx29         | moderate             | >          |    7           |   ≤         |   14            |          |
 |            |               | severe               | >          |   14            |   ≤         |   21            |          |
 |            |               | extreme              | >          |   21            |   ≤         |   9999           |          |
-|            | longest_ep_NTx29               |     |                     |               |            |               |          |
 |            | NTx32         | moderate             | >          |     1          |   ≤         |   5           |          |
 |            |               | severe               | >          |     5          |   ≤         |   10          |          |
 |            |               | extreme              | >          |      10         |   ≤         |   9999         |          |
-|            | longest_ep_NTx32              |      |                     |               |            |               |          |
 |            | NTx35         | moderate             | >          |     7          |   ≤         |   14          |          |
 |            |               | severe               | >          |     14          |   ≤         |   21            |          |
 |            |               | extreme              | >          |      21         |   ≤         |   9999           |          |
-|            | longest_ep_NTx35              |      |                     |               |            |               |          |
 |            | NTx40         | moderate             | >          |      7         |   ≤         |  14             |          |
 |            |               | severe               | >          |      14         |   ≤         |  21             |          |
 |            |               | extreme              | >          |      21         |   ≤         |  9999             |          |
-|            | longest_ep_NTx40              |      |                     |               |            |               |          |
 | Maize      | PTOT          | moderate  | >           |     500          |    ≤        |    600           | low      |
 |            |               | severe    | >           |     400          |     ≤       |    500           | low      |
 |            |               | extreme   | >          |    -9999           |     ≤       |  400             | low      |
@@ -654,19 +649,15 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 |            | NTx33         | moderate      | >           |       7        |   ≤         |    14         |          |
 |            |               | severe        | >          |       14        |   ≤         |    21         |          |
 |            |               | extreme       | >          |       21        |   ≤         |    9999        |          |
-|            | longest_ep_NTx33              |     |                      |               |            |               |          |
 |            | NTx35         | moderate      | >             |     7          |    ≤        |   14          |          |
 |            |               | severe        | >            |     14          |    ≤        |   21          |          |
 |            |               | extreme       | >            |     21          |    ≤        |   9999         |          |
-|            | longest_ep_NTx35              |      |                     |               |            |               |          |
 |            | NTx40         | moderate      | >           |       7        |    ≤        |    14         |          |
 |            |               | severe        | >          |       14        |    ≤        |    21         |          |
 |            |               | extreme       | >          |       21        |    ≤        |    9999        |          |
-|            | longest_ep_NTx40              |      |                     |               |            |               |          |
 |            | NTx47         | moderate      | >           |        1       |    ≤        |    5           |          |
 |            |               | severe        | >           |        5       |    ≤        |   10            |          |
 |            |               | extreme       | >          |        10       |    ≤        |   9999            |          |
-|            |  longest_ep_NTx47             |      |                     |               |            |               |          |
 | Pearl- millet | PTOT       | moderate  | >           |      300         |    ≤        |      400         | low      |
 |            |               | severe    | >           |      200         |     ≤       |      300         | low      |
 |            |               | extreme  | >          |      -9999         |     ≤       |     200          | low      |
@@ -682,15 +673,12 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 |            | NTx35         | moderate      | >           |       7        |   ≤        |     14          |          |
 |            |               | severe        | >          |       14        |   ≤         |   21            |          |
 |            |               | extreme       | >          |       21        |   ≤         |    9999           |          |
-|            | longest_ep_NTx35              |     |                      |               |            |               |          |
 |            | NTx38         | moderate      | >           |       7        |   ≤         |    14           |          |
 |            |               | severe        | >          |      14         |   ≤         |    21           |          |
 |            |               | extreme       | >          |      21         |   ≤         |    9999           |          |
-|            | longest_ep_NTx38              |      |                     |               |            |               |          |
 |            | NTx40         | moderate      | >            |       1        |  ≤          |   5            |          |
 |            |               | severe        | >            |       5        |  ≤          |   10            |          |
 |            |               | extreme       | >           |       10        |  ≤          |   9999            |          |
-|            | longest_ep_NTx40              |      |                     |               |            |               |          |
 | Groundnuts | PTOT          | moderate  | >           |   500            |    ≤        |    600           | low      |
 |            |               | severe    | >           |   400            |    ≤        |    500           | low      |
 |            |               | extreme   | >          |   -9999            |    ≤        |  400             | low      |
@@ -706,23 +694,18 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 |            | NTx32         | moderate     | >           |      7         |   ≤         |     14          |          |
 |            |               | severe       | >          |     14          |   ≤         |     21          |          |
 |            |               | extreme       | >         |     21         |   ≤         |     9999          |          |
-|            | longest_ep_NTx32              |      |                     |               |            |               |          |
 |            | NTx35         | moderate       | >           |     7          |   ≤         |     14          |          |
 |            |               | severe         | >          |     14          |   ≤         |     21          |          |
 |            |               | extreme       | >          |      21         |   ≤         |     9999          |          |
-|            | longest_ep_NTx35              |      |                     |               |            |               |          |
 |            | NTx39         | moderate       | >           |      7         |   ≤         |    14           |          |
 |            |               | severe         | >          |      14         |   ≤         |    21           |          |
 |            |               | extreme        | >          |      21         |   ≤         |    9999           |          |
-|            | longest_ep_NTx39              |      |                     |               |            |               |          |
 |            | NTx40         | moderate       | >           |       7        |   ≤         |     14          |          |
 |            |               | severe         | >          |       14        |   ≤         |     21          |          |
 |            |               | extreme        | >          |       21        |   ≤         |     9999          |          |
-|            | longest_ep_NTx40              |      |                     |               |            |               |          |
 |            | NTx45         | moderate       | >          |       1        |    ≤        |     5          |          |
 |            |               | severe         | >          |       5        |    ≤        |     10          |          |
 |            |               | extreme        | >         |       10        |    ≤        |     9999          |          |
-|            | longest_ep_NTx45              |      |                     |               |            |               |          |
 | Sorghum    | PTOT          | moderate   | >           |     400          |    ≤        |     500          | low      |
 |            |               | severe     | >           |    300           |    ≤        |     400          | low      |
 |            |               | extreme    | >          |    -9999           |     ≤       |   300            | low      |
@@ -738,15 +721,12 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 |            | NTx35         | moderate       | >           |      7        |    ≤        |      14         |          |
 |            |               | severe         | >          |      14       |    ≤        |      21         |          |
 |            |               | extreme        | >          |      21       |    ≤        |      9999         |          |
-|            | longest_ep_NTx35              |      |                     |               |            |               |          |
 |            | NTx38         | moderate       | >         |       7        |   ≤         |    14           |          |
 |            |               | severe         | >         |       14        |   ≤         |    21          |          |
 |            |               | extreme        | >         |       21        |   ≤         |    9999           |          |
-|            | longest_ep_NTx38              |      |                     |               |            |               |          |
 |            | NTx40         | moderate       | >            |       1        |   ≤         |     5          |          |
 |            |               | severe         | >            |       5        |    ≤        |      10         |          |
 |            |               | extreme        | >           |       10        |    ≤        |      9999         |          |
-|            | longest_ep_NTx40              |      |                     |               |            |               |          |
 | Cassava    | PTOT          | moderate   | >          |      750         |    ≤        |    1000           | low      |
 |            |               | severe     | >           |     500          |    ≤        |    750           | low      |
 |            |               | extreme    | >          |     -9999          |    ≤        |  500             | low      |
@@ -762,19 +742,15 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 |            | NTx29         | moderate       | >          |      7         |   ≤         |     14          |          |
 |            |               | severe         | >        |      14         |   ≤         |     21          |          |
 |            |               | extreme        | >        |      21         |   ≤         |     9999          |          |
-|            | longest_ep_NTx29              |      |                     |               |            |               |          |
 |            | NTx32         | moderate       | >          |       7        |  ≤          |     14          |          |
 |            |               | severe         | >         |       14        |  ≤          |     21          |          |
 |            |               | extreme       | >          |       21        |   ≤          |     9999          |          |
-|            | longest_ep_NTx32              |      |                     |               |            |               |          |
 |            | NTx35         | moderate       | >           |       1        |   ≤         |     5          |          |
 |            |               | severe         | >           |       5        |   ≤         |     10          |          |
 |            |               | extreme        | >          |      10         |   ≤          |    9999           |          |
-|            | longest_ep_NTx35              |      |                     |               |            |               |          |
 |            | NTx40         | moderate       | >          |       7        |     ≤       |     14          |          |
 |            |               | severe        | >          |       14        |     ≤       |     21          |          |
 |            |               | extreme        | >         |       21        |     ≤       |    9999           |          |
-|            | longest_ep_NTx40              |      |                     |               |            |               |          |
 | Rice       | PTOT          | moderate   | >        |       1250        |    ≤        |    1500           | low      |
 |            |               | severe    | >         |       1000        |    ≤        |    1250           | low      |
 |            |               | extreme   | >         |       -9999        |    ≤        |   1000            | low      |
@@ -790,19 +766,15 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 |            | NTx30         | moderate       | >                  |       7        |   ≤         |    14           |          |
 |            |               | severe         | >                 |       14        |   ≤         |    21          |          |
 |            |               | extreme        | >                 |       21        |   ≤        |     9999          |          |
-|            | longest_ep_NTx30              |      |                            |               |            |               |          |
 |            | NTx35         | moderate      | >                    |       7        |     ≤       |   14            |          |
 |            |               | severe        | >                   |      14         |     ≤       |   21            |          |
 |            |               | extreme        | >                  |      21        |     ≤       |   9999            |          |
-|            | longest_ep_NTx35              |      |                            |               |            |               |          |
 |            | NTx36         | moderate       | >                  |       7        |    ≤        |     14          |          |
 |            |               | severe        | >                  |       14        |    ≤        |     21          |          |
 |            |               | extreme        | >                 |       21        |    ≤        |     9999         |          |
-|            | longest_ep_NTx36              |      |                            |               |            |               |          |
 |            | NTx40         | moderate      | >                  |        7       |     ≤       |     14          |          |
 |            |               | severe       | >                  |        14       |     ≤       |     21          |          |
 |            |               | extreme        | >                |        21       |     ≤       |     9999          |          |
-|            | longest_ep_NTx40              |      |                     |               |            |               |          |
 | Yams      | PTOT           | moderate   | >          |      900         |    ≤        |    1000           | low      |
 |            |               | severe     | >           |      800         |    ≤        |    900           | low      |
 |            |               | extreme    | >          |     -9999          |    ≤        |   800            | low      |
@@ -818,19 +790,15 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 |            | NTx32         | moderate       | >                 |     7          |   ≤         |      14         |          |
 |            |               | severe         | >                |     14          |   ≤         |      21         |          |
 |            |               | extreme        | >                |      21         |   ≤         |      9999         |          |
-|            | longest_ep_NTx32              |      |                            |               |            |               |          |
 |            | NTx35         | moderate       | >                   |     7         |    ≤         |     14          |          |
 |            |               | severe        | >                   |     14          |    ≤        |      21         |          |
 |            |               | extreme       | >                   |     21          |    ≤        |      9999         |          |
-|            | longest_ep_NTx35              |      |                           |               |            |               |          |
 |            | NTx38         | moderate       | >                 |      1         |    ≤        |     5          |          |
 |            |               | severe         | >                 |     5          |    ≤        |     10          |          |
 |            |               | extreme        | >                |     10          |    ≤        |     9999          |          |
-|            | longest_ep_NTx38              |      |                           |               |            |               |          |
 |            | NTx40         | moderate       | >                  |      1         |     ≤       |     5          |          |
 |            |               | severe         | >                  |      5         |     ≤       |     15          |          |
 |            |               | extreme        | >                 |      10         |     ≤        |    9999           |          |
-|            | longest_ep_NTx40              |      |                     |               |            |               |          |
 |Sweet potato| PTOT          | moderate   | >           |      550         |     ≤       |      750         | low     |
 |            |               | severe     | >           |      350         |     ≤       |      550         | low     |
 |            |               | extreme    | >          |     -9999          |      ≤      |    350           | low     |
@@ -846,23 +814,18 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 |            | NTx28         | moderate       | >                  |       7        |   ≤          |     14          |          |
 |            |               | severe         | >                 |       14        |   ≤         |      21         |          |
 |            |               | extreme        | >                 |       21        |   ≤         |      9999         |          |
-|            | longest_ep_NTx28              |      |                            |               |            |               |          |
 |            | NTx33         | moderate       | >                    |      7         |    ≤        |     14           |          |
 |            |               | severe         | >                   |      14         |    ≤        |     21           |          |
 |            |               | extreme        | >                   |      21         |    ≤        |     9999          |          |
-|            | longest_ep_NTx33              |      |                            |               |            |               |          |
 |            | NTx35         | moderate       | >                  |        7       |    ≤        |     14          |          |
 |            |               | severe         | >                 |       14        |    ≤        |     21          |          |
 |            |               | extreme        | >                 |       21        |    ≤        |     9999          |          |
-|            | longest_ep_NTx35              |      |                           |               |            |               |          |
 |            | NTx38         | moderate       | >                 |        1       |     ≤       |     5          |          |
 |            |               | severe         | >                 |        5       |     ≤       |     10          |          |
 |            |               | extreme        | >                |        10       |     ≤       |     9999          |          |
-|            | longest_ep_NTx38              |      |                           |               |            |               |          |
 |            | NTx40         | moderate       | >                   |     1          |    ≤        |      5         |          |
 |            |               | severe         | >                   |     5          |    ≤        |      10         |          |
 |            |               | extreme        | >                  |     10          |    ≤       |       9999        |          |
-|            | longest_ep_NTx40              |      |                     |               |            |               |          |
 |Wheat       | PTOT          | moderate   | >           |       525        |    ≤        |    750           | low      |
 |            |               | severe     | >           |       300        |     ≤       |    525           | low      |
 |            |               | extreme    | >          |       -9999        |     ≤       |   300            | low      |
@@ -878,23 +841,18 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 |            | NTx23         | moderate       | >                  |      7         |     ≤       |      14         |          |
 |            |               | severe         | >                 |      14         |     ≤       |       21        |          |
 |            |               | extreme        | >                 |      21         |     ≤      |        9999       |          |
-|            | longest_ep_NTx23              |      |                            |               |            |               |          |
 |            | NTx25         | moderate      | >                    |      7         |     ≤       |      14         |          |
 |            |               | severe        | >                   |      14         |     ≤       |      21         |          |
 |            |               | extreme        | >                  |      21        |     ≤        |     9999          |          |
-|            | longest_ep_NTx25              |      |                            |               |            |               |          |
 |            | NTx27         | moderate       | >                  |       1        |     ≤       |     5          |          |
 |            |               | severe         | >                  |       5        |     ≤       |     10          |          |
 |            |               | extreme        | >                 |       10        |     ≤       |     9999          |          |
-|            | longest_ep_NTx27              |      |                            |               |            |               |          |
 |            | NTx35         | moderate       | >                  |       7        |     ≤       |    14           |          |
 |            |               | severe         | >                 |       14        |     ≤       |    21           |          |
 |            |               | extreme        | >                 |       21        |     ≤       |    9999           |          |
-|            | longest_ep_NTx35              |      |                            |               |            |               |          |
 |            | NTx40         | moderate       | >                  |      1         |      ≤      |     5          |          |
 |            |               | severe        | >                   |     5          |      ≤      |     10          |          |
 |            |               | extreme       | >                  |     10          |      ≤      |     9999          |          |
-|            | longest_ep_NTx40              |      |                     |               |            |               |          |
 |Cowpea       | PTOT         | moderate   | >           |     400          |    ≤        |    500           | low      |
 |            |               | severe     | >           |     300          |    ≤        |    400           | low      |
 |            |               | extreme   | >           |     -9999          |    ≤        |   300            | low      |
@@ -910,15 +868,12 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 |            | NTx35         | moderate      | >                    |       7        |    ≤        |       14        |          |
 |            |               | severe         | >                  |       14        |    ≤        |       21        |          |
 |            |               | extreme       | >                   |       21        |    ≤        |       999        |          |
-|            | longest_ep_NTx35              |      |                            |               |            |               |          |
 |            | NTx38         | moderate       | >                  |       7        |    ≤        |     14          |          |
 |            |               | severe         | >                  |       14        |    ≤        |     21          |          |
 |            |               | extreme        | >                 |       21        |    ≤        |     9999          |          |
-|            | longest_ep_NTx38              |      |                            |               |            |               |          |
 |            | NTx40         | moderate       | >                   |      1         |    ≤        |    5           |          |
 |            |               | severe         | >                   |      5         |    ≤        |    10          |          |
 |            |               | extreme        | >                  |      10         |    ≤        |    9999         |          |
-|            | longest_ep_NTx40              |      |                     |               |            |               |          |
 |Pigeon peas | PTOT          | moderate   | >           |       500        |     ≤       |      600         | low      |
 |            |               | severe     | >           |       400        |    ≤        |      500         | low      |
 |            |               | extreme    | >          |       -9999        |     ≤       |    400           | low      |
@@ -934,19 +889,15 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 |            | NTx38         | moderate       | >                    |      7         |    ≤        |      14         |          |
 |            |               | severe         | >                   |      14         |    ≤        |      21         |          |
 |            |               | extreme        | >                   |      21         |    ≤        |      9999         |          |
-|            | longest_ep_NTx38              |      |                            |               |            |               |          |
 |            | NTx40         | moderate       | >                    |      1         |    ≤        |       5        |          |
 |            |               | severe         | >                    |      5         |    ≤       |        10       |          |
 |            |               | extreme        | >                    |      10         |    ≤        |       9999        |          |
-|            | longest_ep_NTx40              |      |                            |               |            |               |          |
 |            | NTx42         | moderate       | >                    |      7         |      ≤      |      14         |          |
 |            |               | severe         | >                   |      14         |      ≤      |      21         |          |
 |            |               | extreme       | >                    |      21         |      ≤      |      9999         |          |
-|            | longest_ep_NTx42              |      |                            |               |            |               |          |
 |            | NTx45         | moderate       | >                   |      1         |     ≤       |     5          |          |
 |            |               | severe         | >                   |      5         |     ≤       |     10          |          |
 |            |               | extreme        | >                   |      10         |     ≤       |     9999          |          |
-|            | longest_ep_NTx45              |      |                     |               |            |               |          |
 |Sesame seeds| PTOT          | moderate   | >           |      400         |    ≤        |      500         | low      |
 |            |               | severe     | >           |      300         |    ≤        |      400         | low      |
 |            |               | extreme    | >          |      -9999         |    ≤        |    300           | low      |
@@ -962,15 +913,12 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 |            | NTx30         | moderate       | >                 |       7        |     ≤       |      14         |          |
 |            |               | severe         | >                 |       14        |     ≤       |      21         |          |
 |            |               | extreme        | >                 |       21        |     ≤       |      9999         |          |
-|            | longest_ep_NTx30              |      |                            |               |            |               |          |
 |            | NTx35         | moderate       | >                    |      7         |     ≤       |      14         |          |
 |            |               | severe        | >                    |      14         |     ≤       |      21         |          |
 |            |               | extreme        | >                   |      21         |     ≤       |      9999         |          |
-|            | longest_ep_NTx35              |      |                            |               |            |               |          |
 |            | NTx40         | moderate       | >                 |       1        |     ≤       |       5        |          |
 |            |               | severe         | >                 |       5        |     ≤       |       10        |          |
 |            |               | extreme        | >                 |       10        |     ≤       |       9999        |          |
-|            | longest_ep_NTx40              |      |                         |               |            |               |          |
 | Generic    | NDWL0         | moderate      |  >               |        2       |     ≤       |      5         |          |
 |            |               | severe        |  >               |        5       |     ≤       |      8         |          |
 |            |               | extreme       |  >               |        8       |     ≤       |      9999         |          |

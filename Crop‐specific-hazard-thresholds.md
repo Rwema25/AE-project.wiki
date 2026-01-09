@@ -605,547 +605,547 @@ The table below compares the temperature (ºC) required (optimal) for staple cro
 
 #### New Hazards Table 2
 
-| Crop       | Variable      | Stress Category       | Direction1         | Threshold_low  | Direction2 | Threshold_high | Boundary |
-|------------|---------------|----------------------|---------------------|----------------|------------|----------------|----------|
-|    Beans   |   PTOT        | moderate             | >           |    400           |   ≤         |   500            | low         |
-|            |               | severe               | >           |    300           |   ≤         |   400            | low         |
-|            |               | extreme              | >           |    -9999           |   ≤         | 300            | low         |
-|            |               | moderate             | >           |    2000           |   ≤         |  3150           | high        |
-|            |               | severe               | >           |    3150           |   ≤         |  4300           | high        |
-|            |               | extreme              | >           |    4300           |   ≤         |  9999             | high        |
-|            | TAVG          | moderate             | >           |    11.5           |   ≤         |  16             | low         |
-|            |               | severe               | >           |    7           |   ≤         |   11.5            | low         |
-|            |               | extreme              | >            |    -9999           |   ≤          |    7           | low         |
-|            |               | moderate             | >           |    25           |   ≤         |   28.5            | high        |
-|            |               | severe               | >           |    28.5           |   ≤         |  32             | high        |
-|            |               | extreme              | >           |    32           |   ≤         |    9999           | high        |
-|            | NTx25         | moderate             | >          |     7          |   ≤         |     14          |          |
-|            |               | severe               | >          |     14          |   ≤         |     21          |          |
-|            |               | extreme              | >          |     21          |    ≤        |   9999         |          |
-|            | NTx29         | moderate             | >          |    7           |   ≤         |   14            |          |
-|            |               | severe               | >          |   14            |   ≤         |   21            |          |
-|            |               | extreme              | >          |   21            |   ≤         |   9999           |          |
-|            | NTx32         | moderate             | >          |     1          |   ≤         |   5           |          |
-|            |               | severe               | >          |     5          |   ≤         |   10          |          |
-|            |               | extreme              | >          |      10         |   ≤         |   9999         |          |
-|            | NTx35         | moderate             | >          |     7          |   ≤         |   14          |          |
-|            |               | severe               | >          |     14          |   ≤         |   21            |          |
-|            |               | extreme              | >          |      21         |   ≤         |   9999           |          |
-|            | NTx40         | moderate             | >          |      7         |   ≤         |  14             |          |
-|            |               | severe               | >          |      14         |   ≤         |  21             |          |
-|            |               | extreme              | >          |      21         |   ≤         |  9999             |          |
-| Maize      | PTOT          | moderate  | >           |     500          |    ≤        |    600           | low      |
-|            |               | severe    | >           |     400          |     ≤       |    500           | low      |
-|            |               | extreme   | >          |    -9999           |     ≤       |  400             | low      |
-|            |               | moderate   | >         |   1200            |    ≤        |  1500             | high     |
-|            |               | severe     | >         |   1500            |    ≤        |  1800             | high     |
-|            |               | extreme    | >         |   1800            |     ≤       |  9999             | high     |
-|            | TAVG          | moderate  | >             |    16           |      ≤      |     18          | low      |
-|            |               | severe    | >             |    14           |      ≤      |     16          | low      |
-|            |               | extreme   | >           |    -9999           |      ≤      |  14             | low      |
-|            |               | moderate   | >             |   32            |     ≤       |    36           | high     |
-|            |               | severe     | >             |   36            |     ≤       |    40           | high     |
-|            |               | extreme    | >           |   40            |     ≤       |    9999           | high     |
-|            | NTx33         | moderate      | >           |       7        |   ≤         |    14         |          |
-|            |               | severe        | >          |       14        |   ≤         |    21         |          |
-|            |               | extreme       | >          |       21        |   ≤         |    9999        |          |
-|            | NTx35         | moderate      | >             |     7          |    ≤        |   14          |          |
-|            |               | severe        | >            |     14          |    ≤        |   21          |          |
-|            |               | extreme       | >            |     21          |    ≤        |   9999         |          |
-|            | NTx40         | moderate      | >           |       7        |    ≤        |    14         |          |
-|            |               | severe        | >          |       14        |    ≤        |    21         |          |
-|            |               | extreme       | >          |       21        |    ≤        |    9999        |          |
-|            | NTx47         | moderate      | >           |        1       |    ≤        |    5           |          |
-|            |               | severe        | >           |        5       |    ≤        |   10            |          |
-|            |               | extreme       | >          |        10       |    ≤        |   9999            |          |
-| Pearl- millet | PTOT       | moderate  | >           |      300         |    ≤        |      400         | low      |
-|            |               | severe    | >           |      200         |     ≤       |      300         | low      |
-|            |               | extreme  | >          |      -9999         |     ≤       |     200          | low      |
-|            |               | moderate   | >          |     900          |   ≤         |     1300          | high     |
-|            |               | severe     | >         |     1300          |   ≤         |    1700           | high     |
-|            |               | extreme    | >         |     1700          |   ≤         |    9999           | high    |
-|            | TAVG          | moderate  | >           |     18.5          |     ≤       |     25          | low      |
-|            |               | severe    | >           |     12          |    ≤        |      18.5         | low      |
-|            |               | extreme  | >           |      -9999         |     ≤       |    12           | low      |
-|            |               | moderate  | >           |     35          |    ≤        |      37.5         | high     |
-|            |               | severe    | >           |     37.5          |     ≤       |    40           | high     |
-|            |               | extreme    | >           |    40           |    ≤        |     9999          | high     |
-|            | NTx35         | moderate      | >           |       7        |   ≤        |     14          |          |
-|            |               | severe        | >          |       14        |   ≤         |   21            |          |
-|            |               | extreme       | >          |       21        |   ≤         |    9999           |          |
-|            | NTx38         | moderate      | >           |       7        |   ≤         |    14           |          |
-|            |               | severe        | >          |      14         |   ≤         |    21           |          |
-|            |               | extreme       | >          |      21         |   ≤         |    9999           |          |
-|            | NTx40         | moderate      | >            |       1        |  ≤          |   5            |          |
-|            |               | severe        | >            |       5        |  ≤          |   10            |          |
-|            |               | extreme       | >           |       10        |  ≤          |   9999            |          |
-| Groundnuts | PTOT          | moderate  | >           |   500            |    ≤        |    600           | low      |
-|            |               | severe    | >           |   400            |    ≤        |    500           | low      |
-|            |               | extreme   | >          |   -9999            |    ≤        |  400             | low      |
-|            |               | moderate   | >         |  1500             |    ≤        |  2750             | high     |
-|            |               | severe     | >         |  2750             |   ≤         | 4000              | high     |
-|            |               | extreme    | >         |  4000             |   ≤         |  9999             | high     |
-|            | TAVG          | moderate  | >             |  16             |    ≤        |     22          | low      |
-|            |               | severe    | >             |  10             |    ≤        |     16          | low      |
-|            |               | extreme   | >           | -9999              |     ≤       |  10             | low      |
-|            |               | moderate   | >           |  32             |    ≤        |   38.5            | high     |
-|            |               | severe     | >           |  38.5             |    ≤        |  45             | high     |
-|            |               | extreme    | >           |  45             |    ≤        |    9999           | high     |
-|            | NTx32         | moderate     | >           |      7         |   ≤         |     14          |          |
-|            |               | severe       | >          |     14          |   ≤         |     21          |          |
-|            |               | extreme       | >         |     21         |   ≤         |     9999          |          |
-|            | NTx35         | moderate       | >           |     7          |   ≤         |     14          |          |
-|            |               | severe         | >          |     14          |   ≤         |     21          |          |
-|            |               | extreme       | >          |      21         |   ≤         |     9999          |          |
-|            | NTx39         | moderate       | >           |      7         |   ≤         |    14           |          |
-|            |               | severe         | >          |      14         |   ≤         |    21           |          |
-|            |               | extreme        | >          |      21         |   ≤         |    9999           |          |
-|            | NTx40         | moderate       | >           |       7        |   ≤         |     14          |          |
-|            |               | severe         | >          |       14        |   ≤         |     21          |          |
-|            |               | extreme        | >          |       21        |   ≤         |     9999          |          |
-|            | NTx45         | moderate       | >          |       1        |    ≤        |     5          |          |
-|            |               | severe         | >          |       5        |    ≤        |     10          |          |
-|            |               | extreme        | >         |       10        |    ≤        |     9999          |          |
-| Sorghum    | PTOT          | moderate   | >           |     400          |    ≤        |     500          | low      |
-|            |               | severe     | >           |    300           |    ≤        |     400          | low      |
-|            |               | extreme    | >          |    -9999           |     ≤       |   300            | low      |
-|            |               | moderate    | >         |   1000            |    ≤        |    2000           | high     |
-|            |               | severe      | >         |   2000            |    ≤        |    3000           | high     |
-|            |               | extreme     | >         |   3000            |    ≤        |    9999           | high     |
-|            | TAVG          | moderate   | >             |      15         |      ≤      |    22           | low      |
-|            |               | severe     | >              |      8         |     ≤       |     15          | low      |
-|            |               | extreme    | >            |     -9999          |      ≤      |   8            | low      |
-|            |               | moderate   | >           |      35         |      ≤      |    37.5           | high     |
-|            |               | severe     | >           |      37.5         |     ≤       |  40             | high     |
-|            |               | extreme     | >           |     40          |     ≤       |    9999           | high     |
-|            | NTx35         | moderate       | >           |      7        |    ≤        |      14         |          |
-|            |               | severe         | >          |      14       |    ≤        |      21         |          |
-|            |               | extreme        | >          |      21       |    ≤        |      9999         |          |
-|            | NTx38         | moderate       | >         |       7        |   ≤         |    14           |          |
-|            |               | severe         | >         |       14        |   ≤         |    21          |          |
-|            |               | extreme        | >         |       21        |   ≤         |    9999           |          |
-|            | NTx40         | moderate       | >            |       1        |   ≤         |     5          |          |
-|            |               | severe         | >            |       5        |    ≤        |      10         |          |
-|            |               | extreme        | >           |       10        |    ≤        |      9999         |          |
-| Cassava    | PTOT          | moderate   | >          |      750         |    ≤        |    1000           | low      |
-|            |               | severe     | >           |     500          |    ≤        |    750           | low      |
-|            |               | extreme    | >          |     -9999          |    ≤        |  500             | low      |
-|            |               | moderate    | >          |    1500           |    ≤        |  3250             | high     |
-|            |               | severe      | >         |    3250           |   ≤         |  5000             | high     |
-|            |               | extreme     | >         |    5000           |   ≤         |  9999             | high     |
-|            | TAVG          | moderate   | >             |      15         |     ≤       |      20         | low      |
-|            |               | severe     | >             |      10         |     ≤       |      15         | low      |
-|            |               | extreme    | >           |      -9999         |     ≤       |   10            | low      |
-|            |               | moderate    | >             |    29           |    ≤        |    32           | high     |
-|            |               | severe      | >             |    32           |    ≤        |    35           | high     |
-|            |               | extreme     | >           |    35           |     ≤       |    9999           | high     |
-|            | NTx29         | moderate       | >          |      7         |   ≤         |     14          |          |
-|            |               | severe         | >        |      14         |   ≤         |     21          |          |
-|            |               | extreme        | >        |      21         |   ≤         |     9999          |          |
-|            | NTx32         | moderate       | >          |       7        |  ≤          |     14          |          |
-|            |               | severe         | >         |       14        |  ≤          |     21          |          |
-|            |               | extreme       | >          |       21        |   ≤          |     9999          |          |
-|            | NTx35         | moderate       | >           |       1        |   ≤         |     5          |          |
-|            |               | severe         | >           |       5        |   ≤         |     10          |          |
-|            |               | extreme        | >          |      10         |   ≤          |    9999           |          |
-|            | NTx40         | moderate       | >          |       7        |     ≤       |     14          |          |
-|            |               | severe        | >          |       14        |     ≤       |     21          |          |
-|            |               | extreme        | >         |       21        |     ≤       |    9999           |          |
-| Rice       | PTOT          | moderate   | >        |       1250        |    ≤        |    1500           | low      |
-|            |               | severe    | >         |       1000        |    ≤        |    1250           | low      |
-|            |               | extreme   | >         |       -9999        |    ≤        |   1000            | low      |
-|            |               | moderate    | >       |       2000        |    ≤        |   3000            | high     |
-|            |               | severe    | >         |       3000        |    ≤        |   4000            | high     |
-|            |               | extreme    | >        |       4000        |    ≤        |   9999            | high     |
-|            | TAVG          | moderate   | >             |       15        |      ≤      |     20          | low      |
-|            |               | severe     | >             |       10        |      ≤      |     15          | low      |
-|            |               | extreme    | >           |       -9999        |      ≤      |    10           | low      |
-|            |               | moderate    | >             |       30        |     ≤       |     33          | high     |
-|            |               | severe      | >             |      33         |     ≤       |     36          | high     |
-|            |               | extreme     | >           |      36         |     ≤       |     9999          | high     |
-|            | NTx30         | moderate       | >                  |       7        |   ≤         |    14           |          |
-|            |               | severe         | >                 |       14        |   ≤         |    21          |          |
-|            |               | extreme        | >                 |       21        |   ≤        |     9999          |          |
-|            | NTx35         | moderate      | >                    |       7        |     ≤       |   14            |          |
-|            |               | severe        | >                   |      14         |     ≤       |   21            |          |
-|            |               | extreme        | >                  |      21        |     ≤       |   9999            |          |
-|            | NTx36         | moderate       | >                  |       7        |    ≤        |     14          |          |
-|            |               | severe        | >                  |       14        |    ≤        |     21          |          |
-|            |               | extreme        | >                 |       21        |    ≤        |     9999         |          |
-|            | NTx40         | moderate      | >                  |        7       |     ≤       |     14          |          |
-|            |               | severe       | >                  |        14       |     ≤       |     21          |          |
-|            |               | extreme        | >                |        21       |     ≤       |     9999          |          |
-| Yams      | PTOT           | moderate   | >          |      900         |    ≤        |    1000           | low      |
-|            |               | severe     | >           |      800         |    ≤        |    900           | low      |
-|            |               | extreme    | >          |     -9999          |    ≤        |   800            | low      |
-|            |               | moderate    | >         |    1500           |   ≤         |   2250            | high     |
-|            |               | severe     | >          |    2250           |    ≤        |   3000            | high     |
-|            |               | extreme     | >         |    3000           |    ≤        |   9999            | high     |
-|            | TAVG          | moderate   | >             |     20          |    ≤        |      25         | low      |
-|            |               | severe     | >             |     15          |    ≤        |      20         | low      |
-|            |               | extreme    | >           |     -9999          |    ≤        |    15           | low      |
-|            |               | moderate   | >              |     32          |    ≤        |     35          | high     |
-|            |               | severe      | >             |     35          |     ≤       |     38          | high     |
-|            |               | extreme     | >           |     38          |     ≤       |     9999          | high     |
-|            | NTx32         | moderate       | >                 |     7          |   ≤         |      14         |          |
-|            |               | severe         | >                |     14          |   ≤         |      21         |          |
-|            |               | extreme        | >                |      21         |   ≤         |      9999         |          |
-|            | NTx35         | moderate       | >                   |     7         |    ≤         |     14          |          |
-|            |               | severe        | >                   |     14          |    ≤        |      21         |          |
-|            |               | extreme       | >                   |     21          |    ≤        |      9999         |          |
-|            | NTx38         | moderate       | >                 |      1         |    ≤        |     5          |          |
-|            |               | severe         | >                 |     5          |    ≤        |     10          |          |
-|            |               | extreme        | >                |     10          |    ≤        |     9999          |          |
-|            | NTx40         | moderate       | >                  |      1         |     ≤       |     5          |          |
-|            |               | severe         | >                  |      5         |     ≤       |     15          |          |
-|            |               | extreme        | >                 |      10         |     ≤        |    9999           |          |
-|Sweet potato| PTOT          | moderate   | >           |      550         |     ≤       |      750         | low     |
-|            |               | severe     | >           |      350         |     ≤       |      550         | low     |
-|            |               | extreme    | >          |     -9999          |      ≤      |    350           | low     |
-|            |               | moderate    | >         |     2000          |     ≤       |    3500           | high    |
-|            |               | severe      | >         |     3500          |     ≤       |    5000           | high    |
-|            |               | extreme     | >         |     5000          |     ≤       |    9999           | high    |
-|            | TAVG          | moderate  | >              |      14         |    ≤        |      18         | low      |
-|            |               | severe     | >             |      10         |    ≤        |      14         | low      |
-|            |               | extreme    | >           |      -9999         |    ≤        |   10            | low      |
-|            |               | moderate   | >             |       28        |     ≤       |      33         | high     |
-|            |               | severe     | >             |       33        |    ≤        |      38         | high     |
-|            |               | extreme     | >          |       38        |     ≤       |      9999         | high     |
-|            | NTx28         | moderate       | >                  |       7        |   ≤          |     14          |          |
-|            |               | severe         | >                 |       14        |   ≤         |      21         |          |
-|            |               | extreme        | >                 |       21        |   ≤         |      9999         |          |
-|            | NTx33         | moderate       | >                    |      7         |    ≤        |     14           |          |
-|            |               | severe         | >                   |      14         |    ≤        |     21           |          |
-|            |               | extreme        | >                   |      21         |    ≤        |     9999          |          |
-|            | NTx35         | moderate       | >                  |        7       |    ≤        |     14          |          |
-|            |               | severe         | >                 |       14        |    ≤        |     21          |          |
-|            |               | extreme        | >                 |       21        |    ≤        |     9999          |          |
-|            | NTx38         | moderate       | >                 |        1       |     ≤       |     5          |          |
-|            |               | severe         | >                 |        5       |     ≤       |     10          |          |
-|            |               | extreme        | >                |        10       |     ≤       |     9999          |          |
-|            | NTx40         | moderate       | >                   |     1          |    ≤        |      5         |          |
-|            |               | severe         | >                   |     5          |    ≤        |      10         |          |
-|            |               | extreme        | >                  |     10          |    ≤       |       9999        |          |
-|Wheat       | PTOT          | moderate   | >           |       525        |    ≤        |    750           | low      |
-|            |               | severe     | >           |       300        |     ≤       |    525           | low      |
-|            |               | extreme    | >          |       -9999        |     ≤       |   300            | low      |
-|            |               | moderate   | >           |      900         |    ≤        |   1250            | high     |
-|            |               | severe      | >         |      1250         |    ≤        |  1600             | high     |
-|            |               | extreme     | >         |      1600         |     ≤       |  9999             | high     |
-|            | TAVG          | moderate  | >              |      10         |     ≤       |     15          | low      |
-|            |               | severe     | >              |       5        |     ≤       |      10         | low      |
-|            |               | extreme    | >            |      -9999         |     ≤       |   5            | low      |
-|            |               | moderate    | >             |      23         |    ≤        |   25            | high     |
-|            |               | severe      | >             |     25          |     ≤       |  27             | high     |
-|            |               | extreme     | >           |     27          |      ≤      |  9999             | high     |
-|            | NTx23         | moderate       | >                  |      7         |     ≤       |      14         |          |
-|            |               | severe         | >                 |      14         |     ≤       |       21        |          |
-|            |               | extreme        | >                 |      21         |     ≤      |        9999       |          |
-|            | NTx25         | moderate      | >                    |      7         |     ≤       |      14         |          |
-|            |               | severe        | >                   |      14         |     ≤       |      21         |          |
-|            |               | extreme        | >                  |      21        |     ≤        |     9999          |          |
-|            | NTx27         | moderate       | >                  |       1        |     ≤       |     5          |          |
-|            |               | severe         | >                  |       5        |     ≤       |     10          |          |
-|            |               | extreme        | >                 |       10        |     ≤       |     9999          |          |
-|            | NTx35         | moderate       | >                  |       7        |     ≤       |    14           |          |
-|            |               | severe         | >                 |       14        |     ≤       |    21           |          |
-|            |               | extreme        | >                 |       21        |     ≤       |    9999           |          |
-|            | NTx40         | moderate       | >                  |      1         |      ≤      |     5          |          |
-|            |               | severe        | >                   |     5          |      ≤      |     10          |          |
-|            |               | extreme       | >                  |     10          |      ≤      |     9999          |          |
-|Cowpea       | PTOT         | moderate   | >           |     400          |    ≤        |    500           | low      |
-|            |               | severe     | >           |     300          |    ≤        |    400           | low      |
-|            |               | extreme   | >           |     -9999          |    ≤        |   300            | low      |
-|            |               | moderate    | >         |     1500          |    ≤        |  2800             | high     |
-|            |               | severe     | >          |     2800          |    ≤        |  4100             | high     |
-|            |               | extreme     | >         |     4100          |    ≤        |  9999             | high     |
-|            | TAVG          | moderate   | >             |    20           |     ≤       |     25          | low      |
-|            |               | severe    | >              |    15           |     ≤       |     20          | low      |
-|            |               | extreme    | >           |    -9999           |     ≤       |   15            | low      |
-|            |               | moderate    | >           |   35            |     ≤       |    37.5           | high     |
-|            |               | severe      | >           |   37.5            |     ≤       |   40            | high     |
-|            |               | extreme     | >           |   40            |     ≤       |    9999           | high     |
-|            | NTx35         | moderate      | >                    |       7        |    ≤        |       14        |          |
-|            |               | severe         | >                  |       14        |    ≤        |       21        |          |
-|            |               | extreme       | >                   |       21        |    ≤        |       999        |          |
-|            | NTx38         | moderate       | >                  |       7        |    ≤        |     14          |          |
-|            |               | severe         | >                  |       14        |    ≤        |     21          |          |
-|            |               | extreme        | >                 |       21        |    ≤        |     9999          |          |
-|            | NTx40         | moderate       | >                   |      1         |    ≤        |    5           |          |
-|            |               | severe         | >                   |      5         |    ≤        |    10          |          |
-|            |               | extreme        | >                  |      10         |    ≤        |    9999         |          |
-|Pigeon peas | PTOT          | moderate   | >           |       500        |     ≤       |      600         | low      |
-|            |               | severe     | >           |       400        |    ≤        |      500         | low      |
-|            |               | extreme    | >          |       -9999        |     ≤       |    400           | low      |
-|            |               | moderate    | >         |      1500         |     ≤       |    2750           | high     |
-|            |               | severe      | >         |      2750         |     ≤       |    4000           | high     |
-|            |               | extreme     | >         |      4000         |     ≤       |    9999           | high     |
-|            | TAVG          | moderate  | >              |     14          |      ≤      |      18         | low      |
-|            |               | severe     | >             |     10          |      ≤      |      14         | low      |
-|            |               | extreme    | >           |    -9999           |      ≤      |   10            | low      |
-|            |               | moderate    | >           |     38          |     ≤       |     41.5          | high     |
-|            |               | severe     | >            |     41.5          |     ≤       |   45            | high     |
-|            |               | extreme     | >           |     45          |     ≤       |     9999          | high     |
-|            | NTx38         | moderate       | >                    |      7         |    ≤        |      14         |          |
-|            |               | severe         | >                   |      14         |    ≤        |      21         |          |
-|            |               | extreme        | >                   |      21         |    ≤        |      9999         |          |
-|            | NTx40         | moderate       | >                    |      1         |    ≤        |       5        |          |
-|            |               | severe         | >                    |      5         |    ≤       |        10       |          |
-|            |               | extreme        | >                    |      10         |    ≤        |       9999        |          |
-|            | NTx42         | moderate       | >                    |      7         |      ≤      |      14         |          |
-|            |               | severe         | >                   |      14         |      ≤      |      21         |          |
-|            |               | extreme       | >                    |      21         |      ≤      |      9999         |          |
-|            | NTx45         | moderate       | >                   |      1         |     ≤       |     5          |          |
-|            |               | severe         | >                   |      5         |     ≤       |     10          |          |
-|            |               | extreme        | >                   |      10         |     ≤       |     9999          |          |
-|Sesame seeds| PTOT          | moderate   | >           |      400         |    ≤        |      500         | low      |
-|            |               | severe     | >           |      300         |    ≤        |      400         | low      |
-|            |               | extreme    | >          |      -9999         |    ≤        |    300           | low      |
-|            |               | moderate    | >         |     1000          |   ≤         |    1250           | high     |
-|            |               | severe      | >         |     1250          |    ≤        |    1500           | high     |
-|            |               | extreme     | >         |    1500           |    ≤        |    9999           | high     |
-|            | TAVG          | moderate   | >             |     15          |     ≤       |     20          | low      |
-|            |               | severe    | >              |    10           |     ≤       |     15          | low      |
-|            |               | extreme    | >           |    -9999           |     ≤       |   10            | low      |
-|            |               | moderate    | >             |     30          |     ≤       |     35          | high     |
-|            |               | severe      | >             |     35          |     ≤       |     40          | high     |
-|            |               | extreme    | >            |     40          |     ≤       |     9999          | high     |
-|            | NTx30         | moderate       | >                 |       7        |     ≤       |      14         |          |
-|            |               | severe         | >                 |       14        |     ≤       |      21         |          |
-|            |               | extreme        | >                 |       21        |     ≤       |      9999         |          |
-|            | NTx35         | moderate       | >                    |      7         |     ≤       |      14         |          |
-|            |               | severe        | >                    |      14         |     ≤       |      21         |          |
-|            |               | extreme        | >                   |      21         |     ≤       |      9999         |          |
-|            | NTx40         | moderate       | >                 |       1        |     ≤       |       5        |          |
-|            |               | severe         | >                 |       5        |     ≤       |       10        |          |
-|            |               | extreme        | >                 |       10        |     ≤       |       9999        |          |
-| Generic    | NDWL0         | moderate      |  >               |        2       |     ≤       |      5         |          |
-|            |               | severe        |  >               |        5       |     ≤       |      8         |          |
-|            |               | extreme       |  >               |        8       |     ≤       |      9999         |          |
-| Generic    | NDWS          | moderate       | >              |        15       |    ≤        |      20         |          |
-|            |               | severe         | >              |         20      |    ≤        |      25         |          |
-|            |               | extreme        | >              |         25      |    ≤        |      9999         |          |
-| Generic    | TAI           | moderate       | >              |         40      |    ≤        |    60           |          |
-|            |               | severe         | >              |         60      |    ≤        |    80           |          |
-|            |               | extreme        | >              |         80      |    ≤        |    9999           |          |
-| Generic    | THI_max       | moderate       | >              |         72      |    ≤        |    78           |          |
-|            |               | severe         | >              |         78      |    ≤        |    89           |          |
-|            |               | extreme        | >              |         89      |    ≤        |    9999           |          |
-| Generic    | THI_mean       | moderate      | >              |         72      |    ≤        |    78           |          |
-|            |               | severe         | >              |         78      |    ≤        |    89           |          |
-|            |               | extreme        | >              |         89      |   ≤         |   9999            |          |
-| Generic    | NDD           | moderate       | >              |         15      |   ≤         |   20            |          |
-|            |               | severe         | >              |         20      |   ≤         |   25            |          |
-|            |               | extreme        | >              |         25      |   ≤         |   9999            |          |
-|            |               |                      |                          |               |            |               |          |
-| **Livestock** | **Variable**  | **Stress Category**     | **Direction1**    | **Threshold_low**  | **Direction2** | **Threshold_high** | **Boundary** |
-|Cattle-tropical| PTOT          | moderate   | >           |     400          |    ≤        |     500          | low      |
-|               |               | severe     | >           |     300          |    ≤        |     400          | low      |
-|               |               | extreme    | >          |     -9999          |    ≤        |    300           | low      |
-|               |               | moderate    | >         |    1200           |   ≤         |    1600           | high     |
-|               |               | severe      | >         |    1600           |   ≤         |    1800           | high     |
-|               |               | extreme     | >         |    1800           |   ≤         |    9999           | high     |
-|               | NDWL0       | moderate       |  >        |      2         |     ≤       |     5          |          |
-|               |             | severe         |  >        |      5         |     ≤       |     8          |          |
-|               |             | extreme        |  >        |      8         |     ≤       |     9999          |          |
-|               | NDWS        | moderate       |  >       |      15         |     ≤       |     20          |          |
-|               |             | severe         |  >       |      20         |     ≤       |     25          |          |
-|               |             | extreme        |  >       |      25         |     ≤       |     9999          |          |
-|            | TAI           | moderate       | >                  |     40          |   ≤         |     60          |          |
-|            |               | severe         | >                  |     60          |   ≤         |     80          |          |
-|            |               | extreme        | >                  |     80          |   ≤         |     9999          |          |
-|            | THI_mean      | moderate       | >                  |     74          |   ≤         |     82          |          |
-|            |               | severe         | >                  |     82          |   ≤         |     94          |          |
-|            |               | extreme        | >                  |     94          |   ≤         |     9999         |          |
-|            | THI_max       | moderate       | >                  |     74          |   ≤         |     82         |          |
-|            |               | severe         | >                  |     82          |   ≤         |     94         |          |
-|            |               | extreme        | >                  |     94          |   ≤         |     9999         |          |
-|Cattle-highland| PTOT          | moderate   | >           |     400          |    ≤        |     500          | low      |
-|               |               | severe     | >           |     300          |    ≤        |     400          | low      |
-|               |               | extreme    | >          |     -9999          |    ≤        |   300            | low      |
-|               |               | moderate    | >         |   1200            |   ≤         |   1600            | high     |
-|               |               | severe      | >         |   1600            |   ≤         |   1800            | high     |
-|               |               | extreme     | >         |   1800            |   ≤         |   9999            | high     |
-|               | NDWL0       | moderate       |  >          |      2         |   ≤         |      5         |          |
-|               |             | severe         |  >          |      5         |   ≤         |      8         |          |
-|               |             | extreme        |  >          |      8         |   ≤         |      9999         |          |
-|               | NDWS        | moderate       |  >         |      15         |   ≤         |      20         |          |
-|               |             | severe         |  >         |      20         |   ≤         |      25         |          |
-|               |             | extreme        |  >         |      25         |   ≤         |      9999         |          |
-|            | TAI         | moderate         | >                  |      40         |    ≤        |      60         |          |
-|            |               | severe         | >                  |      60         |    ≤        |      80         |          |
-|            |               | extreme        | >                  |      80         |    ≤        |      9999         |          |
-|            | THI_mean      | moderate       | >                  |      72         |    ≤        |      79        |          |
-|            |               | severe         | >                  |      79         |    ≤        |      89         |          |
-|            |               | extreme        | >                  |      89         |    ≤        |      9999         |          |
-|            | THI_max       | moderate       | >                  |      72         |    ≤        |      79         |          |
-|            |               | severe         | >                  |      79         |    ≤        |      89         |          |
-|            |               | extreme        | >                  |      89         |    ≤        |      9999         |          |
-|Goats-tropical| PTOT           | moderate   | >            |      400         |     ≤       |     500          | low      |
-|               |               | severe     | >           |      300         |     ≤       |     400          | low      |
-|               |               | extreme    | >          |      -9999         |     ≤       |   300            | low      |
-|               |               | moderate    | >         |      1200         |    ≤        |   1600            | high     |
-|               |               | severe      | >         |      1600         |    ≤        |   1800            | high     |
-|               |               | extreme     | >         |      1800         |    ≤        |   9999            | high     |
-|               | NDWL0       | moderate       |  >          |       2        |    ≤        |     5          |          |
-|               |             | severe         |  >          |       5        |    ≤        |     8          |          |
-|               |             | extreme        |  >          |       8        |    ≤        |     9999          |          |
-|               | NDWS        | moderate       |  >         |       15        |    ≤        |     20          |          |
-|               |             | severe         |  >         |       20        |    ≤        |     25          |          |
-|               |             | extreme        |  >         |       25        |    ≤        |     9999          |          |
-|            | TAI           | moderate       | >                  |     40          |     ≤       |     60          |          |
-|            |               | severe         | >                  |     60          |     ≤       |     80          |          |
-|            |               | extreme        | >                  |     80          |     ≤       |     9999          |          |
-|            | THI_mean      | moderate       | >                  |     74          |     ≤       |     82          |          |
-|            |               | severe         | >                  |     82          |     ≤       |     94          |          |
-|            |               | extreme        | >                  |     94          |     ≤       |     9999          |          |
-|            | THI_max       | moderate       | >                  |     74          |     ≤       |     82          |          |
-|            |               | severe         | >                  |     82          |     ≤       |     94          |          |
-|            |               | extreme        | >                  |     94          |     ≤       |     9999          |          |
-|Goats-highland| PTOT           | moderate   | >            |     400          |     ≤       |      500         | low      |
-|               |               | severe    | >            |     300          |     ≤       |      400         | low      |
-|               |               | extreme    | >          |     -9999          |     ≤       |    300           | low      |
-|               |               | moderate  | >           |    1200           |    ≤        |    1600           | high     |
-|               |               | severe      | >         |    1600           |    ≤        |    1800           | high     |
-|               |               | extreme     | >         |    1800           |    ≤        |    9999           | high     |
-|               | NDWL0       | moderate       |  >          |      2         |    ≤        |    5           |          |
-|               |             | severe         |  >          |      5         |    ≤        |    8           |          |
-|               |             | extreme        |  >          |      8         |    ≤        |    9999           |          |
-|               | NDWS        | moderate       |  >         |      15         |    ≤        |    20           |          |
-|               |             | severe         |  >         |      20         |    ≤        |    25           |          |
-|               |             | extreme        |  >         |      25         |    ≤        |    9999           |          |
-|            | TAI           | moderate       | >                  |       40        |    ≤        |      60         |          |
-|            |               | severe         | >                  |       60        |    ≤        |      80         |          |
-|            |               | extreme        | >                  |       80        |    ≤        |      9999         |          |
-|            | THI_mean      | moderate       | >                  |       72        |    ≤        |      79         |          |
-|            |               | severe         | >                  |       79        |    ≤        |      89         |          |
-|            |               | extreme        | >                  |       89        |    ≤        |      9999         |          |
-|            | THI_max       | moderate       | >                  |       72        |    ≤        |      79         |          |
-|            |               | severe         | >                  |       79        |    ≤        |      89         |          |
-|            |               | extreme        | >                  |       89        |    ≤        |      9999         |          |
-|Sheep-tropical| PTOT           | moderate   | >            |       400        |    ≤        |     500          | low      |
-|               |               | severe     | >           |       300        |    ≤        |     400          | low      |
-|               |               | extreme    | >          |       -9999        |    ≤        |   300            | low      |
-|               |               | moderate    | >         |      1200         |   ≤        |    1600           | high     |
-|               |               | severe      | >         |      1600         |   ≤         |   1800            | high     |
-|               |               | extreme     | >         |      1800         |   ≤         |   9999            | high     |
-|               | NDWL0       | moderate       |  >           |       2        |     ≤       |       5        |          |
-|               |             | severe         |  >           |       5        |     ≤       |       8        |          |
-|               |             | extreme        |  >           |       8        |     ≤       |       9999        |          |
-|               | NDWS        | moderate       |  >          |       15        |     ≤       |       20        |          |
-|               |             | severe         |  >          |       20        |     ≤       |       25        |          |
-|               |             | extreme        |  >          |       25        |     ≤       |       9999        |          |
-|            | TAI           | moderate       | >                    |      40         |    ≤        |     60          |          |
-|            |               | severe         | >                    |      60         |    ≤        |     80          |          |
-|            |               | extreme        | >                    |      80         |    ≤        |     9999          |          |
-|            | THI_mean      | moderate       | >                    |      74         |    ≤        |     81          |          |
-|            |               | severe         | >                    |      81         |    ≤        |     93          |          |
-|            |               | extreme        | >                    |      93         |    ≤        |     9999        |          |
-|            | THI_max       | moderate       | >                    |      74         |    ≤        |     81          |          |
-|            |               | severe         | >                    |      81         |    ≤        |     93          |          |
-|            |               | extreme        | >                    |      93         |    ≤        |     9999          |          |
-|Sheep-highland| PTOT           | moderate   | >            |      400         |    ≤        |    500           | low      |
-|               |               | severe     | >           |      300         |     ≤       |    400           | low      |
-|               |               | extreme    | >          |      -9999         |     ≤       |   300            | low      |
-|               |               | moderate    | >         |     1200          |   ≤         |   1600            | high     |
-|               |               | severe      | >         |     1600          |    ≤        |   1800            | high     |
-|               |               | extreme     | >         |     1800          |    ≤        |   9999            | high     |
-|               | NDWL0       | moderate       |  >          |     2          |      ≤      |      5         |          |
-|               |             | severe         |  >          |     5          |      ≤      |      8         |          |
-|               |             | extreme        |  >          |     8          |      ≤      |      9999         |          |
-|               | NDWS        | moderate       |  >         |     15          |      ≤      |      20         |          |
-|               |             | severe         |  >         |     20          |      ≤      |      25         |          |
-|               |             | extreme        |  >         |     25          |      ≤      |      9999         |          |
-|            | TAI           | moderate       | >                  |      40         |   ≤         |      60         |          |
-|            |               | severe         | >                  |      60         |   ≤         |      80         |          |
-|            |               | extreme        | >                  |      80         |   ≤         |      9999         |          |
-|            | THI_mean      | moderate       | >                  |      72         |   ≤         |      78         |          |
-|            |               | severe         | >                  |      78         |   ≤         |      86         |          |
-|            |               | extreme        | >                  |      86         |   ≤         |      9999         |          |
-|            | THI_max       | moderate       | >                  |      72         |   ≤         |      78         |          |
-|            |               | severe         | >                  |      78         |   ≤         |      86         |          |
-|            |               | extreme        | >                  |      86         |   ≤         |      9999         |          |
-|Pigs-tropical| PTOT            | moderate   | >             |      400         |    ≤        |     500          | low      |
-|               |               | severe     | >           |      300         |    ≤        |     400          | low      |
-|               |               | extreme    | >          |      -9999         |    ≤        |   300            | low      |
-|               |               | moderate    | >         |     1200          |    ≤        |    1600           | high     |
-|               |               | severe      | >         |     1600          |    ≤        |    1800           | high     |
-|               |               | extreme     | >         |     1800          |    ≤        |    9999           | high     |
-|               | NDWL0         | moderate       |  >           |      2         |     ≤       |     5          |          |
-|                 |             | severe         |  >           |      5         |     ≤       |     8          |          |
-|                 |             | extreme        |  >           |      8         |     ≤       |     9999          |          |
-|               | NDWS        | moderate       |  >         |         15      |     ≤       |       20        |          |
-|               |             | severe         |  >         |         20      |     ≤       |       25        |          |
-|               |             | extreme        |  >         |         25      |     ≤       |       9999        |          |
-|            | TAI           | moderate       | >                  |     40          |   ≤         |       60        |          |
-|            |               | severe         | >                  |     60          |   ≤         |       80        |          |
-|            |               | extreme        | >                  |     80          |   ≤         |       9999       |          |
-|            | THI_mean      | moderate       | >                  |     75          |   ≤         |       79        |          |
-|            |               | severe         | >                  |     79          |   ≤         |       92        |          |
-|            |               | extreme        | >                  |     92          |   ≤         |       9999        |          |
-|            | THI_max       | moderate       | >                  |     75          |   ≤         |       79        |          |
-|            |               | severe         | >                  |     79          |   ≤         |       92        |          |
-|            |               | extreme        | >                  |     92          |   ≤         |       9999        |          |
-|Pigs-highland| PTOT            | moderate   | >             |     400          |   ≤         |     500          | low      |
-|               |               | severe     | >           |     300          |   ≤         |     400          | low      |
-|               |               | extreme    | >          |     -9999          |   ≤         |   300            | low      |
-|               |               | moderate    | >         |    1200           |   ≤         |   1600            | high     |
-|               |               | severe      | >         |    1600           |   ≤         |   1800            | high     |
-|               |               | extreme     | >         |    1800           |   ≤         |   9999            | high     |
-|               | NDWL0         | moderate       |  >           |       2        |    ≤        |       5        |          |
-|                 |             | severe         |  >           |       5        |    ≤        |       8        |          |
-|                 |             | extreme        |  >           |       8        |    ≤        |       9999        |          |
-|            | TAI           | moderate       | >                  |       40        |   ≤         |    60           |          |
-|            |               | severe         | >                 |       60        |   ≤         |    80           |          |
-|            |               | extreme        | >                 |       80        |   ≤         |    9999           |          |
-|            | THI_mean      | moderate       | >                 |       75        |   ≤         |    79           |          |
-|            |               | severe         | >                  |       79        |   ≤         |    89           |          |
-|            |               | extreme        | >                  |       89        |   ≤         |    9999           |          |
-|            | THI_max       | moderate       | >                  |       75        |   ≤         |    79           |          |
-|            |               | severe         | >                  |       79        |   ≤         |    89           |          |
-|            |               | extreme        | >                  |       89        |   ≤         |    9999           |          |
-|Poultry-tropical| PTOT         | moderate   | >          |     400          |      ≤      |      500         | low      |
-|               |               | severe     | >           |     300          |      ≤      |      400         | low      |
-|               |               | extreme    | >          |     -9999          |      ≤      |    300           | low      |
-|               |               | moderate    | >         |    1200           |     ≤       |    1600           | high     |
-|               |               | severe      | >         |    1600           |     ≤       |    1800           | high     |
-|               |               | extreme     | >         |    1800           |    ≤        |     9999          | high     |
-|               | NDWL0       | moderate       |  >          |        2       |    ≤        |     5          |          |
-|               |             | severe         |  >         |        5       |    ≤        |     8          |          |
-|               |             | extreme        |  >          |        8       |    ≤        |     9999          |          |
-|               | NDWS        | moderate       |  >         |        15       |    ≤        |     20          |          |
-|               |             | severe         |  >         |        20       |    ≤        |     25          |          |
-|               |             | extreme        |  >         |        25       |    ≤        |     9999          |          |
-|            | TAI           | moderate       | >                  |      40         |    ≤        |      60         |          |
-|            |               | severe         | >                  |      60         |    ≤        |      80         |          |
-|            |               | extreme        | >                  |      80         |    ≤        |      9999         |          |
-|            | THI_mean      | moderate       | >                  |      74         |    ≤        |      79         |          |
-|            |               | severe         | >                  |      79         |    ≤        |      92         |          |
-|            |               | extreme        | >                  |      92         |    ≤        |      9999         |          |
-|            | THI_max      | moderate       | >                   |      74         |    ≤        |      79         |          |
-|            |               | severe         | >                  |      79         |    ≤        |      92         |          |
-|            |               | extreme        | >                  |      92         |    ≤        |      9999         |          |
-|Poultry-highland| PTOT         | moderate   | >          |      400         |     ≤       |      500         | low      |
-|               |               | severe     | >           |      300         |     ≤       |      400         | low      |
-|               |               | extreme    | >          |     -9999          |     ≤       |    300           | low      |
-|               |               | moderate    | >         |    1200           |    ≤        |    1600           | high     |
-|               |               | severe      | >         |   1600            |    ≤        |    1800           | high     |
-|               |               | extreme     | >         |   1800            |    ≤        |    9999           | high     |
-|               | NDWL0       | moderate       |  >          |        2       |     ≤       |      5         |          |
-|               |             | severe         |  >          |        5       |     ≤       |      8         |          |
-|               |             | extreme        |  >          |        8       |     ≤       |      9999         |          |
-|               | NDWS        | moderate       |  >         |        15       |     ≤       |      20         |          |
-|               |             | severe         |  >         |        20       |     ≤       |      25         |          |
-|               |             | extreme        |  >         |        25       |     ≤       |      9999         |          |
-|            | TAI           | moderate       | >                  |     40          |     ≤       |      60         |          |
-|            |               | severe         | >                  |     60          |     ≤       |      80         |          |
-|            |               | extreme        | >                  |     80          |     ≤       |      9999         |          |
-|            | THI_mean      | moderate       | >                  |     71          |     ≤       |      76         |          |
-|            |               | severe         | >                  |     76          |     ≤       |      79         |          |
-|            |               | extreme        | >                  |     79          |     ≤       |      9999         |          |
-|            | THI_max       | moderate       | >                  |     71          |     ≤       |      76         |          |
-|            |               | severe         | >                  |     76          |     ≤       |      79         |          |
-|            |               | extreme        | >                  |     79          |     ≤       |      9999         |          |
+| Crop       | Scientific names | Variable      | Stress Category       | Direction1         | Threshold_low  | Direction2 | Threshold_high | Boundary |
+|------------|---------------|----------------------|---------------------|----------------|------------|----------------|----------|----------|
+|    Beans   | Phaseolus vulgaris  | PTOT        | moderate             | >           |    400           |   ≤         |   500            | low         |
+|            |              | | severe               | >           |    300           |   ≤         |   400            | low         |
+|            |              | | extreme              | >           |    -9999           |   ≤         | 300            | low         |
+|            |             |  | moderate             | >           |    2000           |   ≤         |  3150           | high        |
+|            |              | | severe               | >           |    3150           |   ≤         |  4300           | high        |
+|            |              | | extreme              | >           |    4300           |   ≤         |  9999             | high        |
+|            |  | TAVG          | moderate             | >           |    11.5           |   ≤         |  16             | low         |
+|            |              | | severe               | >           |    7           |   ≤         |   11.5            | low         |
+|            |              | | extreme              | >            |    -9999           |   ≤          |    7           | low         |
+|            |             |  | moderate             | >           |    25           |   ≤         |   28.5            | high        |
+|            |             |  | severe               | >           |    28.5           |   ≤         |  32             | high        |
+|            |             |  | extreme              | >           |    32           |   ≤         |    9999           | high        |
+|            |  | NTx25         | moderate             | >          |     7          |   ≤         |     14          |          |
+|            |              | | severe               | >          |     14          |   ≤         |     21          |          |
+|            |              | | extreme              | >          |     21          |    ≤        |   9999         |          |
+|            |  | NTx29         | moderate             | >          |    7           |   ≤         |   14            |          |
+|            |              | | severe               | >          |   14            |   ≤         |   21            |          |
+|            |             |  | extreme              | >          |   21            |   ≤         |   9999           |          |
+|            |  | NTx32         | moderate             | >          |     1          |   ≤         |   5           |          |
+|            |             |  | severe               | >          |     5          |   ≤         |   10          |          |
+|            |             |  | extreme              | >          |      10         |   ≤         |   9999         |          |
+|            |  | NTx35         | moderate             | >          |     7          |   ≤         |   14          |          |
+|            |             |  | severe               | >          |     14          |   ≤         |   21            |          |
+|            |             |  | extreme              | >          |      21         |   ≤         |   9999           |          |
+|            |  | NTx40         | moderate             | >          |      7         |   ≤         |  14             |          |
+|            |             |  | severe               | >          |      14         |   ≤         |  21             |          |
+|            |             |  | extreme              | >          |      21         |   ≤         |  9999             |          |
+| Maize      |Zea mais  |PTOT          | moderate  | >           |     500          |    ≤        |    600           | low      |
+|            |             |  | severe    | >           |     400          |     ≤       |    500           | low      |
+|            |             |  | extreme   | >          |    -9999           |     ≤       |  400             | low      |
+|            |             |  | moderate   | >         |   1200            |    ≤        |  1500             | high     |
+|            |             |  | severe     | >         |   1500            |    ≤        |  1800             | high     |
+|            |             |  | extreme    | >         |   1800            |     ≤       |  9999             | high     |
+|            |  |TAVG          | moderate  | >             |    16           |      ≤      |     18          | low      |
+|            |             |  | severe    | >             |    14           |      ≤      |     16          | low      |
+|            |             |  | extreme   | >           |    -9999           |      ≤      |  14             | low      |
+|            |             |  | moderate   | >             |   32            |     ≤       |    36           | high     |
+|            |             |  | severe     | >             |   36            |     ≤       |    40           | high     |
+|            |              | | extreme    | >           |   40            |     ≤       |    9999           | high     |
+|            |  |NTx33         | moderate      | >           |       7        |   ≤         |    14         |          |
+|            |             |  | severe        | >          |       14        |   ≤         |    21         |          |
+|            |             |  | extreme       | >          |       21        |   ≤         |    9999        |          |
+|            |  |NTx35         | moderate      | >             |     7          |    ≤        |   14          |          |
+|            |             |  | severe        | >            |     14          |    ≤        |   21          |          |
+|            |             |  | extreme       | >            |     21          |    ≤        |   9999         |          |
+|            | | NTx40         | moderate      | >           |       7        |    ≤        |    14         |          |
+|            |              | | severe        | >          |       14        |    ≤        |    21         |          |
+|            |              | | extreme       | >          |       21        |    ≤        |    9999        |          |
+|            |  |NTx47         | moderate      | >           |        1       |    ≤        |    5           |          |
+|            |              | | severe        | >           |        5       |    ≤        |   10            |          |
+|            |              | | extreme       | >          |        10       |    ≤        |   9999            |          |
+| Pearl- millet | Pennisetum Americanum | PTOT       | moderate  | >           |      300         |    ≤        |      400         | low      |
+|            |             |  | severe    | >           |      200         |     ≤       |      300         | low      |
+|            |             |  | extreme  | >          |      -9999         |     ≤       |     200          | low      |
+|            |             |  | moderate   | >          |     900          |   ≤         |     1300          | high     |
+|            |            |  | severe     | >         |     1300          |   ≤         |    1700           | high     |
+|            |             |  | extreme    | >         |     1700          |   ≤         |    9999           | high    |
+|            |  |TAVG          | moderate  | >           |     18.5          |     ≤       |     25          | low      |
+|            |             |  | severe    | >           |     12          |    ≤        |      18.5         | low      |
+|            |             |  | extreme  | >           |      -9999         |     ≤       |    12           | low      |
+|            |             |  | moderate  | >           |     35          |    ≤        |      37.5         | high     |
+|            |             |  | severe    | >           |     37.5          |     ≤       |    40           | high     |
+|            |             |  | extreme    | >           |    40           |    ≤        |     9999          | high     |
+|            |  |NTx35         | moderate      | >           |       7        |   ≤        |     14          |          |
+|            |             |  | severe        | >          |       14        |   ≤         |   21            |          |
+|            |             |  | extreme       | >          |       21        |   ≤         |    9999           |          |
+|            |  | NTx38         | moderate      | >           |       7        |   ≤         |    14           |          |
+|            |             |  | severe        | >          |      14         |   ≤         |    21           |          |
+|            |             |  | extreme       | >          |      21         |   ≤         |    9999           |          |
+|            |  |NTx40         | moderate      | >            |       1        |  ≤          |   5            |          |
+|            |             |  | severe        | >            |       5        |  ≤          |   10            |          |
+|            |             |  | extreme       | >           |       10        |  ≤          |   9999            |          |
+| Groundnuts | Arachis hypogaea | PTOT          | moderate  | >           |   500            |    ≤        |    600           | low      |
+|            |             | | severe    | >           |   400            |    ≤        |    500           | low      |
+|            |             |  | extreme   | >          |   -9999            |    ≤        |  400             | low      |
+|            |             |  | moderate   | >         |  1500             |    ≤        |  2750             | high     |
+|            |             |  | severe     | >         |  2750             |   ≤         | 4000              | high     |
+|            |             |  | extreme    | >         |  4000             |   ≤         |  9999             | high     |
+|            |  | TAVG          | moderate  | >             |  16             |    ≤        |     22          | low      |
+|            |             |  | severe    | >             |  10             |    ≤        |     16          | low      |
+|            |             |  | extreme   | >           | -9999              |     ≤       |  10             | low      |
+|            |              | | moderate   | >           |  32             |    ≤        |   38.5            | high     |
+|            |             |  | severe     | >           |  38.5             |    ≤        |  45             | high     |
+|            |             |  | extreme    | >           |  45             |    ≤        |    9999           | high     |
+|            |  | NTx32         | moderate     | >           |      7         |   ≤         |     14          |          |
+|            |             |  | severe       | >          |     14          |   ≤         |     21          |          |
+|            |             |  | extreme       | >         |     21         |   ≤         |     9999          |          |
+|            |  | NTx35         | moderate       | >           |     7          |   ≤         |     14          |          |
+|            |              | | severe         | >          |     14          |   ≤         |     21          |          |
+|            |            |   | extreme       | >          |      21         |   ≤         |     9999          |          |
+|            |  | NTx39         | moderate       | >           |      7         |   ≤         |    14           |          |
+|            |              | | severe         | >          |      14         |   ≤         |    21           |          |
+|            |             |  | extreme        | >          |      21         |   ≤         |    9999           |          |
+|            |  | NTx40         | moderate       | >           |       7        |   ≤         |     14          |          |
+|            |              | | severe         | >          |       14        |   ≤         |     21          |          |
+|            |              | | extreme        | >          |       21        |   ≤         |     9999          |          |
+|            |  | NTx45         | moderate       | >          |       1        |    ≤        |     5          |          |
+|            |              | | severe         | >          |       5        |    ≤        |     10          |          |
+|            |              | | extreme        | >         |       10        |    ≤        |     9999          |          |
+| Sorghum    | Sorghum bicolor | PTOT          | moderate   | >           |     400          |    ≤        |     500          | low      |
+|            |             |  | severe     | >           |    300           |    ≤        |     400          | low      |
+|            |             |  | extreme    | >          |    -9999           |     ≤       |   300            | low      |
+|            |             |  | moderate    | >         |   1000            |    ≤        |    2000           | high     |
+|            |             |  | severe      | >         |   2000            |    ≤        |    3000           | high     |
+|            |             |  | extreme     | >         |   3000            |    ≤        |    9999           | high     |
+|            |  |TAVG          | moderate   | >             |      15         |      ≤      |    22           | low      |
+|            |             |  | severe     | >              |      8         |     ≤       |     15          | low      |
+|            |             |  | extreme    | >            |     -9999          |      ≤      |   8            | low      |
+|            |              | | moderate   | >           |      35         |      ≤      |    37.5           | high     |
+|            |              | | severe     | >           |      37.5         |     ≤       |  40             | high     |
+|            |             |  | extreme     | >           |     40          |     ≤       |    9999           | high     |
+|            |  |NTx35         | moderate       | >           |      7        |    ≤        |      14         |          |
+|            |             |  | severe         | >          |      14       |    ≤        |      21         |          |
+|            |             |  | extreme        | >          |      21       |    ≤        |      9999         |          |
+|            |  |NTx38         | moderate       | >         |       7        |   ≤         |    14           |          |
+|            |             |  | severe         | >         |       14        |   ≤         |    21          |          |
+|            |             |  | extreme        | >         |       21        |   ≤         |    9999           |          |
+|            |  |NTx40         | moderate       | >            |       1        |   ≤         |     5          |          |
+|            |            |   | severe         | >            |       5        |    ≤        |      10         |          |
+|            |            |   | extreme        | >           |       10        |    ≤        |      9999         |          |
+| Cassava    | Manihot esculenta |PTOT          | moderate   | >          |      750         |    ≤        |    1000           | low      |
+|            |            |   | severe     | >           |     500          |    ≤        |    750           | low      |
+|            |            |   | extreme    | >          |     -9999          |    ≤        |  500             | low      |
+|            |            |   | moderate    | >          |    1500           |    ≤        |  3250             | high     |
+|            |            |   | severe      | >         |    3250           |   ≤         |  5000             | high     |
+|            |            |   | extreme     | >         |    5000           |   ≤         |  9999             | high     |
+|            |  |TAVG          | moderate   | >             |      15         |     ≤       |      20         | low      |
+|            |            |   | severe     | >             |      10         |     ≤       |      15         | low      |
+|            |            |   | extreme    | >           |      -9999         |     ≤       |   10            | low      |
+|            |            |   | moderate    | >             |    29           |    ≤        |    32           | high     |
+|            |            |   | severe      | >             |    32           |    ≤        |    35           | high     |
+|            |             |  | extreme     | >           |    35           |     ≤       |    9999           | high     |
+|            |  |NTx29         | moderate       | >          |      7         |   ≤         |     14          |          |
+|            |            |   | severe         | >        |      14         |   ≤         |     21          |          |
+|            |            |   | extreme        | >        |      21         |   ≤         |     9999          |          |
+|            |  |NTx32         | moderate       | >          |       7        |  ≤          |     14          |          |
+|            |           |    | severe         | >         |       14        |  ≤          |     21          |          |
+|            |           |    | extreme       | >          |       21        |   ≤          |     9999          |          |
+|            |  |NTx35         | moderate       | >           |       1        |   ≤         |     5          |          |
+|            |            |   | severe         | >           |       5        |   ≤         |     10          |          |
+|            |            |   | extreme        | >          |      10         |   ≤          |    9999           |          |
+|            |  | NTx40         | moderate       | >          |       7        |     ≤       |     14          |          |
+|            |            |   | severe        | >          |       14        |     ≤       |     21          |          |
+|            |            |   | extreme        | >         |       21        |     ≤       |    9999           |          |
+| Rice       |Oryza sativa  | PTOT          | moderate   | >        |       1250        |    ≤        |    1500           | low      |
+|            |           |    | severe    | >         |       1000        |    ≤        |    1250           | low      |
+|            |           |    | extreme   | >         |       -9999        |    ≤        |   1000            | low      |
+|            |            |   | moderate    | >       |       2000        |    ≤        |   3000            | high     |
+|            |           |    | severe    | >         |       3000        |    ≤        |   4000            | high     |
+|            |           |    | extreme    | >        |       4000        |    ≤        |   9999            | high     |
+|            |  |TAVG          | moderate   | >             |       15        |      ≤      |     20          | low      |
+|            |           |    | severe     | >             |       10        |      ≤      |     15          | low      |
+|            |          |     | extreme    | >           |       -9999        |      ≤      |    10           | low      |
+|            |          |     | moderate    | >             |       30        |     ≤       |     33          | high     |
+|            |         |      | severe      | >             |      33         |     ≤       |     36          | high     |
+|            |        |       | extreme     | >           |      36         |     ≤       |     9999          | high     |
+|            |  |NTx30         | moderate       | >                  |       7        |   ≤         |    14           |          |
+|            |          |     | severe         | >                 |       14        |   ≤         |    21          |          |
+|            |           |    | extreme        | >                 |       21        |   ≤        |     9999          |          |
+|            |  |NTx35         | moderate      | >                    |       7        |     ≤       |   14            |          |
+|            |          |     | severe        | >                   |      14         |     ≤       |   21            |          |
+|            |          |     | extreme        | >                  |      21        |     ≤       |   9999            |          |
+|            |  |NTx36         | moderate       | >                  |       7        |    ≤        |     14          |          |
+|            |         |      | severe        | >                  |       14        |    ≤        |     21          |          |
+|            |         |      | extreme        | >                 |       21        |    ≤        |     9999         |          |
+|            |  |NTx40         | moderate      | >                  |        7       |     ≤       |     14          |          |
+|            |        |       | severe       | >                  |        14       |     ≤       |     21          |          |
+|            |        |       | extreme        | >                |        21       |     ≤       |     9999          |          |
+| Yams      | Dioscorea rotundata |PTOT           | moderate   | >          |      900         |    ≤        |    1000           | low      |
+|            |        |       | severe     | >           |      800         |    ≤        |    900           | low      |
+|            |        |       | extreme    | >          |     -9999          |    ≤        |   800            | low      |
+|            |       |        | moderate    | >         |    1500           |   ≤         |   2250            | high     |
+|            |       |        | severe     | >          |    2250           |    ≤        |   3000            | high     |
+|            |       |        | extreme     | >         |    3000           |    ≤        |   9999            | high     |
+|            |  |TAVG          | moderate   | >             |     20          |    ≤        |      25         | low      |
+|            |       |        | severe     | >             |     15          |    ≤        |      20         | low      |
+|            |       |        | extreme    | >           |     -9999          |    ≤        |    15           | low      |
+|            |       |        | moderate   | >              |     32          |    ≤        |     35          | high     |
+|            |       |        | severe      | >             |     35          |     ≤       |     38          | high     |
+|            |       |        | extreme     | >           |     38          |     ≤       |     9999          | high     |
+|            |  |NTx32         | moderate       | >                 |     7          |   ≤         |      14         |          |
+|            |       |        | severe         | >                |     14          |   ≤         |      21         |          |
+|            |      |         | extreme        | >                |      21         |   ≤         |      9999         |          |
+|            | | NTx35         | moderate       | >                   |     7         |    ≤         |     14          |          |
+|            |        |       | severe        | >                   |     14          |    ≤        |      21         |          |
+|            |         |      | extreme       | >                   |     21          |    ≤        |      9999         |          |
+|            |  | NTx38         | moderate       | >                 |      1         |    ≤        |     5          |          |
+|            |          |     | severe         | >                 |     5          |    ≤        |     10          |          |
+|            |          |     | extreme        | >                |     10          |    ≤        |     9999          |          |
+|            |  | NTx40         | moderate       | >                  |      1         |     ≤       |     5          |          |
+|            |         |      | severe         | >                  |      5         |     ≤       |     15          |          |
+|            |         |      | extreme        | >                 |      10         |     ≤        |    9999           |          |
+|Sweet potato| Ipomoea batatas |PTOT          | moderate   | >           |      550         |     ≤       |      750         | low     |
+|            |         |      | severe     | >           |      350         |     ≤       |      550         | low     |
+|            |        |       | extreme    | >          |     -9999          |      ≤      |    350           | low     |
+|            |        |       | moderate    | >         |     2000          |     ≤       |    3500           | high    |
+|            |        |       | severe      | >         |     3500          |     ≤       |    5000           | high    |
+|            |       |        | extreme     | >         |     5000          |     ≤       |    9999           | high    |
+|            |  |TAVG          | moderate  | >              |      14         |    ≤        |      18         | low      |
+|            |        |       | severe     | >             |      10         |    ≤        |      14         | low      |
+|            |        |       | extreme    | >           |      -9999         |    ≤        |   10            | low      |
+|            |         |      | moderate   | >             |       28        |     ≤       |      33         | high     |
+|            |        |       | severe     | >             |       33        |    ≤        |      38         | high     |
+|            |        |       | extreme     | >          |       38        |     ≤       |      9999         | high     |
+|            |  |NTx28         | moderate       | >                  |       7        |   ≤          |     14          |          |
+|            |         |      | severe         | >                 |       14        |   ≤         |      21         |          |
+|            |         |      | extreme        | >                 |       21        |   ≤         |      9999         |          |
+|            |  |NTx33         | moderate       | >                    |      7         |    ≤        |     14           |          |
+|            |          |     | severe         | >                   |      14         |    ≤        |     21           |          |
+|            |          |     | extreme        | >                   |      21         |    ≤        |     9999          |          |
+|            |  |NTx35         | moderate       | >                  |        7       |    ≤        |     14          |          |
+|            |           |    | severe         | >                 |       14        |    ≤        |     21          |          |
+|            |           |    | extreme        | >                 |       21        |    ≤        |     9999          |          |
+|            |  |NTx38         | moderate       | >                 |        1       |     ≤       |     5          |          |
+|            |           |    | severe         | >                 |        5       |     ≤       |     10          |          |
+|            |           |    | extreme        | >                |        10       |     ≤       |     9999          |          |
+|            |  | NTx40         | moderate       | >                   |     1          |    ≤        |      5         |          |
+|            |          |     | severe         | >                   |     5          |    ≤        |      10         |          |
+|            |          |     | extreme        | >                  |     10          |    ≤       |       9999        |          |
+|Wheat       | Triticum aestivum |PTOT          | moderate   | >           |       525        |    ≤        |    750           | low      |
+|            |           |    | severe     | >           |       300        |     ≤       |    525           | low      |
+|            |           |    | extreme    | >          |       -9999        |     ≤       |   300            | low      |
+|            |           |    | moderate   | >           |      900         |    ≤        |   1250            | high     |
+|            |           |    | severe      | >         |      1250         |    ≤        |  1600             | high     |
+|            |            |   | extreme     | >         |      1600         |     ≤       |  9999             | high     |
+|            |  | TAVG          | moderate  | >              |      10         |     ≤       |     15          | low      |
+|            |           |    | severe     | >              |       5        |     ≤       |      10         | low      |
+|            |           |    | extreme    | >            |      -9999         |     ≤       |   5            | low      |
+|            |          |     | moderate    | >             |      23         |    ≤        |   25            | high     |
+|            |          |     | severe      | >             |     25          |     ≤       |  27             | high     |
+|            |          |     | extreme     | >           |     27          |      ≤      |  9999             | high     |
+|            |  |NTx23         | moderate       | >                  |      7         |     ≤       |      14         |          |
+|            |           |    | severe         | >                 |      14         |     ≤       |       21        |          |
+|            |           |    | extreme        | >                 |      21         |     ≤      |        9999       |          |
+|            |  |NTx25         | moderate      | >                    |      7         |     ≤       |      14         |          |
+|            |           |    | severe        | >                   |      14         |     ≤       |      21         |          |
+|            |           |    | extreme        | >                  |      21        |     ≤        |     9999          |          |
+|            |  |NTx27         | moderate       | >                  |       1        |     ≤       |     5          |          |
+|            |           |    | severe         | >                  |       5        |     ≤       |     10          |          |
+|            |          |     | extreme        | >                 |       10        |     ≤       |     9999          |          |
+|            |  |NTx35         | moderate       | >                  |       7        |     ≤       |    14           |          |
+|            |           |    | severe         | >                 |       14        |     ≤       |    21           |          |
+|            |          |     | extreme        | >                 |       21        |     ≤       |    9999           |          |
+|            |  |NTx40         | moderate       | >                  |      1         |      ≤      |     5          |          |
+|            |          |     | severe        | >                   |     5          |      ≤      |     10          |          |
+|            |          |     | extreme       | >                  |     10          |      ≤      |     9999          |          |
+|Cowpea       |Vigna unguiculata  |PTOT         | moderate   | >           |     400          |    ≤        |    500           | low      |
+|            |          |     | severe     | >           |     300          |    ≤        |    400           | low      |
+|            |          |     | extreme   | >           |     -9999          |    ≤        |   300            | low      |
+|            |           |    | moderate    | >         |     1500          |    ≤        |  2800             | high     |
+|            |           |    | severe     | >          |     2800          |    ≤        |  4100             | high     |
+|            |           |    | extreme     | >         |     4100          |    ≤        |  9999             | high     |
+|            |  |TAVG          | moderate   | >             |    20           |     ≤       |     25          | low      |
+|            |           |    | severe    | >              |    15           |     ≤       |     20          | low      |
+|            |            |   | extreme    | >           |    -9999           |     ≤       |   15            | low      |
+|            |            |   | moderate    | >           |   35            |     ≤       |    37.5           | high     |
+|            |            |   | severe      | >           |   37.5            |     ≤       |   40            | high     |
+|            |            |   | extreme     | >           |   40            |     ≤       |    9999           | high     |
+|            |  |NTx35         | moderate      | >                    |       7        |    ≤        |       14        |          |
+|            |            |   | severe         | >                  |       14        |    ≤        |       21        |          |
+|            |            |   | extreme       | >                   |       21        |    ≤        |       999        |          |
+|            |  |NTx38         | moderate       | >                  |       7        |    ≤        |     14          |          |
+|            |            |   | severe         | >                  |       14        |    ≤        |     21          |          |
+|            |            |   | extreme        | >                 |       21        |    ≤        |     9999          |          |
+|            |  |NTx40         | moderate       | >                   |      1         |    ≤        |    5           |          |
+|            |            |   | severe         | >                   |      5         |    ≤        |    10          |          |
+|            |           |    | extreme        | >                  |      10         |    ≤        |    9999         |          |
+|Pigeon peas | Cajanus cajan |PTOT          | moderate   | >           |       500        |     ≤       |      600         | low      |
+|            |            |   | severe     | >           |       400        |    ≤        |      500         | low      |
+|            |           |    | extreme    | >          |       -9999        |     ≤       |    400           | low      |
+|            |          |     | moderate    | >         |      1500         |     ≤       |    2750           | high     |
+|            |           |    | severe      | >         |      2750         |     ≤       |    4000           | high     |
+|            |           |    | extreme     | >         |      4000         |     ≤       |    9999           | high     |
+|            |  |TAVG          | moderate  | >              |     14          |      ≤      |      18         | low      |
+|            |           |    | severe     | >             |     10          |      ≤      |      14         | low      |
+|            |           |    | extreme    | >           |    -9999           |      ≤      |   10            | low      |
+|            |           |    | moderate    | >           |     38          |     ≤       |     41.5          | high     |
+|            |           |    | severe     | >            |     41.5          |     ≤       |   45            | high     |
+|            |          |     | extreme     | >           |     45          |     ≤       |     9999          | high     |
+|            |  |NTx38         | moderate       | >                    |      7         |    ≤        |      14         |          |
+|            |           |    | severe         | >                   |      14         |    ≤        |      21         |          |
+|            |           |    | extreme        | >                   |      21         |    ≤        |      9999         |          |
+|            |  |NTx40         | moderate       | >                    |      1         |    ≤        |       5        |          |
+|            |           |    | severe         | >                    |      5         |    ≤       |        10       |          |
+|            |           |    | extreme        | >                    |      10         |    ≤        |       9999        |          |
+|            |  |NTx42         | moderate       | >                    |      7         |      ≤      |      14         |          |
+|            |          |     | severe         | >                   |      14         |      ≤      |      21         |          |
+|            |          |     | extreme       | >                    |      21         |      ≤      |      9999         |          |
+|            |  |NTx45         | moderate       | >                   |      1         |     ≤       |     5          |          |
+|            |           |    | severe         | >                   |      5         |     ≤       |     10          |          |
+|            |           |    | extreme        | >                   |      10         |     ≤       |     9999          |          |
+|Sesame seeds| Sesamum indicum |PTOT          | moderate   | >           |      400         |    ≤        |      500         | low      |
+|            |          |     | severe     | >           |      300         |    ≤        |      400         | low      |
+|            |          |     | extreme    | >          |      -9999         |    ≤        |    300           | low      |
+|            |           |    | moderate    | >         |     1000          |   ≤         |    1250           | high     |
+|            |          |     | severe      | >         |     1250          |    ≤        |    1500           | high     |
+|            |          |     | extreme     | >         |    1500           |    ≤        |    9999           | high     |
+|            |  |TAVG          | moderate   | >             |     15          |     ≤       |     20          | low      |
+|            |          |     | severe    | >              |    10           |     ≤       |     15          | low      |
+|            |          |     | extreme    | >           |    -9999           |     ≤       |   10            | low      |
+|            |          |     | moderate    | >             |     30          |     ≤       |     35          | high     |
+|            |          |     | severe      | >             |     35          |     ≤       |     40          | high     |
+|            |          |     | extreme    | >            |     40          |     ≤       |     9999          | high     |
+|            |  |NTx30         | moderate       | >                 |       7        |     ≤       |      14         |          |
+|            |          |     | severe         | >                 |       14        |     ≤       |      21         |          |
+|            |          |     | extreme        | >                 |       21        |     ≤       |      9999         |          |
+|            |  |NTx35         | moderate       | >                    |      7         |     ≤       |      14         |          |
+|            |         |      | severe        | >                    |      14         |     ≤       |      21         |          |
+|            |         |      | extreme        | >                   |      21         |     ≤       |      9999         |          |
+|            |  |NTx40         | moderate       | >                 |       1        |     ≤       |       5        |          |
+|            |         |      | severe         | >                 |       5        |     ≤       |       10        |          |
+|            |         |      | extreme        | >                 |       10        |     ≤       |       9999        |          |
+| Generic    |  |NDWL0         | moderate      |  >               |        2       |     ≤       |      5         |          |
+|            |         |      | severe        |  >               |        5       |     ≤       |      8         |          |
+|            |         |      | extreme       |  >               |        8       |     ≤       |      9999         |          |
+| Generic    |  |NDWS          | moderate       | >              |        15       |    ≤        |      20         |          |
+|            |        |       | severe         | >              |         20      |    ≤        |      25         |          |
+|            |        |       | extreme        | >              |         25      |    ≤        |      9999         |          |
+| Generic    | | TAI           | moderate       | >              |         40      |    ≤        |    60           |          |
+|            |        |       | severe         | >              |         60      |    ≤        |    80           |          |
+|            |        |       | extreme        | >              |         80      |    ≤        |    9999           |          |
+| Generic    | |THI_max       | moderate       | >              |         72      |    ≤        |    78           |          |
+|            |        |       | severe         | >              |         78      |    ≤        |    89           |          |
+|            |        |       | extreme        | >              |         89      |    ≤        |    9999           |          |
+| Generic    | |THI_mean       | moderate      | >              |         72      |    ≤        |    78           |          |
+|            |        |       | severe         | >              |         78      |    ≤        |    89           |          |
+|            |        |       | extreme        | >              |         89      |   ≤         |   9999            |          |
+| Generic    | |NDD           | moderate       | >              |         15      |   ≤         |   20            |          |
+|            |        |       | severe         | >              |         20      |   ≤         |   25            |          |
+|            |        |       | extreme        | >              |         25      |   ≤         |   9999            |          |
+|            |        |       |                      |                          |               |            |               |          |
+| **Livestock** | **Scientific name**|**Variable**  | **Stress Category**     | **Direction1**    | **Threshold_low**  | **Direction2** | **Threshold_high** | **Boundary** |
+|Cattle-tropical|  | PTOT          | moderate   | >           |     400          |    ≤        |     500          | low      |
+|               |    |           | severe     | >           |     300          |    ≤        |     400          | low      |
+|               |    |           | extreme    | >          |     -9999          |    ≤        |    300           | low      |
+|               |    |           | moderate    | >         |    1200           |   ≤         |    1600           | high     |
+|               |   |            | severe      | >         |    1600           |   ≤         |    1800           | high     |
+|               |   |            | extreme     | >         |    1800           |   ≤         |    9999           | high     |
+|               |  |NDWL0       | moderate       |  >        |      2         |     ≤       |     5          |          |
+|               |    |         | severe         |  >        |      5         |     ≤       |     8          |          |
+|               |    |         | extreme        |  >        |      8         |     ≤       |     9999          |          |
+|               |  |NDWS        | moderate       |  >       |      15         |     ≤       |     20          |          |
+|               |    |         | severe         |  >       |      20         |     ≤       |     25          |          |
+|               |    |         | extreme        |  >       |      25         |     ≤       |     9999          |          |
+|            |  |TAI           | moderate       | >                  |     40          |   ≤         |     60          |          |
+|            |       |        | severe         | >                  |     60          |   ≤         |     80          |          |
+|            |       |        | extreme        | >                  |     80          |   ≤         |     9999          |          |
+|            | | THI_mean      | moderate       | >                  |     74          |   ≤         |     82          |          |
+|            |        |       | severe         | >                  |     82          |   ≤         |     94          |          |
+|            |        |       | extreme        | >                  |     94          |   ≤         |     9999         |          |
+|            | | THI_max       | moderate       | >                  |     74          |   ≤         |     82         |          |
+|            |      |         | severe         | >                  |     82          |   ≤         |     94         |          |
+|            |      |         | extreme        | >                  |     94          |   ≤         |     9999         |          |
+|Cattle-highland|  |PTOT          | moderate   | >           |     400          |    ≤        |     500          | low      |
+|               |    |           | severe     | >           |     300          |    ≤        |     400          | low      |
+|               |    |           | extreme    | >          |     -9999          |    ≤        |   300            | low      |
+|               |    |           | moderate    | >         |   1200            |   ≤         |   1600            | high     |
+|               |    |           | severe      | >         |   1600            |   ≤         |   1800            | high     |
+|               |    |           | extreme     | >         |   1800            |   ≤         |   9999            | high     |
+|               | |NDWL0       | moderate       |  >          |      2         |   ≤         |      5         |          |
+|               |     |        | severe         |  >          |      5         |   ≤         |      8         |          |
+|               |     |        | extreme        |  >          |      8         |   ≤         |      9999         |          |
+|               | |NDWS        | moderate       |  >         |      15         |   ≤         |      20         |          |
+|               |    |         | severe         |  >         |      20         |   ≤         |      25         |          |
+|               |    |         | extreme        |  >         |      25         |   ≤         |      9999         |          |
+|            | |TAI         | moderate         | >                  |      40         |    ≤        |      60         |          |
+|            |      |         | severe         | >                  |      60         |    ≤        |      80         |          |
+|            |      |         | extreme        | >                  |      80         |    ≤        |      9999         |          |
+|            | |THI_mean      | moderate       | >                  |      72         |    ≤        |      79        |          |
+|            |       |        | severe         | >                  |      79         |    ≤        |      89         |          |
+|            |       |        | extreme        | >                  |      89         |    ≤        |      9999         |          |
+|            | |THI_max       | moderate       | >                  |      72         |    ≤        |      79         |          |
+|            |       |        | severe         | >                  |      79         |    ≤        |      89         |          |
+|            |      |         | extreme        | >                  |      89         |    ≤        |      9999         |          |
+|Goats-tropical| |PTOT           | moderate   | >            |      400         |     ≤       |     500          | low      |
+|               |     |          | severe     | >           |      300         |     ≤       |     400          | low      |
+|               |     |          | extreme    | >          |      -9999         |     ≤       |   300            | low      |
+|               |     |          | moderate    | >         |      1200         |    ≤        |   1600            | high     |
+|               |     |          | severe      | >         |      1600         |    ≤        |   1800            | high     |
+|               |     |          | extreme     | >         |      1800         |    ≤        |   9999            | high     |
+|               | |NDWL0       | moderate       |  >          |       2        |    ≤        |     5          |          |
+|               |      |       | severe         |  >          |       5        |    ≤        |     8          |          |
+|               |      |       | extreme        |  >          |       8        |    ≤        |     9999          |          |
+|               | |NDWS        | moderate       |  >         |       15        |    ≤        |     20          |          |
+|               |     |        | severe         |  >         |       20        |    ≤        |     25          |          |
+|               |    |         | extreme        |  >         |       25        |    ≤        |     9999          |          |
+|            | |TAI           | moderate       | >                  |     40          |     ≤       |     60          |          |
+|            |        |       | severe         | >                  |     60          |     ≤       |     80          |          |
+|            |        |       | extreme        | >                  |     80          |     ≤       |     9999          |          |
+|            | |THI_mean      | moderate       | >                  |     74          |     ≤       |     82          |          |
+|            |       |        | severe         | >                  |     82          |     ≤       |     94          |          |
+|            |        |       | extreme        | >                  |     94          |     ≤       |     9999          |          |
+|            | |THI_max       | moderate       | >                  |     74          |     ≤       |     82          |          |
+|            |        |       | severe         | >                  |     82          |     ≤       |     94          |          |
+|            |        |       | extreme        | >                  |     94          |     ≤       |     9999          |          |
+|Goats-highland| |PTOT           | moderate   | >            |     400          |     ≤       |      500         | low      |
+|               |     |          | severe    | >            |     300          |     ≤       |      400         | low      |
+|               |    |           | extreme    | >          |     -9999          |     ≤       |    300           | low      |
+|               |    |           | moderate  | >           |    1200           |    ≤        |    1600           | high     |
+|               |    |           | severe      | >         |    1600           |    ≤        |    1800           | high     |
+|               |    |           | extreme     | >         |    1800           |    ≤        |    9999           | high     |
+|               | |NDWL0       | moderate       |  >          |      2         |    ≤        |    5           |          |
+|               |     |        | severe         |  >          |      5         |    ≤        |    8           |          |
+|               |     |        | extreme        |  >          |      8         |    ≤        |    9999           |          |
+|               | |NDWS        | moderate       |  >         |      15         |    ≤        |    20           |          |
+|               |     |        | severe         |  >         |      20         |    ≤        |    25           |          |
+|               |     |        | extreme        |  >         |      25         |    ≤        |    9999           |          |
+|            | |TAI           | moderate       | >                  |       40        |    ≤        |      60         |          |
+|            |       |        | severe         | >                  |       60        |    ≤        |      80         |          |
+|            |        |       | extreme        | >                  |       80        |    ≤        |      9999         |          |
+|            | |THI_mean      | moderate       | >                  |       72        |    ≤        |      79         |          |
+|            |        |       | severe         | >                  |       79        |    ≤        |      89         |          |
+|            |         |      | extreme        | >                  |       89        |    ≤        |      9999         |          |
+|            | |THI_max       | moderate       | >                  |       72        |    ≤        |      79         |          |
+|            |        |       | severe         | >                  |       79        |    ≤        |      89         |          |
+|            |        |       | extreme        | >                  |       89        |    ≤        |      9999         |          |
+|Sheep-tropical| |PTOT           | moderate   | >            |       400        |    ≤        |     500          | low      |
+|               |     |          | severe     | >           |       300        |    ≤        |     400          | low      |
+|               |     |          | extreme    | >          |       -9999        |    ≤        |   300            | low      |
+|               |      |         | moderate    | >         |      1200         |   ≤        |    1600           | high     |
+|               |      |         | severe      | >         |      1600         |   ≤         |   1800            | high     |
+|               |      |         | extreme     | >         |      1800         |   ≤         |   9999            | high     |
+|               | |NDWL0       | moderate       |  >           |       2        |     ≤       |       5        |          |
+|               |      |       | severe         |  >           |       5        |     ≤       |       8        |          |
+|               |      |       | extreme        |  >           |       8        |     ≤       |       9999        |          |
+|               | |NDWS        | moderate       |  >          |       15        |     ≤       |       20        |          |
+|               |      |       | severe         |  >          |       20        |     ≤       |       25        |          |
+|               |     |        | extreme        |  >          |       25        |     ≤       |       9999        |          |
+|            | |TAI           | moderate       | >                    |      40         |    ≤        |     60          |          |
+|            |        |       | severe         | >                    |      60         |    ≤        |     80          |          |
+|            |        |       | extreme        | >                    |      80         |    ≤        |     9999          |          |
+|            | |THI_mean      | moderate       | >                    |      74         |    ≤        |     81          |          |
+|            |       |        | severe         | >                    |      81         |    ≤        |     93          |          |
+|            |       |        | extreme        | >                    |      93         |    ≤        |     9999        |          |
+|            | |THI_max       | moderate       | >                    |      74         |    ≤        |     81          |          |
+|            |       |        | severe         | >                    |      81         |    ≤        |     93          |          |
+|            |       |        | extreme        | >                    |      93         |    ≤        |     9999          |          |
+|Sheep-highland| |PTOT           | moderate   | >            |      400         |    ≤        |    500           | low      |
+|               |    |           | severe     | >           |      300         |     ≤       |    400           | low      |
+|               |    |           | extreme    | >          |      -9999         |     ≤       |   300            | low      |
+|               |   |            | moderate    | >         |     1200          |   ≤         |   1600            | high     |
+|               |    |           | severe      | >         |     1600          |    ≤        |   1800            | high     |
+|               |   |            | extreme     | >         |     1800          |    ≤        |   9999            | high     |
+|               | |NDWL0       | moderate       |  >          |     2          |      ≤      |      5         |          |
+|               |    |         | severe         |  >          |     5          |      ≤      |      8         |          |
+|               |    |         | extreme        |  >          |     8          |      ≤      |      9999         |          |
+|               | |NDWS        | moderate       |  >         |     15          |      ≤      |      20         |          |
+|               |    |         | severe         |  >         |     20          |      ≤      |      25         |          |
+|               |    |         | extreme        |  >         |     25          |      ≤      |      9999         |          |
+|            | |TAI           | moderate       | >                  |      40         |   ≤         |      60         |          |
+|            |      |         | severe         | >                  |      60         |   ≤         |      80         |          |
+|            |      |         | extreme        | >                  |      80         |   ≤         |      9999         |          |
+|            | |THI_mean      | moderate       | >                  |      72         |   ≤         |      78         |          |
+|            |     |          | severe         | >                  |      78         |   ≤         |      86         |          |
+|            |      |         | extreme        | >                  |      86         |   ≤         |      9999         |          |
+|            | |THI_max       | moderate       | >                  |      72         |   ≤         |      78         |          |
+|            |      |         | severe         | >                  |      78         |   ≤         |      86         |          |
+|            |     |          | extreme        | >                  |      86         |   ≤         |      9999         |          |
+|Pigs-tropical| |PTOT            | moderate   | >             |      400         |    ≤        |     500          | low      |
+|               |     |          | severe     | >           |      300         |    ≤        |     400          | low      |
+|               |     |          | extreme    | >          |      -9999         |    ≤        |   300            | low      |
+|               |     |          | moderate    | >         |     1200          |    ≤        |    1600           | high     |
+|               |     |          | severe      | >         |     1600          |    ≤        |    1800           | high     |
+|               |     |          | extreme     | >         |     1800          |    ≤        |    9999           | high     |
+|               | |NDWL0         | moderate       |  >           |      2         |     ≤       |     5          |          |
+|                 |  |           | severe         |  >           |      5         |     ≤       |     8          |          |
+|                 |  |           | extreme        |  >           |      8         |     ≤       |     9999          |          |
+|               | |NDWS        | moderate       |  >         |         15      |     ≤       |       20        |          |
+|               |    |         | severe         |  >         |         20      |     ≤       |       25        |          |
+|               |    |         | extreme        |  >         |         25      |     ≤       |       9999        |          |
+|            | |TAI           | moderate       | >                  |     40          |   ≤         |       60        |          |
+|            |      |         | severe         | >                  |     60          |   ≤         |       80        |          |
+|            |      |         | extreme        | >                  |     80          |   ≤         |       9999       |          |
+|            | |THI_mean      | moderate       | >                  |     75          |   ≤         |       79        |          |
+|            |      |         | severe         | >                  |     79          |   ≤         |       92        |          |
+|            |      |         | extreme        | >                  |     92          |   ≤         |       9999        |          |
+|            | |THI_max       | moderate       | >                  |     75          |   ≤         |       79        |          |
+|            |     |          | severe         | >                  |     79          |   ≤         |       92        |          |
+|            |     |         | extreme        | >                  |     92          |   ≤         |       9999        |          |
+|Pigs-highland| |PTOT            | moderate   | >             |     400          |   ≤         |     500          | low      |
+|               |    |           | severe     | >           |     300          |   ≤         |     400          | low      |
+|               |    |           | extreme    | >          |     -9999          |   ≤         |   300            | low      |
+|               |    |           | moderate    | >         |    1200           |   ≤         |   1600            | high     |
+|               |     |          | severe      | >         |    1600           |   ≤         |   1800            | high     |
+|               |    |           | extreme     | >         |    1800           |   ≤         |   9999            | high     |
+|               | |NDWL0         | moderate       |  >           |       2        |    ≤        |       5        |          |
+|                 |   |          | severe         |  >           |       5        |    ≤        |       8        |          |
+|                 |   |          | extreme        |  >           |       8        |    ≤        |       9999        |          |
+|            | |TAI           | moderate       | >                  |       40        |   ≤         |    60           |          |
+|            |      |         | severe         | >                 |       60        |   ≤         |    80           |          |
+|            |      |         | extreme        | >                 |       80        |   ≤         |    9999           |          |
+|            | |THI_mean      | moderate       | >                 |       75        |   ≤         |    79           |          |
+|            |      |         | severe         | >                  |       79        |   ≤         |    89           |          |
+|            |      |         | extreme        | >                  |       89        |   ≤         |    9999           |          |
+|            | |THI_max       | moderate       | >                  |       75        |   ≤         |    79           |          |
+|            |      |         | severe         | >                  |       79        |   ≤         |    89           |          |
+|            |      |         | extreme        | >                  |       89        |   ≤         |    9999           |          |
+|Poultry-tropical| |PTOT         | moderate   | >          |     400          |      ≤      |      500         | low      |
+|               |       |        | severe     | >           |     300          |      ≤      |      400         | low      |
+|               |       |        | extreme    | >          |     -9999          |      ≤      |    300           | low      |
+|               |        |       | moderate    | >         |    1200           |     ≤       |    1600           | high     |
+|               |      |         | severe      | >         |    1600           |     ≤       |    1800           | high     |
+|               |     |          | extreme     | >         |    1800           |    ≤        |     9999          | high     |
+|               | |NDWL0       | moderate       |  >          |        2       |    ≤        |     5          |          |
+|               |    |         | severe         |  >         |        5       |    ≤        |     8          |          |
+|               |     |        | extreme        |  >          |        8       |    ≤        |     9999          |          |
+|               | |NDWS        | moderate       |  >         |        15       |    ≤        |     20          |          |
+|               |     |        | severe         |  >         |        20       |    ≤        |     25          |          |
+|               |    |         | extreme        |  >         |        25       |    ≤        |     9999          |          |
+|            | |TAI           | moderate       | >                  |      40         |    ≤        |      60         |          |
+|            |       |        | severe         | >                  |      60         |    ≤        |      80         |          |
+|            |       |        | extreme        | >                  |      80         |    ≤        |      9999         |          |
+|            | |THI_mean      | moderate       | >                  |      74         |    ≤        |      79         |          |
+|            |       |        | severe         | >                  |      79         |    ≤        |      92         |          |
+|            |       |        | extreme        | >                  |      92         |    ≤        |      9999         |          |
+|            | |THI_max      | moderate       | >                   |      74         |    ≤        |      79         |          |
+|            |      |         | severe         | >                  |      79         |    ≤        |      92         |          |
+|            |      |         | extreme        | >                  |      92         |    ≤        |      9999         |          |
+|Poultry-highland| |PTOT         | moderate   | >          |      400         |     ≤       |      500         | low      |
+|               |   |            | severe     | >           |      300         |     ≤       |      400         | low      |
+|               |   |            | extreme    | >          |     -9999          |     ≤       |    300           | low      |
+|               |  |             | moderate    | >         |    1200           |    ≤        |    1600           | high     |
+|               |  |             | severe      | >         |   1600            |    ≤        |    1800           | high     |
+|               |   |            | extreme     | >         |   1800            |    ≤        |    9999           | high     |
+|               | |NDWL0       | moderate       |  >          |        2       |     ≤       |      5         |          |
+|               |     |        | severe         |  >          |        5       |     ≤       |      8         |          |
+|               |      |       | extreme        |  >          |        8       |     ≤       |      9999         |          |
+|               | |NDWS        | moderate       |  >         |        15       |     ≤       |      20         |          |
+|               |      |       | severe         |  >         |        20       |     ≤       |      25         |          |
+|               |     |        | extreme        |  >         |        25       |     ≤       |      9999         |          |
+|            | |TAI           | moderate       | >                  |     40          |     ≤       |      60         |          |
+|            |       |        | severe         | >                  |     60          |     ≤       |      80         |          |
+|            |       |        | extreme        | >                  |     80          |     ≤       |      9999         |          |
+|            | |THI_mean      | moderate       | >                  |     71          |     ≤       |      76         |          |
+|            |      |         | severe         | >                  |     76          |     ≤       |      79         |          |
+|            |      |         | extreme        | >                  |     79          |     ≤       |      9999         |          |
+|            | |THI_max       | moderate       | >                  |     71          |     ≤       |      76         |          |
+|            |      |         | severe         | >                  |     76          |     ≤       |      79         |          |
+|            |      |         | extreme        | >                  |     79          |     ≤       |      9999         |          |
 
 
 ## Reference:

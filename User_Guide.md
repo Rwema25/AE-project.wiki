@@ -8,7 +8,7 @@ The **“Advancing Climate Data Integration in Agroecological Research”** proj
 ### 1.2 The Toolkit Purpose
 Rather than creating new datasets, this toolkit serves as a consolidation and simplification layer for existing climate resources, such as the **CHIRPS (Climate Hazards Group InfraRed Precipitation with Station data) dataset**. It provides a streamlined, user-friendly interface to:
 *   Automate data retrieval and standardization.
-*   Calculate complex climate statistics and hazard indices (e.g., dry spells, heat stress).
+*   Calculate complex climate statistics and hazard indices (e.g., heat stress).
 *   Align climate data with specific agronomic windows and crop cycles.
 
 ### 1.3 Target Audience

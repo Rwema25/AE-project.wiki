@@ -26,76 +26,74 @@ These datasets are utilized for baseline historical analysis, monitoring recent 
 
 | Dataset | Variables | Spatial Res. | Temporal Res. | Coverage | Temporal Extent | Reference |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **CHIRPS** | Rainfall | 0.05° (~5.5km) | Daily | Quasi-global (50°S-50°N) | 1981–Present | [Funk et al. (2015)](https://doi.org) |
-| **CHIRTS** | Temp (Max/Min) | 0.05° (~5.5km) | Daily | Quasi-global (60°S-70°N) | 1983–Present | [Funk et al. (2019)](https://doi.org) |
-| **AgERA5** | Daily Meteo | 0.1° (~11km) | Daily | Global | 1979–Present | [Copernicus CDS](https://cds.climate.copernicus.eu) |
-| **ERA5** | Atmospheric | 0.25° (~31km) | Hourly | Global | 1940–Present | [Hersbach et al. (2020)](https://doi.org) |
+| **CHIRPS v2.0** | Precipitation | 0.05° (~5.5km) | Daily, pentadal (5-day), dekadal (10-day), monthly | Quasi-global (50°S-50°N) | 1981–Present | [Climate Hazards Center (CHC), UCSB](https://www.chc.ucsb.edu/data/chirps) |
+| **CHIRTS v2.0** | Maximum and minimum temperature | 0.05° (~5.5km) | Daily | Quasi-global (60°S-70°N) | 1983–Present | [Climate Hazards Center (CHC), UCSB](https://www.chc.ucsb.edu/data/chirts) |
+| **AgERA5** | Standard ERA5 variables plus: Evapotranspiration (actual/potential), Soil water content (various depths), Leaf Area Index (LAI), Fraction of Absorbed Photosynthetically Active Radiation (FAPAR), crop-specific indicators | 0.1° (~11km) | Daily | Global | 1979–Present | [AgERA5](https://www.ecmwf.int/) |
+| **ERA5** | Air temperature (various levels), precipitation, surface radiation, wind speed/direction, soil moisture, evaporation, sea surface temperature, sea ice, and more | 0.25° (~31km) | Hourly, monthly | Global | 1950–Present | [Hersbach et al. (2020)](https://doi.org/10.1002/qj.3803) |
 
 #### Climate Projections (Future Scenarios)
 This dataset supports forward-looking assessments to understand how agroecological systems may shift under different emission pathways. The toolkit utilizes a curated ensemble of 16 Global Climate Models (GCMs) to provide a robust range of future projections.
 
 | Dataset | Variables | Spatial Res. | Temporal Res. | Coverage | Temporal Extent | Considered SSPs | Included GCM Models (16) | Reference |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **NEX-GDDP-CMIP6** | Future Precip, Tmax, Tmin | 0.25° (~25km) | Daily | Global | 2015–2100 | SSP1-2.6, SSP2-4.5, SSP5-8.5 | ACCESS-CM2, ACCESS-ESM1-5, BCC-CSM2-MR, CanESM5, CESM2, CESM2-WACCM, CMCC-CM2-SR5, CMCC-ESM2, CNRM-CM6-1, CNRM-ESM2-1, EC-Earth3, EC-Earth3-Veg-LR, GFDL-ESM4, GISS-E2-1-G, INM-CM5-0, MIROC6 |[Thrasher et al. (2022)](https://doi.org)|
+| **NEX-GDDP-CMIP6** | Precipitation, Maximum and minimum temperature | 0.25° (~25km) | Daily | Global | Historical: 1950-2014, Future : 2015–2100 | SSP1-2.6, SSP2-4.5, SSP5-8.5 | ACCESS-CM2, ACCESS-ESM1-5, CanESM5, CMCC-ESM2, EC-Earth3, EC-Earth3-Veg-LR, GFDL-ESM4, INM-CM4-8, INM-CM5-0, KACE-1-0-G, MIROC6, MPI-ESM1-2-LR, MRI-ESM2-0, NorESM2-LM, NorESM2-MM, TaiESM1 |[NASA](https://www.nccs.nasa.gov/sites/default/files/NEX-GDDP-CMIP6-Tech_Note_4.pdf)|
 
 #### Soil Information
 These datasets provide static soil physical and chemical properties required for calculating water holding capacity and nutrient availability.
 
 | Dataset | Spatial Res. | Temporal Res. | Coverage | Depth Intervals | Temporal Extent | Reference |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **SoilGrids** | 250 m | Static | Global | 0–200 cm | 2020 (v2.0) | [Poggio et al. (2021)](https://doi.org) |
-| **iSDAsoil** | 30 m | Static | Africa | 0–50 cm | 2021 Release | [Hengl et al. (2021)](https://doi.org) |
-
-
----
-## 1.5 Detailed Dataset References
-
-This section provides the official scientific citations and technical descriptions for the datasets integrated into the Climate Data Toolkit.
-
-### 1.5.1 Precipitation & Temperature Datasets
-
-*   **CHIRPS (Climate Hazards Group InfraRed Precipitation with Station data)**
-    *   **Citation:** Funk, C., Peterson, P., Landsfeld, M., et al. (2015). "The climate hazards infra-red precipitation with stations—a new environmental record for monitoring extremes." *Scientific Data*, 2, 150066. [DOI: 10.1038/sdata.2015.66](https://doi.org)
-    *   **Details:** CHIRPS incorporates 0.05° resolution satellite imagery with in-situ station data to create gridded rainfall time series. It is widely recognized for its effectiveness in trend analysis and seasonal drought monitoring, especially in regions with complex terrains like Ethiopia and East Africa.
-
-*   **CHIRTS-max (Climate Hazards Group InfraRed Temperature with Station data)**
-    *   **Citation:** Funk, C., et al. (2019). "A high-resolution 1983–2016 Tmax climate data record based on infrared temperatures and stations." *Scientific Data*, 6, 312. [DOI: 10.1038/s41597-019-0343-x](https://doi.org)
-    *   **Details:** CHIRTS provides high-resolution observational datasets for maximum temperature, developed by blending satellite-based thermal infrared data with station observations to support heat-related hazard assessments.
-
-*   **ERA5 / AgERA5**
-    *   **Citation:** Hersbach, H., et al. (2020). "The ERA5 global reanalysis." *Quarterly Journal of the Royal Meteorological Society*, 146(730), 1999-2049. [DOI: 10.1002/qj.3803](https://doi.org)
-    *   **Details:** ERA5 is the fifth-generation ECMWF atmospheric reanalysis. **AgERA5** is a specialized version of this dataset, post-processed to provide daily agrometeorological indicators (e.g., solar radiation, vapor pressure) at a spatial resolution (0.1°) optimized for agricultural modeling.
-
-### 1.5.2 Climate Projections
-
-*   **NEX-GDDP-CMIP6**
-    *   **Citation:** Thrasher, B., et al. (2022). "NASA Global Daily Downscaled Projections, CMIP6." *Scientific Data*, 9, 262. [DOI: 10.1038/s41597-022-01393-4](https://doi.org)
-    *   **Details:** This dataset provides bias-corrected and downscaled daily climate projections for 16–22 GCMs under multiple Shared Socioeconomic Pathways (SSPs). It is the primary resource for local-to-regional climate change impact assessments in this toolkit.
-
-### 1.5.3 Soil Information
-
-*   **SoilGrids**
-    *   **Citation:** Poggio, L., et al. (2021). "SoilGrids 2.0: producing soil information for the globe with quantified uncertainty." *SOIL*, 7, 217–240. [DOI: 10.5194/soil-7-217-2021](https://doi.org)
-    *   **Details:** Produced by ISRIC - World Soil Information, SoilGrids 2.0 provides global maps for properties like soil pH, texture, and organic carbon at a 250m resolution across various depth intervals up to 200cm.
-
-*   **iSDAsoil (ISDA)**
-    *   **Citation:** Hengl, T., et al. (2021). "African soil properties and nutrients mapped at 30 m spatial resolution using two-scale ensemble machine learning." *Scientific Reports*, 11, 6130. [DOI: 10.1038/s41598-021-86635-4](https://doi.org)
-    *   **Details:** iSDAsoil offers the highest resolution (30m) soil property maps currently available for the African continent, covering both physical (texture, depth to bedrock) and chemical (pH, nutrients) attributes.
-
-
+| **SoilGrids** | 250 m | Static | Global | 0–200 cm | 2020 (v2.0) | [SoilGrids](https://soilgrids.org/) |
+| **iSDAsoil** | 30 m | Static | Africa | 0–50 cm | 2021 Release | []() |
 
 ---
 
 ## 2. Getting Started: Input Requirements
 
+## Module-by-Module Workflows
+
+### Module 1: `fetch_data` (Data Ingestion)
+**Goal:** Retrieves and standardizes data.
+*   **Workflow:** User inputs coordinates $\rightarrow$ User inputs time period $\rightarrow$ User inputs data source $\rightarrow$ Toolkit queries dataset API $\rightarrow$ `transform_data` cleans and renames variables.
+
 To ensure accurate outputs from the `fetch_data` module, users must provide inputs in the following formats:
 
 *   **Spatial Coordinates:** Latitude and Longitude must be provided in **Decimal Degrees (WGS84)**. 
     *   *Example:* `-1.29, 36.82` (Nairobi, Kenya).
-*   **Temporal Bounds:** Analysis periods must align with the availability of the ERA5-Ag dataset (typically 1950–present).
-*   **Agronomic Parameters:**
-    *   **Crop Type:** Select from the internal library (e.g., Maize, Beans, Sorghum).
-    *   **Planting Date/Window:** Provided as `YYYY-MM-DD`. This triggers the `season_analysis` module to define the growth window.
+
+*   **Time period:** Start and End year must be provided. 
+    *   *Example:* `1991-2020`.
+
+*   **Data source:** Source of data must be provided. 
+    *   *Example:* `era_5`, `nasa_power`, `nex_gddp`.
+
+All raw data ingested by the toolkit is transformed into a standardized internal format to ensure consistency across modules.
+
+| Raw Variable (`era_5`) | Internal Variable Name | Unit | Description |
+| :--- | :--- | :--- | :--- |
+| `tp` | `daily_precip` | mm | Total daily precipitation |
+| `t2m_max` | `daily_tmax` | °C | Maximum 2-meter air temperature |
+| `t2m_min` | `daily_tmin` | °C | Minimum 2-meter air temperature |
+
+**The screenshot below help for input easy navigation**
+To get a better understanding of the module and associated functions you can view the following code:
+
+`python code:`
+
+### Module 2: `climate_statistics` (Baseline Integrity)
+**Goal:** Generates long-term averages and anomalies.
+*   **Workflow:** Aggregates daily data into monthly or annual summaries.
+*   **Validation Result:** Outputs are benchmarked against ERA dataset "Ground Truth" with a target variance of **<5% for temperature** and **<10% for precipitation**.
+
+
+**The screenshot below help for output easy navigation**
+**The screenshot below help for raw data easy access**
+
+`python code:`
+
+### Module 3: `season_analysis` (Growth Windows)
+**Goal:** Aligns climate data with crop cycles.
+*   **Workflow:** Estimates onset/cessation of rains based on FAO definitions or user-defined planting dates.
 
 ---
 
@@ -124,7 +122,7 @@ All raw data ingested by the toolkit is transformed into a standardized internal
 
 ### Module 3: `season_analysis` (Growth Windows)
 **Goal:** Aligns climate data with crop cycles.
-*   **Workflow:** Estimates onset/cessation of rains based on user-defined planting dates.
+*   **Workflow:** Estimates onset/cessation of rains based on FAO definitions or user-defined planting dates.
 
 ### Module 4: `calculate_hazards` (Extreme Events)
 **Goal:** Identifies risks like dry spells or extreme heat.

@@ -71,9 +71,9 @@ All raw data ingested by the toolkit is transformed into a standardized internal
 
 | Raw Variable (`era_5`) | Internal Variable Name | Unit | Description |
 | :--- | :--- | :--- | :--- |
-| `tp` | `daily_precip` | mm | Total daily precipitation |
-| `t2m_max` | `daily_tmax` | °C | Maximum 2-meter air temperature |
-| `t2m_min` | `daily_tmin` | °C | Minimum 2-meter air temperature |
+| `total_precipitation(m)` | `Precipitation` | mm | Total daily precipitation |
+| `maximum_2m_air_temperature(K)` | `max_temperature` | °C | Maximum 2-meter air temperature |
+| `minimum_2m_air_temperature(K)` | `min_temperature` | °C | Minimum 2-meter air temperature |
 
 **The screenshot below help for input easy navigation**
 

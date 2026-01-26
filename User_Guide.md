@@ -85,18 +85,39 @@ To begin working within the **Visual Studio Code** interface:
 
 ![alt](https://github.com/Rwema25/AE-project/blob/main/wiki_images/image%20(9EEd).png) 
 
-*   **Workflow:** User inputs coordinates $\rightarrow$ User inputs time period $\rightarrow$ User inputs data source $\rightarrow$ Toolkit queries dataset API $\rightarrow$ `transform_data` cleans and renames variables.
+*   **Workflow:** User inputs coordinates $\rightarrow$ User inputs time period $\rightarrow$ User inputs data source $\rightarrow$ User inputs variables $\rightarrow$ Toolkit queries dataset API $\rightarrow$ `source_data` raw format.
 
-To ensure accurate outputs from the `fetch_data` module, users must provide inputs in the following formats:
+
+To ensure accurate outputs from the `source_data` function, users must provide **inputs** in the following formats:
 
 *   **Spatial Coordinates:** Latitude and Longitude must be provided in **Decimal Degrees (WGS84)**. 
     *   *Example:* `-1.29, 36.82` (Nairobi, Kenya).
 
-*   **Time period:** Start and End year must be provided. 
-    *   *Example:* `1991-2020`.
+*   **Time period:** Start and end years must be provided. 
+    *   *Example:* `1991-01-01 --to 2020-12-31`.
 
 *   **Data source:** Source of data must be provided. 
     *   *Example:* `era_5`, `nasa_power`, `nex_gddp`.
+
+![alt](https://github.com/Rwema25/AE-project/blob/main/wiki_images/image%20(10EEd).png)
+
+**`source_data` Function Output**
+
+The `source_data` function returns the sourced data in its raw format, preserving original variable names and units.
+
+**Output Structure:**
+- Data is returned as a DataFrame
+- Variable names match the original source (e.g., ERA5)
+- Units are retained as provided by the source
+
+**Example (era_5 Data):**
+- Variables: ['date', 'total_precipitation', 'maximum_2m_air_temperature', 'minimum_2m_air_temperature']
+- Units:
+    - date: datetime
+    - precipitation: m (meter)
+    - temperature: K (Kelvin) 
+
+![alt](https://github.com/Rwema25/AE-project/blob/main/wiki_images/image%20(11EEd).png)
 
 All raw data ingested by the toolkit is transformed into a standardized internal format to ensure consistency across modules.
 

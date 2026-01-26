@@ -49,11 +49,39 @@ These datasets provide static soil physical and chemical properties required for
 ---
 
 ## 2. Getting Started: Input Requirements
+To begin working within the **Visual Studio Code** interface:
+<br>   1. Open the **Explorer** sidebar if it is not already visible.
+<br>   2. Click on the `CLIMATE-TOOLKIT` dropdown menu to reveal the available modules.
 
+
+![alt](https://github.com/Rwema25/AE-project/blob/main/wiki_images/image%20(1EEd).png)
+
+<br> 3. The expanded `CLIMATE-TOOLKIT` folder reveals several folders representing the toolkit's modules.
+<br> 4. To start the data ingestion process for this phase, click on the module folder within this list.
+
+![alt](https://github.com/Rwema25/AE-project/blob/main/wiki_images/image%20(4EEd).png)
 ## Module-by-Module Workflows
-
 ### Module 1: `fetch_data` (Data Ingestion)
 **Goal:** Retrieves and standardizes data.
+
+*   **Workflow:** User deals with `source_data` $\rightarrow$ `transform_data` $\rightarrow$ `preprocess_data` functions.
+
+<br> 5. Expanding the `fetch_data` folder reveals the specific functions available within the module.
+
+![alt](https://github.com/Rwema25/AE-project/blob/main/wiki_images/image%20(5EEd).png)
+
+<br> 6. To start the primary data fetching logic, click on the `source_data` function folder within this list. 
+<br>It reveals: 
+
+*    list of the available datasets and
+*    script file as `source_data.py`. 
+
+![alt](https://github.com/Rwema25/AE-project/blob/main/wiki_images/image%20(7EEd).png)
+
+<br> 7. To execute the primary data sourcing logic, click on the `source_data.py` script to open the file for editing/configuration
+
+![alt](https://github.com/Rwema25/AE-project/blob/main/wiki_images/image%20(9EEd).png) 
+
 *   **Workflow:** User inputs coordinates $\rightarrow$ User inputs time period $\rightarrow$ User inputs data source $\rightarrow$ Toolkit queries dataset API $\rightarrow$ `transform_data` cleans and renames variables.
 
 To ensure accurate outputs from the `fetch_data` module, users must provide inputs in the following formats:

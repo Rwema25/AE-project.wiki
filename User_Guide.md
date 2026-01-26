@@ -80,6 +80,9 @@ To begin working within the **Visual Studio Code** interface:
 
 <br> 7. To execute the primary data sourcing logic, click on the `source_data.py` script to open the file for editing/configuration
 
+*   **2** Give a two-line command you first need to run in the terminal to activate the environment.
+*   **3** Give the command that you need to use to run `source_data.py in the terminal. 
+
 ![alt](https://github.com/Rwema25/AE-project/blob/main/wiki_images/image%20(9EEd).png) 
 
 *   **Workflow:** User inputs coordinates $\rightarrow$ User inputs time period $\rightarrow$ User inputs data source $\rightarrow$ Toolkit queries dataset API $\rightarrow$ `transform_data` cleans and renames variables.

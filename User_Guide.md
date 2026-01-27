@@ -257,4 +257,16 @@ To get a better understanding of the module and associated functions, you can vi
 
 To get a better understanding of the module and associated functions, you can view the following code:
 
+### Module 4: `season_analysis` (Growth Windows)
+**Goal:**
+*   **Workflow:**
+### Module 5: `climate_statistics` (Baseline Integrity)
+**Goal:**
+*   **Workflow:**
+### Module 6: `calculate_hazards` (Extreme Events)
+**Goal:**
+*   **Workflow:**
 
+### Module 7: `compare_period` ()
+**Goal:**
+*   **Workflow:**

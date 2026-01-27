@@ -119,7 +119,79 @@ The `source_data` function returns the sourced data in its raw format, preservin
 
 ![alt](https://github.com/Rwema25/AE-project/blob/main/wiki_images/image%20(11EEd).png)
 
-All raw data ingested by the toolkit is transformed into a standardized internal format to ensure consistency across modules.
+<br> 8. To start the primary data transform logic, click on the `transform_data` function folder within the list of functions. 
+<br>It reveals: 
+
+*   **2** script file as `transform_data.py`. 
+*   **3** Give the command you need to use in the terminal to run `transform_data.py`.
+*   **4** Shows the input command to be edited in the terminal. 
+
+*   **Workflow:** User inputs coordinates $\rightarrow$ User inputs time period $\rightarrow$ User inputs data source $\rightarrow$ Toolkit transforms variables.
+
+To ensure accurate outputs from the `transform_data` function, users must provide **inputs** in the following formats:
+
+*   **Spatial Coordinates:** Latitude and Longitude must be provided in **Decimal Degrees (WGS84)**. 
+    *   *Example:* `-1.29, 36.82` (Nairobi, Kenya).
+
+*   **Time period:** Start and end years must be provided. 
+    *   *Example:* `start 1991-01-01 --end 2020-12-31`.
+
+*   **Data source:** Source of data must be provided. 
+    *   *Example:* `era_5`, `nasa_power`, `nex_gddp`.
+
+![alt](https://github.com/Rwema25/AE-project/blob/main/wiki_images/image%20(13EEd).png)
+
+**`transform_data` Function Output**
+
+The `transform_data` function returns the sourced data in its raw format, with only transformed variable names.
+
+**Output Structure:**
+- Data is returned as a DataFrame
+- Variable names change to internal variable names
+- Units are retained as provided by the source
+
+All raw data variable names ingested by the toolkit are transformed into standardized internal variable names to ensure consistency across modules.
+
+| Raw Variable (`era_5`) | Internal Variable Name | Description |
+| :--- | :--- | :--- |
+| `total_precipitation(m)` | `Precipitation` | Total daily precipitation |
+| `maximum_2m_air_temperature(K)` | `max_temperature` | Maximum 2-meter air temperature |
+| `minimum_2m_air_temperature(K)` | `min_temperature` | Minimum 2-meter air temperature |
+
+![alt](https://github.com/Rwema25/AE-project/blob/main/wiki_images/image%20(14EEd).png)
+
+<br> 9. To start the primary data transform logic, click on the `preprocess_data` function folder within the list of functions. 
+<br>It reveals: 
+
+*   **2** script file as `preprocess_data.py`. 
+*   **3** Give the command you need to use in the terminal to run `transform_data.py`.
+*   **4** Shows the input command to be edited in the terminal. 
+
+*   **Workflow:** User inputs coordinates $\rightarrow$ User inputs time period $\rightarrow$ User inputs data source $\rightarrow$ Toolkit pre-process data.
+
+To ensure accurate outputs from the `preprocess_data` function, users must provide **inputs** in the following formats:
+
+*   **Spatial Coordinates:** Latitude and Longitude must be provided in **Decimal Degrees (WGS84)**. 
+    *   *Example:* `-1.29, 36.82` (Nairobi, Kenya).
+
+*   **Time period:** Start and end years must be provided. 
+    *   *Example:* `start 1991-01-01 --end 2020-12-31`.
+
+*   **Data source:** Source of data must be provided. 
+    *   *Example:* `era_5`, `nasa_power`, `nex_gddp`.
+
+![alt](https://github.com/Rwema25/AE-project/blob/main/wiki_images/image%20(17EEd).png)
+
+**`preprocess_data` Function Output**
+
+The `preprocess_data` function returns the converted data values, with transformed variable names and adjusted units.
+
+**Output Structure:**
+- Data is returned as a DataFrame
+- Variable names change to internal variable names
+- Units are changed to standard units
+
+All raw data ingested by the toolkit is pre-processed and transformed into a standardized internal format to ensure consistency across modules.
 
 | Raw Variable (`era_5`) | Internal Variable Name | Unit | Description |
 | :--- | :--- | :--- | :--- |
@@ -127,22 +199,62 @@ All raw data ingested by the toolkit is transformed into a standardized internal
 | `maximum_2m_air_temperature(K)` | `max_temperature` | °C | Maximum 2-meter air temperature |
 | `minimum_2m_air_temperature(K)` | `min_temperature` | °C | Minimum 2-meter air temperature |
 
-**The screenshot below help for input easy navigation**
+![alt](https://github.com/Rwema25/AE-project/blob/main/wiki_images/image%20(18EEd).png)
 
-To get a better understanding of the module and associated functions you can view the following code:
+To get a better understanding of the module and associated functions, you can view the following code:
 
 `python code:`
 
-### Module 2: `climate_statistics` (Baseline Integrity)
-**Goal:** Generates long-term averages and anomalies.
-*   **Workflow:** Aggregates daily data into monthly or annual summaries.
-*   **Validation Result:** Outputs are benchmarked against ERA dataset "Ground Truth" with a target variance of **<5% for temperature** and **<10% for precipitation**.
+### Module 2: `climatology` (Location Profiling)
+**Goal:** Establish a Climatological Standard Normal for a specific location.
+*   **Workflow:** Period Filtering (continuous 30-year: January 1, 1991, to December 31, 2020) $\rightarrow$ Temporal Averaging (Calculates the Annual Mean Temperature and Annual Total Precipitation for each of the 30 years) $\rightarrow$ Normal Calculation (Computes the multi-year mean of those 30 annual values).
+
+<br> 10. Expanding the `climatology` folder reveals the script file as `long_term_climatology.py`.
+<br> 11. To execute the long-term climatology logic, click on the `long_term_climatology.py` to open the file for editing
+
+*   **2** script file as `long_term_climatology.py`. 
+*   **3** Give the command you need to use in the terminal to run `long_term_climatology.py`.
+*   **4** Shows the input command to be edited in the terminal. 
+
+*   **Workflow:** User inputs coordinates $\rightarrow$ User inputs time period $\rightarrow$ User inputs data source $\rightarrow$ Toolkit calculate Climate Normal.
+
+To ensure accurate outputs from the `transform_data` function, users must provide **inputs** in the following formats:
+
+*   **Spatial Coordinates:** Latitude and Longitude must be provided in **Decimal Degrees (WGS84)**. 
+    *   *Example:* `-1.29, 36.82` (Nairobi, Kenya).
+
+*   **Time period:** Start and end years must be provided. 
+    *   *Example:* `start-year 1991 --end-year 2020`.
+
+*   **Data source:** Source of data must be provided. 
+    *   *Example:* `era_5`, `nasa_power`, `nex_gddp`.
+
+![alt](https://github.com/Rwema25/AE-project/blob/main/wiki_images/image%20(21EEd).png)
+
+**`climatology` Module Output**
+The `climatology` module returns the calculated Climatological Standard Normals, providing a structured summary report of location-specific average precipitation and temperature metrics.
+
+**Output Structure:**
+- Data is returned as a structured data object
+- Variable names are standardized to internal toolkit names
+- Units are standardized to SI-compliant units:
+    *   *Precipitation* is in millimeters (mm) and millimeters per day (mm/day).
+    *   *Temperature* is in degrees Celsius (°C).
+
+![alt](https://github.com/Rwema25/AE-project/blob/main/wiki_images/image%20(22EEd).png)
+
+To get a better understanding of the module and associated functions, you can view the following code:
+
+`python code:`
+
+### Module 3: `compare_datasets` (Data Interoperability & Validation)
+**Goal:** Quantify the consistency, accuracy, and biases between different climate datasets.
+*   **Workflow:** Identifies discrepancies and similarities between input datasets using statistical methods.
 
 
-**The screenshot below help for output easy navigation**
 
 **The screenshot below help for raw data easy access**
 
-`python code:`
+To get a better understanding of the module and associated functions, you can view the following code:
 
 

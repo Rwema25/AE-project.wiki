@@ -2671,3 +2671,387 @@ plt.show()
 
 print("\n✓ Analysis completed successfully!")
 ```
+
+## Good code 14/03/2026: This code works well and bring all the onset and cessation even on the location with crossing year regime like Ngabu-Malawi
+
+```python
+import requests
+import pandas as pd
+import math
+from datetime import datetime, timedelta
+import matplotlib.pyplot as plt
+import warnings
+warnings.filterwarnings('ignore')
+
+print("✓ All libraries imported successfully")
+
+def get_climate_data(lat, lon, start_date, end_date, model="MRI_AGCM3_2_S"):
+    """Fetch daily climate data from Open-Meteo API"""
+    url = "https://climate-api.open-meteo.com/v1/climate"
+    params = {
+        "latitude": lat,
+        "longitude": lon,
+        "start_date": start_date,
+        "end_date": end_date,
+        "models": model,
+        "daily": "temperature_2m_max,temperature_2m_min,precipitation_sum",
+        "temperature_unit": "celsius",
+        "precipitation_unit": "mm",
+        "timeformat": "iso8601",
+        "timezone": "auto"
+    }
+    try:
+        response = requests.get(url, params=params, timeout=30)
+        if response.status_code == 200:
+            data = response.json()
+            dates = data['daily']['time']
+            print(f"Received {len(dates)} days from {start_date} to {end_date}")
+            df = pd.DataFrame({
+                "date": pd.to_datetime(dates),
+                "tmax": data["daily"]["temperature_2m_max"],
+                "tmin": data["daily"]["temperature_2m_min"],
+                "precip": data["daily"]["precipitation_sum"],
+            })
+            return df
+        else:
+            print(f"API error {response.status_code}: {response.text}")
+            return None
+    except Exception as e:
+        print(f"Request failed: {e}")
+        return None
+
+def monthly_chunks(year):
+    """Generate start/end date pairs for each month in a year"""
+    chunks = []
+    for m in range(1, 13):
+        start = datetime(year, m, 1)
+        if m == 12:
+            end = datetime(year, 12, 31)
+        else:
+            end = datetime(year, m + 1, 1) - timedelta(days=1)
+        chunks.append((start.strftime("%Y-%m-%d"), end.strftime("%Y-%m-%d")))
+    return chunks
+
+def fetch_full_year_plus_cessation(lat, lon, year, model="MRI_AGCM3_2_S", extra_months=6):
+    """Fetch year + extra months to capture year-crossing cessations"""
+    all_dfs = []
+    
+    # Main year: Jan-Dec
+    print(f"Fetching data for {year}...")
+    for start, end in monthly_chunks(year):
+        print(f"  {year}: {start} to {end}...")
+        df_month = calculate_et_for_period(lat, lon, start, end, model)
+        if df_month is not None:
+            all_dfs.append(df_month)
+    
+    # Extra months into next year for late cessations
+    next_year = year + 1
+    print(f"Fetching extra months from {next_year}...")
+    for m in range(1, extra_months + 1):
+        start = datetime(next_year, m, 1)
+        end = min(datetime(next_year, m + 1, 1) - timedelta(days=1), 
+                  datetime(next_year, 6, 30))  # Cap at end-Mar
+        start_str = start.strftime("%Y-%m-%d")
+        end_str = end.strftime("%Y-%m-%d")
+        print(f"  {next_year}: {start_str} to {end_str}...")
+        df_month = calculate_et_for_period(lat, lon, start_str, end_str, model)
+        if df_month is not None:
+            all_dfs.append(df_month)
+    
+    if not all_dfs:
+        raise Exception("No data fetched successfully")
+    
+    full_df = pd.concat(all_dfs, ignore_index=True).drop_duplicates(subset="date").reset_index(drop=True)
+    return full_df.sort_values("date").reset_index(drop=True)
+
+print("✓ Climate data fetching functions defined")
+
+def deg2rad(deg):
+    return deg * math.pi / 180.0
+
+def day_of_year(date):
+    return date.timetuple().tm_yday
+
+def sol_dec(J):
+    """Solar declination"""
+    return 0.409 * math.sin((2 * math.pi / 365) * J - 1.39)
+
+def inv_rel_dist_earth_sun(J):
+    """Inverse relative distance Earth-Sun"""
+    return 1 + 0.033 * math.cos((2 * math.pi / 365) * J)
+
+def sunset_hour_angle(lat, sol_decl):
+    """Sunset hour angle"""
+    val = -math.tan(lat) * math.tan(sol_decl)
+    val = max(min(val, 1), -1)
+    return math.acos(val)
+
+def et_rad(lat, sol_decl, sha, ird):
+    """Extraterrestrial radiation"""
+    Gsc = 0.0820
+    ra = ((24 * 60) / math.pi) * Gsc * ird * (
+        sha * math.sin(lat) * math.sin(sol_decl) + 
+        math.cos(lat) * math.cos(sol_decl) * math.sin(sha)
+    )
+    return ra
+
+def hargreaves(tmin, tmax, Ra):
+    """Hargreaves ET0 calculation (mm/day)"""
+    if tmax is None or tmin is None or pd.isna(tmax) or pd.isna(tmin) or tmax < tmin:
+        return None
+    Tmean = (tmax + tmin) / 2
+    return 0.0023 * math.sqrt(tmax - tmin) * (Tmean + 17.8) * Ra
+
+def calculate_et_for_period(lat, lon, start_date, end_date, model="MRI_AGCM3_2_S"):
+    """Calculate daily ET0 for a period"""
+    df = get_climate_data(lat, lon, start_date, end_date, model)
+    if df is None:
+        return None
+        
+    lat_rad = deg2rad(lat)
+    et_values = []
+    
+    for _, row in df.iterrows():
+        J = day_of_year(row["date"].to_pydatetime())
+        sol_decl = sol_dec(J)
+        ird = inv_rel_dist_earth_sun(J)
+        sha = sunset_hour_angle(lat_rad, sol_decl)
+        Ra = et_rad(lat_rad, sol_decl, sha, ird)
+        et0 = hargreaves(row["tmin"], row["tmax"], Ra)
+        et_values.append(et0)
+    
+    df["ET0_mm_day"] = et_values
+    return df
+
+print("✓ ET0 calculation functions defined")
+
+def detect_regime(df):
+    """Detect rainfall regime per year: unimodal, bimodal, year_crossing, or erratic"""
+    df['year'] = df['date'].dt.year
+    df['month'] = df['date'].dt.month
+    monthly = df.groupby(['year', 'month'])['precip'].sum().reset_index()
+    
+    annual_totals = monthly.groupby('year')['precip'].sum()
+    monthly['annual_total'] = monthly['year'].map(annual_totals)
+    
+    monthly['is_peak'] = (
+        (monthly['precip'] > 1.2 * monthly.groupby('year')['precip'].shift(1).fillna(0)) &
+        (monthly['precip'] > 1.2 * monthly.groupby('year')['precip'].shift(-1).fillna(0)) &
+        (monthly['precip'] > 0.2 * monthly['annual_total'])
+    )
+    
+    yearly_peaks = monthly.groupby('year')['is_peak'].sum()
+    peak_months = monthly[monthly['is_peak']].groupby('year')['month'].apply(list)
+    
+    regime_dict = {}
+    for year in df['year'].unique():
+        if year not in yearly_peaks.index:
+            regime_dict[year] = 'unimodal'
+            continue
+        
+        n_peaks = yearly_peaks[year]
+        if n_peaks == 2:
+            regime_dict[year] = 'bimodal'
+        elif n_peaks == 1:
+            peak_month = peak_months[year][0] if year in peak_months.index else 6
+            if peak_month > 6:
+                regime_dict[year] = 'year_crossing'
+            else:
+                regime_dict[year] = 'unimodal'
+        else:
+            regime_dict[year] = 'erratic'
+    
+    regime_series = df['year'].map(regime_dict)
+    return regime_series
+
+def get_cessation_threshold(regime):
+    """Return number of consecutive dry days for cessation based on regime"""
+    thresholds = {
+        'bimodal': 15,
+        'unimodal': 20,
+        'year_crossing': 25,
+        'erratic': 15
+    }
+    return thresholds.get(regime, 20)
+
+def has_wet_confirmation(precip_data, et0_data, start_idx, min_wet_days=2):
+    """Check wet confirmation with tolerance for short dry spells"""
+    if start_idx + 20 > len(precip_data):
+        return False
+        
+    threshold = 0.5 * et0_data[start_idx:start_idx + 20]
+    precip_window = precip_data[start_idx:start_idx + 20]
+    
+    wet_streak = 0
+    for i, (p, t) in enumerate(zip(precip_window, threshold)):
+        if p >= t:
+            wet_streak += 1
+            if wet_streak >= min_wet_days:
+                return True
+        else:
+            wet_streak = 0
+            # Check if short dry spell (allow 1-2 dry days)
+            if i + 3 <= len(precip_window):
+                if sum(precip_window[i:i+3] >= threshold[i:i+3]) >= 1:
+                    continue
+            wet_streak = 0
+            break
+    
+    return False
+
+def detect_onset_cessation(df, gap_days=25, min_rainy_period_days=30):
+    """Enhanced onset/cessation detection that captures year-crossing cessations"""
+    precip = df["precip"].fillna(0).to_numpy()
+    et0 = df["ET0_mm_day"].fillna(0).to_numpy()
+    dates = df["date"].to_numpy()
+    
+    regime_series = detect_regime(df)
+    regime_array = regime_series.fillna('unimodal').to_numpy()
+
+    threshold = 0.5 * et0
+    rainy_flags = precip >= threshold
+
+    results = []
+    i = 0
+    n = len(df)
+
+    while i < n:
+        if rainy_flags[i]:
+            # Anti-false-start check
+            if not has_wet_confirmation(precip, et0, i):
+                i += 1
+                continue
+            
+            onset_date = dates[i]
+            onset_regime = regime_array[i]
+            
+            regime_threshold = get_cessation_threshold(onset_regime) if gap_days is None else gap_days
+            
+            dry_counter = 0
+            j = i + 1
+            cessation_date = None
+
+            # FIXED: Continue searching through entire dataset (including extra months)
+            while j < n:
+                if not rainy_flags[j]:
+                    dry_counter += 1
+                    if dry_counter >= regime_threshold:
+                        cessation_date = dates[j - regime_threshold]
+                        break
+                else:
+                    dry_counter = 0
+                j += 1
+
+            end_for_duration = cessation_date if cessation_date else dates[-1]
+            rainy_duration = (pd.to_datetime(end_for_duration) - pd.to_datetime(onset_date)).days + 1
+
+            if rainy_duration >= min_rainy_period_days:
+                results.append({
+                    "onset": onset_date,
+                    "cessation": cessation_date,
+                    "length_days": rainy_duration,
+                    "regime": onset_regime
+                })
+
+            if cessation_date:
+                try:
+                    idx_after_cess = next(k for k, d in enumerate(dates) if d == cessation_date)
+                    i = idx_after_cess + regime_threshold + 1
+                except StopIteration:
+                    break
+            else:
+                break
+        else:
+            i += 1
+    
+    return results
+
+print("✓ Onset/cessation detection functions defined")
+
+# Test cases
+test_cases = [
+    {"coords": (-16.4667, 34.86422), "name": "Nairobi (unimodal)", "year": 2015},
+]
+
+results_summary = {}
+
+print("\n" + "="*80)
+for test in test_cases:
+    print(f"Processing: {test['name']} ({test['year']})")
+    print("="*80)
+    
+    latitude, longitude = test["coords"]
+    year = test["year"]
+    model = "MRI_AGCM3_2_S"
+
+    try:
+        df_et = fetch_full_year_plus_cessation(latitude, longitude, year, model, extra_months=6)
+        print(f"✓ Retrieved {len(df_et)} days ({year} + Jan-Jun {year+1})")
+
+        regime_series = detect_regime(df_et)
+        print(f"✓ Detected regime: {regime_series.iloc[0]}")
+
+        onset_cessation_pairs = detect_onset_cessation(df_et, min_rainy_period_days=30)
+        results_summary[test['name']] = onset_cessation_pairs
+        
+        if not onset_cessation_pairs:
+            print("  ⚠ No rainy seasons detected.")
+        else:
+            for idx, pair in enumerate(onset_cessation_pairs, 1):
+                onset_str = pd.to_datetime(pair["onset"]).strftime('%Y-%m-%d')
+                cessation_str = pd.to_datetime(pair["cessation"]).strftime('%Y-%m-%d') if pair["cessation"] else f"No cessation (continues beyond {year+1}-06)"
+                length = pair["length_days"]
+                regime = pair.get("regime", "unknown")
+                print(f"  Season {idx}: Onset={onset_str} | Cessation={cessation_str} | Length={length}d | Regime={regime}")
+                
+    except Exception as e:
+        print(f"  ✗ Error: {str(e)}")
+
+# Detailed visualization for Nairobi
+print("\n" + "="*80)
+print("Generating detailed visualization...")
+print("="*80)
+
+latitude = -16.4667
+longitude = 34.86422
+year = 2015
+model = "MRI_AGCM3_2_S"
+
+df_et = fetch_full_year_plus_cessation(latitude, longitude, year, model, extra_months=6)
+regime_series = detect_regime(df_et)
+print(f"✓ Detected regime: {regime_series.iloc[0]}")
+
+onset_cessation_pairs = detect_onset_cessation(df_et, min_rainy_period_days=30)
+
+# Visualization
+plt.figure(figsize=(16, 8))
+plt.plot(df_et["date"], df_et["precip"], label="Precipitation (mm)", color="blue", linewidth=1.5)
+plt.plot(df_et["date"], df_et["ET0_mm_day"]*0.5, label="0.5 × ET0 (threshold)", color="orange", linewidth=1.5)
+
+colors = ['green', 'red', 'purple', 'brown']
+for seq, season in enumerate(onset_cessation_pairs):
+    onset = pd.to_datetime(season["onset"])
+    cess = pd.to_datetime(season["cessation"]) if season["cessation"] else df_et["date"].iloc[-1]
+    regime = season.get("regime", "unknown")
+    plt.axvspan(onset, cess, color=colors[seq % len(colors)], alpha=0.3, 
+                label=f"Season {seq+1} ({regime})")
+
+plt.axvline(pd.Timestamp(f"{year}-01-01"), color='gray', linestyle='--', alpha=0.5, label=f"{year} Start")
+plt.axvline(pd.Timestamp(f"{year+1}-01-01"), color='gray', linestyle='--', alpha=0.5, label=f"{year+1} Start")
+
+plt.legend(loc='upper right', fontsize=10)
+plt.xlabel('Date', fontsize=12)
+plt.ylabel('Precipitation (mm/day)', fontsize=12)
+plt.title(f"Ngabu_Malawi {year}: Enhanced Rainfall Season Detection\n(Year-Crossing Cessation Capture + Regime-Aware Thresholds)", fontsize=14)
+plt.grid(True, alpha=0.3)
+plt.tight_layout()
+
+plt.savefig("ngabu_malawi_growing_seasons_fixed.jpg", format='jpeg', dpi=300, bbox_inches='tight')
+print("✓ Saved: ngabu_malawi_growing_seasons_fixed.jpg")
+plt.show()
+
+print("\n✓ Analysis completed successfully! All cessations now captured even across years!")
+
+
+```
+

@@ -4675,7 +4675,7 @@ print("\n🎉 PERHUMID-PROTECTED ANALYSIS COMPLETE!")
 
 ```
 
-## New Improvement to deal with very humid locations. Logic: threshold_rain=1500, threshold_low_rain_months=40, max_low_rain_months=4, Rainy days: >200 days. 26/03/2026
+## New Improvement to deal with very humid locations. Logic: threshold_rain=1500, threshold_low_rain_months=40, max_low_rain_months=3, Rainy days: >200 days. 26/03/2026
 
 ```python
 import requests
@@ -4887,24 +4887,29 @@ def has_wet_confirmation(precip_data, et0_data, start_idx, min_wet_days=3, annua
 
 # NEW: PERHUMID TEST FUNCTION (REVISED)
 def is_perhumid_location(annual_rain, df, threshold_rain=1500, 
-                          threshold_low_rain_months=40, max_low_rain_months=4):
+                          threshold_low_rain_months=40, max_low_rain_months=3, reference_year=None):
     """
     Test for perhumid Af climates where season detection fails (endless rain).
     
     Uses revised criteria:
     1. Annual rainfall > threshold_rain (1500 mm)
-    2. Count months with total rainfall < threshold_low_rain_months (40 mm)
-    3. This count must be ≤ max_low_rain_months (4)
+    2. Count months with total rainfall < threshold_low_rain_months (40 mm) IN THE REFERENCE YEAR ONLY
+    3. This count must be ≤ max_low_rain_months (3)
     4. Annual rainy days > 200 days
     
     Returns:
         tuple: (is_perhumid, num_low_rain_months, rainy_days_yr, monthly_precip)
     """
+    # If reference_year not provided, infer it from the main year
+    if reference_year is None:
+        reference_year = df['date'].dt.year.mode()[0]
+    
     precip = df["precip"].fillna(0).to_numpy()
     dates = df["date"]
     
-    # Calculate annual rainy days (days with ≥ 1mm)
-    rainy_days_yr = np.sum(precip[:365] >= 1.0) if len(precip) >= 365 else np.sum(precip >= 1.0)
+    # Calculate annual rainy days (days with ≥ 1mm) from the reference year only
+    ref_year_df = df[df['date'].dt.year == reference_year]
+    rainy_days_yr = np.sum(ref_year_df["precip"].fillna(0) >= 1.0)
     
     # Compute monthly rainfall totals
     df_monthly = df.copy()
@@ -4913,11 +4918,13 @@ def is_perhumid_location(annual_rain, df, threshold_rain=1500,
     monthly_precip = df_monthly.groupby(["year", "month"])["precip"].sum()
     
     # Count months with total rainfall < threshold_low_rain_months (default 40 mm)
-    num_low_rain_months = np.sum(monthly_precip < threshold_low_rain_months)
+    # ONLY for the reference year (12 months, not 18)
+    ref_year_months = monthly_precip[reference_year]
+    num_low_rain_months = np.sum(ref_year_months < threshold_low_rain_months)
     
     # Perhumid if:
-    # - High annual rainfall (>1700 mm)
-    # - Very few months with low rainfall (≤4 months < 40mm)
+    # - High annual rainfall (>1500 mm)
+    # - Very few months with low rainfall (≤3 months < 40mm)
     # - High number of rainy days (>200 days/year)
     is_perhumid = (
         annual_rain > threshold_rain and
@@ -4940,7 +4947,7 @@ def detect_onset_cessation(df):
     annual_rain = year_df["precip"].sum()
     
     # NEW: PERHUMID TEST - Stop if too wet, no distinct seasons possible
-    is_perhumid, num_low_rain_months, rainy_days, monthly_precip = is_perhumid_location(annual_rain, df)
+    is_perhumid, num_low_rain_months, rainy_days, monthly_precip = is_perhumid_location(annual_rain, df, reference_year=main_year)
     if is_perhumid:
         raise ValueError(
             f"This is a perhumid location (annual rain={annual_rain:.0f}mm, "
@@ -5037,21 +5044,21 @@ print("✓ Enhanced adaptive season detection with PERHUMID TEST loaded!")
 
 # Test cases: Dry (Niamey), Wet (Kisangani), Mid (Kigali)
 test_cases = [
-    {"coords": (13.521, 2.105), "name": "Niamey-Niger (DRY ~540mm)", "year": 2017},
-    {"coords": (0.52, 25.20), "name": "Kisangani-Congo (WET ~1440mm)", "year": 2017},
-    {"coords": (-1.969, 30.139), "name": "Kigali-Rwanda (MID bimodal)", "year": 2014},
-    {"coords": (-16.468, 34.864), "name": "Ngabu-Malawi", "year": 2014},
-    {"coords": (-1.2921, 36.8219), "name": "Nairobi-Kenya", "year": 2014},
-    {"coords": (14.69, -17.44), "name": "Dakar-Senegal", "year": 2014},
-    {"coords": (6.4167, 3.4167), "name": "Eko Atlantic-Nigeria", "year": 2017},
-    {"coords": (6.5244, 3.3792), "name": "Lagos-Nigeria", "year": 2017},
-    {"coords": (6.3005, -10.7969), "name": "Monrovia-Liberia", "year": 2017},
-    {"coords": (4.0486, 9.7040), "name": "Douala-Cameroon", "year": 2017},
-    {"coords": (0.3901, 9.4544), "name": "Libreville-Gabon", "year": 2017},
-    {"coords": (0.255436, 6.602781), "name": "São Tomé-São Tomé and Príncipe", "year": 2017},
-    {"coords": (5.345317, -4.024429), "name": "Abidjan-Côte d'Ivoire", "year": 2017},
-    {"coords": (9.0342, 38.7384), "name": "Addis Ababa-Ethiopia", "year": 2014},
-    {"coords": (-25.9689, 32.5696), "name": "Maputo-Mozambique", "year": 2014},
+    {"coords": (13.521, 2.105), "name": "Niamey-Niger (DRY ~540mm)", "year": 1984},
+    {"coords": (0.52, 25.20), "name": "Kisangani-Congo (WET ~1440mm)", "year": 1985},
+    {"coords": (-1.969, 30.139), "name": "Kigali-Rwanda (MID bimodal)", "year": 1984},
+    {"coords": (-16.468, 34.864), "name": "Ngabu-Malawi", "year": 1984},
+    {"coords": (-1.2921, 36.8219), "name": "Nairobi-Kenya", "year": 1984},
+    {"coords": (14.69, -17.44), "name": "Dakar-Senegal", "year": 1984},
+    {"coords": (6.4167, 3.4167), "name": "Eko Atlantic-Nigeria", "year": 1984},
+    {"coords": (6.5244, 3.3792), "name": "Lagos-Nigeria", "year": 1984},
+    {"coords": (6.3005, -10.7969), "name": "Monrovia-Liberia", "year": 1984},
+    {"coords": (4.0486, 9.7040), "name": "Douala-Cameroon", "year": 1984},
+    {"coords": (0.3901, 9.4544), "name": "Libreville-Gabon", "year": 1984},
+    {"coords": (0.255436, 6.602781), "name": "São Tomé-São Tomé and Príncipe", "year": 1984},
+    {"coords": (5.345317, -4.024429), "name": "Abidjan-Côte d'Ivoire", "year": 1984},
+    {"coords": (9.0342, 38.7384), "name": "Addis Ababa-Ethiopia", "year": 1984},
+    {"coords": (-25.9689, 32.5696), "name": "Maputo-Mozambique", "year": 1984},
     
 ]
 
@@ -5092,7 +5099,7 @@ for test in test_cases:
 print("\nGenerating Niamey visualization...")
 lat_niamey, lon_niamey = 13.521, 2.105
 try:
-    df_niamey = fetch_full_year_plus_cessation(lat_niamey, lon_niamey, 2017, extra_months=6)
+    df_niamey = fetch_full_year_plus_cessation(lat_niamey, lon_niamey, 1984, extra_months=6)
     pairs_niamey = detect_onset_cessation(df_niamey)
 
     plt.figure(figsize=(16, 8))
@@ -5106,11 +5113,11 @@ try:
         plt.axvspan(onset, cess, color=colors[seq % len(colors)], alpha=0.3, 
                     label=f"Season {seq+1} ({season['regime']})")
 
-    plt.axvline(pd.Timestamp("2017-01-01"), color='gray', linestyle='--', alpha=0.5, label="2017/2018")
+    plt.axvline(pd.Timestamp("1984-01-01"), color='gray', linestyle='--', alpha=0.5, label="1984/1985")
     plt.legend(loc='upper right')
     plt.xlabel('Date')
     plt.ylabel('mm/day')
-    plt.title("Niamey 2017: Adaptive Detection (Dry Climate Optimized)", fontsize=14)
+    plt.title("Niamey 1984: Adaptive Detection (Dry Climate Optimized)", fontsize=14)
     plt.grid(True, alpha=0.3)
     plt.tight_layout()
     plt.savefig("Niamey_adaptive_seasons.jpg", dpi=300, bbox_inches='tight')

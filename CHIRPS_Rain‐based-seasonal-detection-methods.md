@@ -4242,7 +4242,7 @@ print("\n🎉 PERHUMID-PROTECTED ANALYSIS COMPLETE!")
 
 ```
 
-## New Improvement to deal with very humid locations. Logic: Annual rain: >1500mm, Max dry spell: <60 days, Rainy days: >220 days. 26/03/2026
+## New Improvement to deal with very humid locations. Logic: Annual rain: >1500mm, Max dry spell: <60 days, Rainy days: >200 days. 26/03/2026
 
 ```python
 import requests
@@ -4453,14 +4453,19 @@ def has_wet_confirmation(precip_data, et0_data, start_idx, min_wet_days=3, annua
     return False
 
 # NEW: PERHUMID TEST FUNCTION
-def is_perhumid_location(annual_rain, df, threshold_rain=1500, max_dry_spell_days=60):
+def is_perhumid_location(annual_rain, df, threshold_rain=1500, max_dry_spell_days=60, reference_year=None):
     """Test for perhumid Af climates where season detection fails (endless rain)"""
-    precip = df["precip"].fillna(0).to_numpy()
-    
-    # Count consecutive dry days (<1mm threshold for "true dry")
+    if reference_year is None:
+        reference_year = df['date'].dt.year.mode()[0]
+
+    # Filter to the reference year only (only 12 months, no extra half-year)
+    ref_year_df = df[df['date'].dt.year == reference_year].copy()
+    precip_ref = ref_year_df['precip'].fillna(0).to_numpy()
+
+    # Count consecutive dry days (<1mm threshold for "true dry") in reference year only
     dry_spell_lengths = []
     current_dry = 0
-    for p in precip:
+    for p in precip_ref:
         if p < 1.0:  # Dry day
             current_dry += 1
         else:
@@ -4469,15 +4474,15 @@ def is_perhumid_location(annual_rain, df, threshold_rain=1500, max_dry_spell_day
             current_dry = 0
     if current_dry > 0:
         dry_spell_lengths.append(current_dry)
-    
+
     max_dry = max(dry_spell_lengths) if dry_spell_lengths else 0
-    rainy_days_yr = np.sum(precip[:365] >= 1.0) if len(precip) >= 365 else 0  # Days >=1mm
-    
+    rainy_days_yr = np.sum(precip_ref >= 1.0)
+
     # Perhumid if: high rain + short max dry spell + too many rainy days
     too_wet = (
         annual_rain > threshold_rain and
         max_dry < max_dry_spell_days and
-        rainy_days_yr > 220  # >65% rainy days, equatorial hallmark
+        rainy_days_yr > 200  # >65% rainy days, equatorial hallmark
     )
     return too_wet, max_dry, rainy_days_yr
 
@@ -4494,7 +4499,7 @@ def detect_onset_cessation(df):
     annual_rain = year_df["precip"].sum()
     
     # NEW: PERHUMID TEST - Stop if too wet, no distinct seasons possible
-    too_wet, max_dry_spell, rainy_days = is_perhumid_location(annual_rain, df)
+    too_wet, max_dry_spell, rainy_days = is_perhumid_location(annual_rain, df, reference_year=main_year)
     if too_wet:
         raise ValueError(
             f"This is a perhumid location (annual rain={annual_rain:.0f}mm, "

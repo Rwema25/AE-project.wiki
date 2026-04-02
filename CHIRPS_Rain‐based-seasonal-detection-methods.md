@@ -5726,3 +5726,8 @@ if __name__ == "__main__":
     print("\n🎉 Analysis complete!")
 
 ```
+
+Output for Kigali 2017-2020
+
+<img width="424" height="212" alt="image" src="https://github.com/user-attachments/assets/f8b3eb5a-1f68-4cf9-8afc-f8652966a9e3" />
+

@@ -5731,3 +5731,491 @@ Output for Kigali 2017-2020
 
 <img width="424" height="212" alt="image" src="https://github.com/user-attachments/assets/f8b3eb5a-1f68-4cf9-8afc-f8652966a9e3" />
 
+# 10/04/2026 In this version i removed only the testing and plotting section. It is the same final version as the previous one of 31/03/2026
+```python
+import requests
+import pandas as pd
+import math
+import numpy as np
+from datetime import datetime, timedelta
+import matplotlib.pyplot as plt
+import warnings
+warnings.filterwarnings('ignore')
+
+print("✓ All libraries imported successfully")
+
+def get_climate_data(lat, lon, start_date, end_date, model="MRI_AGCM3_2_S"):
+    """Fetch daily climate data from Open-Meteo API"""
+    url = "https://climate-api.open-meteo.com/v1/climate"
+    params = {
+        "latitude": lat,
+        "longitude": lon,
+        "start_date": start_date,
+        "end_date": end_date,
+        "models": model,
+        "daily": "temperature_2m_max,temperature_2m_min,precipitation_sum",
+        "temperature_unit": "celsius",
+        "precipitation_unit": "mm",
+        "timeformat": "iso8601",
+        "timezone": "auto"
+    }
+    try:
+        response = requests.get(url, params=params, timeout=30)
+        if response.status_code == 200:
+            data = response.json()
+            dates = data['daily']['time']
+            print(f"Received {len(dates)} days from {start_date} to {end_date}")
+            df = pd.DataFrame({
+                "date": pd.to_datetime(dates),
+                "tmax": data["daily"]["temperature_2m_max"],
+                "tmin": data["daily"]["temperature_2m_min"],
+                "precip": data["daily"]["precipitation_sum"],
+            })
+            return df
+        else:
+            print(f"API error {response.status_code}: {response.text}")
+            return None
+    except Exception as e:
+        print(f"Request failed: {e}")
+        return None
+
+def monthly_chunks(year):
+    """Generate start/end date pairs for each month in a year"""
+    chunks = []
+    for m in range(1, 13):
+        start = datetime(year, m, 1)
+        if m == 12:
+            end = datetime(year, 12, 31)
+        else:
+            end = datetime(year, m + 1, 1) - timedelta(days=1)
+        chunks.append((start.strftime("%Y-%m-%d"), end.strftime("%Y-%m-%d")))
+    return chunks
+
+def fetch_full_year_plus_cessation(lat, lon, year, model="MRI_AGCM3_2_S", extra_months=6):
+    """Fetch year + extra months to capture year-crossing cessations"""
+    all_dfs = []
+    
+    # Main year: Jan-Dec
+    print(f"Fetching data for {year}...")
+    for start, end in monthly_chunks(year):
+        print(f"  {year}: {start} to {end}...")
+        df_month = calculate_et_for_period(lat, lon, start, end, model)
+        if df_month is not None:
+            all_dfs.append(df_month)
+    
+    # Extra months into next year for late cessations
+    next_year = year + 1
+    print(f"Fetching extra months from {next_year}...")
+    for m in range(1, extra_months + 1):
+        start = datetime(next_year, m, 1)
+        end = min(datetime(next_year, m + 1, 1) - timedelta(days=1), 
+                  datetime(next_year, 6, 30))
+        start_str = start.strftime("%Y-%m-%d")
+        end_str = end.strftime("%Y-%m-%d")
+        print(f"  {next_year}: {start_str} to {end_str}...")
+        df_month = calculate_et_for_period(lat, lon, start_str, end_str, model)
+        if df_month is not None:
+            all_dfs.append(df_month)
+    
+    if not all_dfs:
+        raise Exception("No data fetched successfully")
+    
+    full_df = pd.concat(all_dfs, ignore_index=True).drop_duplicates(subset="date").reset_index(drop=True)
+    return full_df.sort_values("date").reset_index(drop=True)
+
+
+def fetch_and_analyze_years(lat, lon, start_year, end_year, extra_months=6, model="MRI_AGCM3_2_S"):
+    """Fetch independent 1.5-year windows per reference year and detect seasons."""
+    results = {}
+    for ref_year in range(start_year, end_year + 1):
+        print(f"\nAnalyzing ref year {ref_year}")
+        try:
+            df_window = fetch_full_year_plus_cessation(lat, lon, ref_year, model=model, extra_months=extra_months)
+            if df_window is None or df_window.empty:
+                print(f"  Retrieved 0 days for {ref_year}")
+                results[ref_year] = []
+                continue
+
+            print(f"  Retrieved {len(df_window)} days for ref year {ref_year}")
+            seasons = detect_onset_cessation(df_window)
+
+            if not seasons:
+                print(f"  No seasons detected for {ref_year}")
+            else:
+                for idx, season in enumerate(seasons, 1):
+                    onset = pd.to_datetime(season["onset"]).strftime('%Y-%m-%d')
+                    cessation = pd.to_datetime(season["cessation"]).strftime('%Y-%m-%d') if season["cessation"] else f"to {df_window['date'].iloc[-1].strftime('%Y-%m-%d')}"
+                    print(f"  Season {idx}: {onset} → {cessation} | {season['regime']} | {season['length_days']}d")
+            results[ref_year] = seasons
+        except ValueError as e:
+            print(f"  ⚠ Perhumid error for {ref_year}: {e}")
+            results[ref_year] = []
+        except Exception as e:
+            print(f"  ✗ Error analyzing {ref_year}: {e}")
+            results[ref_year] = []
+
+    temp_results = reassign_spillover_seasons(results, lat=lat, start_year=start_year, end_year=end_year, hemisphere='NH')
+    final_results = remove_duplicate_seasons(temp_results)
+    return final_results
+
+
+def reassign_spillover_seasons(results_dict, lat=0, start_year=None, end_year=None, hemisphere='NH'):
+    """Reassign seasons by onset year and keep only MAM/OND onsets for equatorial climates."""
+    if 10 <= lat <= 20:
+        # Sahel bypass: preserve raw Niamey-style season detection
+        return results_dict.copy()
+
+    allowed_months = set(range(2, 6)) | set(range(10, 13))
+
+    if start_year is None:
+        start_year = min(results_dict.keys()) if results_dict else None
+    if end_year is None:
+        end_year = max(results_dict.keys()) if results_dict else None
+
+    if start_year is None or end_year is None:
+        return {}
+
+    cleaned = {year: [] for year in range(start_year, end_year + 1)}
+
+    for raw_year, seasons in sorted(results_dict.items()):
+        for season in seasons or []:
+            onset = pd.to_datetime(season['onset'])
+            onset_year = onset.year
+            onset_month = onset.month
+            if onset_year < start_year or onset_year > end_year:
+                continue
+
+            if onset_month in allowed_months:
+                cleaned[onset_year].append(season)
+            else:
+                print(f"Dropped {onset_year} off-season: {onset.strftime('%Y-%m-%d')} (month {onset_month})")
+
+    # Preserve chronological order within each year
+    for year in cleaned:
+        cleaned[year] = sorted(cleaned[year], key=lambda s: pd.to_datetime(s['onset']))
+
+    return cleaned
+
+
+def remove_duplicate_seasons(refined_results):
+    """Remove duplicate seasons within each year based on onset and length similarity."""
+    deduped = {}
+
+    for year, seasons in refined_results.items():
+        unique = []
+        for season in seasons:
+            onset = pd.to_datetime(season['onset'])
+            length = season.get('length_days', 0)
+            duplicate_found = False
+            for kept in unique:
+                kept_onset = pd.to_datetime(kept['onset'])
+                kept_length = kept.get('length_days', 0)
+                if abs((onset - kept_onset).days) <= 5 and abs(length - kept_length) <= 3:
+                    print(f"Duplicate dropped: {onset.strftime('%Y-%m-%d')} (matches existing)")
+                    duplicate_found = True
+                    break
+            if not duplicate_found:
+                unique.append(season)
+        deduped[year] = unique
+
+    return deduped
+
+# ET0 calculation functions (unchanged)
+def deg2rad(deg):
+    return deg * math.pi / 180.0
+
+def day_of_year(date):
+    return date.timetuple().tm_yday
+
+def sol_dec(J):
+    return 0.409 * math.sin((2 * math.pi / 365) * J - 1.39)
+
+def inv_rel_dist_earth_sun(J):
+    return 1 + 0.033 * math.cos((2 * math.pi / 365) * J)
+
+def sunset_hour_angle(lat, sol_decl):
+    val = -math.tan(lat) * math.tan(sol_decl)
+    val = max(min(val, 1), -1)
+    return math.acos(val)
+
+def et_rad(lat, sol_decl, sha, ird):
+    Gsc = 0.0820
+    ra = ((24 * 60) / math.pi) * Gsc * ird * (
+        sha * math.sin(lat) * math.sin(sol_decl) + 
+        math.cos(lat) * math.cos(sol_decl) * math.sin(sha)
+    )
+    return ra
+
+def hargreaves(tmin, tmax, Ra):
+    if tmax is None or tmin is None or pd.isna(tmax) or pd.isna(tmin) or tmax < tmin:
+        return None
+    Tmean = (tmax + tmin) / 2
+    return 0.0023 * math.sqrt(tmax - tmin) * (Tmean + 17.8) * Ra
+
+def calculate_et_for_period(lat, lon, start_date, end_date, model="MRI_AGCM3_2_S"):
+    df = get_climate_data(lat, lon, start_date, end_date, model)
+    if df is None:
+        return None
+        
+    lat_rad = deg2rad(lat)
+    et_values = []
+    
+    for _, row in df.iterrows():
+        J = day_of_year(row["date"].to_pydatetime())
+        sol_decl = sol_dec(J)
+        ird = inv_rel_dist_earth_sun(J)
+        sha = sunset_hour_angle(lat_rad, sol_decl)
+        Ra = et_rad(lat_rad, sol_decl, sha, ird)
+        et0 = hargreaves(row["tmin"], row["tmax"], Ra)
+        et_values.append(et0)
+    
+    df["ET0_mm_day"] = et_values
+    return df
+
+# Enhanced regime detection
+def detect_regime(df):
+    df['year'] = df['date'].dt.year
+    df['month'] = df['date'].dt.month
+    monthly = df.groupby(['year', 'month'])['precip'].sum().reset_index()
+    
+    annual_totals = monthly.groupby('year')['precip'].sum()
+    monthly['annual_total'] = monthly['year'].map(annual_totals)
+    
+    monthly['is_peak'] = (
+        (monthly['precip'] > 1.2 * monthly.groupby('year')['precip'].shift(1).fillna(0)) &
+        (monthly['precip'] > 1.2 * monthly.groupby('year')['precip'].shift(-1).fillna(0)) &
+        (monthly['precip'] > 0.2 * monthly['annual_total'])
+    )
+    
+    yearly_peaks = monthly.groupby('year')['is_peak'].sum()
+    peak_months = monthly[monthly['is_peak']].groupby('year')['month'].apply(list)
+    
+    regime_dict = {}
+    for year in df['year'].unique():
+        if year not in yearly_peaks.index:
+            regime_dict[year] = 'unimodal'
+            continue
+        
+        n_peaks = yearly_peaks[year]
+        if n_peaks == 2:
+            regime_dict[year] = 'bimodal'
+        elif n_peaks == 1:
+            peak_month = peak_months[year][0] if year in peak_months.index else 6
+            if peak_month > 6:
+                regime_dict[year] = 'year_crossing'
+            else:
+                regime_dict[year] = 'unimodal'
+        else:
+            regime_dict[year] = 'erratic'
+    
+    regime_series = df['year'].map(regime_dict)
+    return regime_series
+
+# ADAPTIVE wet confirmation for dry areas
+def has_wet_confirmation(precip_data, et0_data, start_idx, min_wet_days=3, annual_rain=800):
+    """Adaptive wet confirmation based on annual rainfall"""
+    if start_idx + 25 > len(precip_data):  # Slightly longer window
+        return False
+        
+    threshold = 0.5 * et0_data[start_idx:start_idx + 25]
+    precip_window = precip_data[start_idx:start_idx + 25]
+    
+    wet_streak = 0
+    for i, (p, t) in enumerate(zip(precip_window, threshold)):
+        if p >= t:
+            wet_streak += 1
+            if wet_streak >= min_wet_days:
+                return True
+        else:
+            wet_streak = 0
+            # Adaptive: allow more short dry interruptions in very dry areas
+            max_dry_allowed = 3 if annual_rain < 600 else 2
+            if i + max_dry_allowed <= len(precip_window):
+                if sum(precip_window[i:i+max_dry_allowed] >= threshold[i:i+max_dry_allowed]) >= 1:
+                    continue
+            break
+    
+    return False
+
+# NEW: PERHUMID TEST FUNCTION (REVISED)
+def is_perhumid_location(annual_rain, df, threshold_rain=1500, 
+                          threshold_low_rain_months=40, max_low_rain_months=3, reference_year=None):
+    """
+    Test for perhumid Af climates where season detection fails (endless rain).
+    
+    Uses revised criteria:
+    1. Annual rainfall > threshold_rain (1500 mm)
+    2. Count months with total rainfall < threshold_low_rain_months (40 mm) IN THE REFERENCE YEAR ONLY
+    3. This count must be ≤ max_low_rain_months (3)
+    4. Annual rainy days > 200 days
+    
+    Returns:
+        tuple: (is_perhumid, num_low_rain_months, rainy_days_yr, monthly_precip)
+    """
+    # If reference_year not provided, infer it from the main year
+    if reference_year is None:
+        reference_year = df['date'].dt.year.mode()[0]
+    
+    precip = df["precip"].fillna(0).to_numpy()
+    dates = df["date"]
+    
+    # Calculate annual rainy days (days with ≥ 1mm) from the reference year only
+    ref_year_df = df[df['date'].dt.year == reference_year]
+    rainy_days_yr = np.sum(ref_year_df["precip"].fillna(0) >= 1.0)
+    
+    # Compute monthly rainfall totals
+    df_monthly = df.copy()
+    df_monthly["year"] = df_monthly["date"].dt.year
+    df_monthly["month"] = df_monthly["date"].dt.month
+    monthly_precip = df_monthly.groupby(["year", "month"])["precip"].sum()
+    
+    # Count months with total rainfall < threshold_low_rain_months (default 40 mm)
+    # ONLY for the reference year (12 months, not 18)
+    ref_year_months = monthly_precip[reference_year]
+    num_low_rain_months = np.sum(ref_year_months < threshold_low_rain_months)
+    
+    # Perhumid if:
+    # - High annual rainfall (>1500 mm)
+    # - Very few months with low rainfall (≤3 months < 40mm)
+    # - High number of rainy days (>200 days/year)
+    is_perhumid = (
+        annual_rain > threshold_rain and
+        num_low_rain_months <= max_low_rain_months and
+        rainy_days_yr > 200
+    )
+    
+    return is_perhumid, num_low_rain_months, rainy_days_yr, monthly_precip
+
+# MAIN ADAPTIVE DETECTION FUNCTION (WITH PERHUMID TEST)
+def detect_onset_cessation(df):
+    """Fully adaptive onset/cessation detection for all African climates"""
+    precip = df["precip"].fillna(0).to_numpy()
+    et0 = df["ET0_mm_day"].fillna(0).to_numpy()
+    dates = df["date"].to_numpy()
+    
+    # Compute annual rainfall for adaptation (assume single year or take main year)
+    main_year = df['date'].dt.year.mode()[0]
+    year_df = df[df['date'].dt.year == main_year]
+    annual_rain = year_df["precip"].sum()
+    
+    # NEW: PERHUMID TEST - Stop if too wet, no distinct seasons possible
+    is_perhumid, num_low_rain_months, rainy_days, monthly_precip = is_perhumid_location(annual_rain, df, reference_year=main_year)
+    if is_perhumid:
+        raise ValueError(
+            f"This is a perhumid location (annual rain={annual_rain:.0f}mm, "
+            f"months with <40mm rainfall={num_low_rain_months}, "
+            f"rainy days={rainy_days}). "
+            "It is very wet year-round—no real onset/cessation. "
+            "Our algorithm cannot work here; it would mislead with endless seasons."
+        )
+    print(f"✓ Passed humidity test: {annual_rain:.0f}mm/yr, "
+          f"low-rain months={num_low_rain_months}, rainy days={rainy_days}")
+    
+    # ADAPTIVE PARAMETERS based on annual rainfall
+    if annual_rain < 600:  # Very dry: Niamey-like Sahel
+        min_rainy_days = max(25, int(annual_rain * 0.08))  # ~30-50 days
+        min_wet_confirm = 2
+        base_cess_days = 18
+        regime_multipliers = {'unimodal': 0.9, 'bimodal': 1.1, 'year_crossing': 0.8, 'erratic': 1.0}
+    elif annual_rain > 1500:  # Very wet: Kisangani-like equatorial
+        min_rainy_days = max(90, int(annual_rain * 0.06))  # Long seasons
+        min_wet_confirm = 3
+        base_cess_days = 15
+        regime_multipliers = {'unimodal': 1.2, 'bimodal': 1.0, 'year_crossing': 1.1, 'erratic': 1.3}
+    else:  # Mid-range: Dakar, Kigali, etc.
+        min_rainy_days = 45
+        min_wet_confirm = 3
+        base_cess_days = 22
+        regime_multipliers = {'unimodal': 1.0, 'bimodal': 1.15, 'year_crossing': 0.85, 'erratic': 1.0}
+    
+    print(f"✓ Adaptive params: Annual rain={annual_rain:.0f}mm | Min days={min_rainy_days} | Wet confirm={min_wet_confirm} | Base cess={base_cess_days}")
+    
+    regime_series = detect_regime(df)
+    regime_array = regime_series.fillna('unimodal').to_numpy()
+
+    threshold = 0.5 * et0
+    rainy_flags = precip >= threshold
+
+    results = []
+    i = 0
+    n = len(df)
+
+    while i < n:
+        if rainy_flags[i]:
+            # Adaptive anti-false-start
+            if not has_wet_confirmation(precip, et0, i, min_wet_confirm, annual_rain):
+                i += 1
+                continue
+            
+            onset_date = dates[i]
+            onset_regime = regime_array[i]
+            regime_mult = regime_multipliers.get(onset_regime, 1.0)
+            cess_threshold = int(base_cess_days * regime_mult)
+            
+            dry_counter = 0
+            j = i + 1
+            cessation_date = None
+
+            while j < n:
+                if not rainy_flags[j]:
+                    dry_counter += 1
+                    if dry_counter >= cess_threshold:
+                        cessation_date = dates[j - cess_threshold]
+                        break
+                else:
+                    dry_counter = 0
+                j += 1
+
+            end_for_duration = cessation_date if cessation_date else dates[-1]
+            rainy_duration = (pd.to_datetime(end_for_duration) - pd.to_datetime(onset_date)).days + 1
+
+            if rainy_duration >= min_rainy_days:
+                results.append({
+                    "onset": onset_date,
+                    "cessation": cessation_date,
+                    "length_days": rainy_duration,
+                    "regime": onset_regime,
+                    "annual_rain_mm": annual_rain,
+                    "params_used": f"min_days={min_rainy_days},wet_confirm={min_wet_confirm},cess={cess_threshold}"
+                })
+
+            if cessation_date:
+                try:
+                    idx_after_cess = next(k for k, d in enumerate(dates) if pd.to_datetime(d) == pd.to_datetime(cessation_date))
+                    i = idx_after_cess + cess_threshold + 1
+                except StopIteration:
+                    break
+            else:
+                break
+        else:
+            i += 1
+    
+    return results
+
+print("✓ Enhanced adaptive season detection with PERHUMID TEST loaded!")
+
+
+# Minimal multi-year wrapper/test 
+if __name__ == "__main__":
+    # 🧪 ONE-LINE TEST - CHANGE HERE ONLY
+    lat, lon, start_year, end_year = -1.969, 30.139, 2010, 2020  # Kigali
+
+    print(f"🌍 Analyzing {lat:.4f}°N, {lon:.4f}°E | {start_year}-{end_year}")
+    results = fetch_and_analyze_years(lat, lon, start_year, end_year)
+
+    # 📊 SUMMARY TABLE
+    print("\n" + "="*70)
+    print("FINAL SEASONS SUMMARY")
+    print("="*70)
+    for year, seasons in sorted(results.items()):
+        print(f"Year {year}: {len(seasons)} season(s)")
+        for i, s in enumerate(seasons, 1):
+            onset = pd.to_datetime(s['onset']).strftime('%Y-%m-%d')
+            cess = pd.to_datetime(s['cessation']).strftime('%Y-%m-%d') if s.get('cessation') else 'open'
+            print(f"  Season {i}: {onset} → {cess} | {s['regime']} | {s['length_days']}d")
+
+    
+    print("\n🎉 Analysis complete!")
+
+```
+

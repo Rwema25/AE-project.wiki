@@ -48,6 +48,9 @@ Output:
 <img width="960" height="488" alt="SPEI_3" src="https://github.com/user-attachments/assets/eb07bdb3-1647-4184-941e-f0f1e832fc89" />
 <img width="960" height="488" alt="SPEI_6" src="https://github.com/user-attachments/assets/eeba50d5-d2fe-46e7-9269-c1879296e2bd" />
 
+### Below is the classes of SPEI and SPI values 
+<img width="168" height="123" alt="image" src="https://github.com/user-attachments/assets/5ea012d8-e0f4-4d95-af98-d1ab91e7c817" />
+
 ## SPI
 
 

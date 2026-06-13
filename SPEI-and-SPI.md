@@ -1,4 +1,19 @@
 ## SPEI
+To calculate `SPEI` we need the following data:
+
+**Types of Data need(Monthly time series)**
+- Precipitation
+- Tmin and Tmax
+- Latitude
+ 
+**To be calculated:**
+- Reference Potential Evapotranspiration (PET) using (Hargreaves, Thornthwaite, …)
+- Climate water balance (CWBAL)
+
+**Package  need in Rstudio**
+- library(SPEI)
+
+
 
 Here are the code i used to calculate SPEI in RStudio using ``
 ```r
@@ -7,8 +22,8 @@ library(ggplot2)
 
 Kanogo <- read.csv('Kanogo_Site.csv', header = T)
 
-Kanogo$PET <- hargreaves(Tmin = Kanogo$Tmin, Tmax = Kanogo$Tmax, lat = 12.05)
-CWBAL <- Kanogo$PREC - Kanogo$PET
+Kanogo$PET <- hargreaves(Tmin = Kanogo$Tmin, Tmax = Kanogo$Tmax, lat = 12.05) #Potential Evapotranspiration
+CWBAL <- Kanogo$PREC - Kanogo$PET #Climate water balance
 spei3 <- spei(CWBAL, 3)
 
 # The SPEI time object is numeric: 1, 2, 3, ... (months from Jan 1975)
@@ -20,6 +35,7 @@ df_spei3 <- data.frame(
   Year = 1975 + (time_numeric - 1) / 12,  # Convert months to decimal years
   SPEI_3months = spei3$fitted
 )
+
 # Add a color column based on whether SPEI is positive or negative
 df_spei3$Color <- ifelse(df_spei3$SPEI_3months >= 0, "Positive", "Negative")
 
@@ -53,7 +69,7 @@ Output:
 
 ## SPI
 
-
+For `SPI` we only use precipitation.
 ```r
 library('SPEI')
 library(ggplot2)
@@ -98,3 +114,9 @@ ggplot(data = df_spi3, aes(x = Year, y = SPI_3months, fill = Color)) +
 ```
 
 Output:
+<img width="960" height="488" alt="SPI_3" src="https://github.com/user-attachments/assets/384ea6eb-43d9-4b53-a87b-644e3ce2ce3c" />
+
+**References**
+- S.M. Vicente-Serrano, S. Beguería, J.I. López-Moreno. 2010. A Multi-scalar drought index sensitive to global warming: The Standardized Precipitation Evapotranspiration Index – SPEI. Journal of Climate 23: 1696, DOI: 10.1175/2009JCLI2909.1.
+
+- S. Beguería, S.M Vicente-Serrano, F. Reig, B. Latorre. 2014. Standardized precipitation evapotranspiration index (SPEI) revisited: parameter fitting, evapotranspiration models, tools, datasets and drought monitoring. International Journal of Climatology 34(10): 3001-3023.

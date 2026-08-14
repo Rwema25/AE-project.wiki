@@ -51,3 +51,9 @@ Below is the proposed tutorial content/outline that will be expanded based on th
     ## 3.9 Step 8: Compare Projections (Ensemble Workflows)
 
     ## 3.10 Complete Workflow Example: Maize Suitability in Nairobi
+
+# 4. Use Cases
+    
+    ## 4.1 ERA-LTE climate context integration
+    ## 4.2 Seasonal climatology
+    ## 4.3 Hazards 

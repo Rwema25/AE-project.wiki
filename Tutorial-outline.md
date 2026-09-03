@@ -4,17 +4,55 @@ Below is the proposed tutorial content/outline that will be expanded based on th
 
     ## 1.1 Why climate data?
 
-    ## 1.2 Why do we use different climate data sources?
+Nearly every agroecology project claims to build climate resilience. Very few can show it.
 
-    ## 1.3 Why climate-toolkit?
+It's not for lack of data — the data exists, in abundance. But it is scattered across dozens of archives, each with its own formats, credentials, and quirks. Joining it to the farm and household records a project already holds takes time, bandwidth, and coding skill that most research and M&E teams don't have to spare. So the climate context stays anecdotal — "it was a dry year" — instead of measured.
 
-    ## 1.4 Datasets
+The result is a gap between the resilience we claim and the resilience we can prove. That gap weakens reports, proposals, and ultimately the case for agroecology itself.
 
-        ### 1.4.1 Rainfall & Temperature (Historical & Real-time)
+    ## 1.2 Why climate-toolkit?
 
-        ### 1.4.2 Climate Projections (Future Scenarios)
+The Climate Toolkit is an open-source tool for anyone working in agroecology and food systems who needs to know what the climate did — or will do — at the places they work. Give it a location, and it fetches trusted climate data, works out the growing season, and measures the hazards that matter to crops, livestock, and people.
 
-        ### 1.4.3 Soil Information
+It was built for a simple reason: the people who most need climate evidence shouldn't have to become climate-data engineers to get it.
+
+Rather than creating new datasets, this toolkit serves as a consolidation and simplification layer for existing climate resources, such as the CHIRPS (Climate Hazards Group InfraRed Precipitation with Station data), AgERA 5, ERA 5, and CMIP6 datasets. It provides a streamlined, user-friendly interface to:
+
+  - Automate data retrieval and standardization.
+  - Calculate complex climate statistics and hazard indices (e.g., heat stress).
+  - Align climate data with specific agronomic windows and crop cycles.
+
+    ## 1.3 Datasets
+
+To provide a comprehensive view of the agroecological environment, the toolkit integrates high-resolution historical data, future projections, and soil properties. The following tables detail the technical specifications, temporal extent, and sources for each dataset.
+   
+     ### 1.3.1 Rainfall & Temperature (Historical & Real-time)
+
+These datasets are utilized for baseline historical analysis, monitoring recent trends, and identifying past climate hazards.
+
+| Dataset | Variables | Spatial Res. | Temporal Res. | Coverage | Temporal Extent | Reference |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **CHIRPS v2.0** | Precipitation | 0.05° (~5.5km) | Daily, pentadal (5-day), dekadal (10-day), monthly | Quasi-global (50°S-50°N) | 1981–Present | [Climate Hazards Center (CHC), UCSB](https://www.chc.ucsb.edu/data/chirps) |
+| **CHIRTS v2.0** | Maximum and minimum temperature | 0.05° (~5.5km) | Daily | Quasi-global (60°S-70°N) | 1983–Present | [Climate Hazards Center (CHC), UCSB](https://www.chc.ucsb.edu/data/chirts) |
+| **AgERA5** | Standard ERA5 variables plus: Evapotranspiration (actual/potential), Soil water content (various depths), Leaf Area Index (LAI), Fraction of Absorbed Photosynthetically Active Radiation (FAPAR), crop-specific indicators | 0.1° (~11km) | Daily | Global | 1979–Present | [AgERA5](https://www.ecmwf.int/) |
+| **ERA5** | Air temperature (various levels), precipitation, surface radiation, wind speed/direction, soil moisture, evaporation, sea surface temperature, sea ice, and more | 0.25° (~31km) | Hourly, monthly | Global | 1950–Present | [Hersbach et al. (2020)](https://doi.org/10.1002/qj.3803) |
+
+        ### 1.3.2 Climate Projections (Future Scenarios)
+
+This dataset supports forward-looking assessments to understand how agroecological systems may shift under different emission pathways. The toolkit utilizes a curated ensemble of 16 Global Climate Models (GCMs) to provide a robust range of future projections.
+
+| Dataset | Variables | Spatial Res. | Temporal Res. | Coverage | Temporal Extent | Considered SSPs | Included GCM Models (16) | Reference |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **NEX-GDDP-CMIP6** | Precipitation, Maximum and minimum temperature | 0.25° (~25km) | Daily | Global | Historical: 1950-2014, Future : 2015–2100 | SSP1-2.6, SSP2-4.5, SSP5-8.5 | ACCESS-CM2, ACCESS-ESM1-5, CanESM5, CMCC-ESM2, EC-Earth3, EC-Earth3-Veg-LR, GFDL-ESM4, INM-CM4-8, INM-CM5-0, KACE-1-0-G, MIROC6, MPI-ESM1-2-LR, MRI-ESM2-0, NorESM2-LM, NorESM2-MM, TaiESM1 |[NASA](https://www.nccs.nasa.gov/sites/default/files/NEX-GDDP-CMIP6-Tech_Note_4.pdf)|
+
+
+        ### 1.3.3 Soil Information
+These datasets provide static soil physical and chemical properties required for calculating water holding capacity and nutrient availability.
+
+| Dataset | Spatial Res. | Temporal Res. | Coverage | Depth Intervals | Temporal Extent | Reference |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **SoilGrids** | 250 m | Static | Global | 0–200 cm | 2020 (v2.0) | [SoilGrids](https://soilgrids.org/) |
+| **iSDAsoil** | 30 m | Static | Africa | 0–50 cm | 2021 Release | []() |
 
 # 2. Introduction to climate-toolkit
 

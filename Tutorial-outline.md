@@ -54,19 +54,41 @@ These datasets provide static soil physical and chemical properties required for
 | **SoilGrids** | 250 m | Static | Global | 0–200 cm | 2020 (v2.0) | [SoilGrids](https://soilgrids.org/) |
 | **iSDAsoil** | 30 m | Static | Africa | 0–50 cm | 2021 Release | []() |
 
-# 2. Introduction to climate-toolkit
+# 2. Introduction to the climate toolkit
 
     ## 2.1 Introduction & Project context
 
         ### 2.1.1 Overview
 
+The **“Advancing Climate Data Integration in Agroecological Research”** project, funded by the McKnight Foundation and implemented by the Alliance of Bioversity International and CIAT (ABC), in partnership with the African Institute of Mathematical Sciences (AIMS), seeks to improve the capacity of agroecological (AE) researchers and practitioners to integrate climate data into their work. By bridging the gap between raw meteorological data and actionable field insights, the project supports the design of resilient, diversified farming systems.
+
         ### 2.1.2 The toolkit purpose
 
         ### 2.1.3 Target audience
+*   **Project & M&E teams:**
+
+You hold data on farms, practices, and outcomes — but not the climate context to show whether an intervention helped people cope with a hard season. The toolkit adds that context and turns it into a defensible, quantified story for reports and proposals. No coding from scratch.
+
+*   **Researchers:**
+One reproducible interface to the datasets and hazard indicators you use, so you spend less time wrangling sources and more time on the science.
+
+*   ** Data & support staff:**
+
+The multipliers. Learn it once, embed it in your team's everyday workflow, and equip everyone around you.
+
+*   **Educators & students:**
+
 
     ## 2.2 Climate-toolkit architecture
 
-        ### 2.2.1 Modular & testable structure
+        ### 2.2.1 Modular & testable structure 
+  
+The core architecture follows a clear functional chain as demonstrated below:
+
+<img width="1800" height="800" alt="image" src="https://github.com/user-attachments/assets/fc8e9373-e22c-45de-8731-023cc9a09421" />
+
+
+
 
 # 3. Getting started
 

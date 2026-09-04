@@ -85,7 +85,7 @@ The multipliers. Learn it once, embed it in your team's everyday workflow, and e
   
 The core architecture follows a clear functional chain as demonstrated below:
 
-<img width="2400" height="750" alt="image" src="https://github.com/user-attachments/assets/fc8e9373-e22c-45de-8731-023cc9a09421" />
+<img width="3000" height="750" alt="image" src="https://github.com/user-attachments/assets/fc8e9373-e22c-45de-8731-023cc9a09421" />
 
 
 
